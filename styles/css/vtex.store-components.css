@@ -26,7 +26,6 @@
   transition: transform 0.5s ease;
 }
 
-/* Splash loading logo: continuous Y-axis spin */
 /* --- Splash: el logo que gira al entrar ---
    Daba tirones, y eran tres cosas a la vez:
 
@@ -51,6 +50,12 @@
 .imageElement--repuestoxSplashLogo {
   display: block;
   width: clamp(9rem, 22vw, 14rem);
+  /* La caja no depende de que el navegador deduzca la proporcion del SVG.
+     El <img> trae un SVG en data URI; Chrome saca la proporcion del viewBox
+     pero Safari viejo no, y entonces "height: auto" se resuelve a 0: el logo
+     queda invisible y parece que no hay animacion. Ya se le pusieron width y
+     height al propio SVG; esto es el cinturon ademas de los tirantes. */
+  aspect-ratio: 132.87 / 104.44;
   height: auto;
   object-fit: contain;
   backface-visibility: visible;

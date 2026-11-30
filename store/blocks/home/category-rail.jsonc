@@ -1890,8 +1890,12 @@
     "blocks": [
       "flex-layout.row#repuestox-splash",
       "flex-layout.row#rx-p-landing-herramientas-banner",
+      "rx-recomendados#herramientas",
       "flex-layout.row#rx-lineas-section-herramientas",
-      "flex-layout.row#carros-cta-banner"
+      "rx-confianza#rx",
+      "rx-destacado#herramientas",
+      "preguntas#rx-home",
+      "rx-whatsapp#rx"
     ]
   },
   "flex-layout.row#rx-p-landing-herramientas-banner": {

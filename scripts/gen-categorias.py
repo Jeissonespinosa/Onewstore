@@ -827,10 +827,20 @@ def build_and_write(NODES, RAILS, routes):
     # landing /herramientas: banner + rail. El buscador de debajo del banner se
     # retiro: Cris vive en el header, que es pegajoso y esta en todas las
     # paginas, asi que repetirlo aqui era la misma caja dos veces en pantalla.
+    # El orden es el mismo de /carros y /motos (ver repuestox-landings.json):
+    # banner, recomendados, categorias, confianza, destacado, preguntas y el
+    # canal de escritura. La diferencia es que aqui NO se filtra por
+    # vehiculo: una copa de 14 no depende del carro. Eso no se configura, lo
+    # decide cada componente al ver que la seccion es herramientas.
     rail['store.custom#landing-herramientas'] = {
         'blocks': ['flex-layout.row#repuestox-splash',
                    'flex-layout.row#rx-p-landing-herramientas-banner',
-                   'flex-layout.row#rx-lineas-section-herramientas', 'flex-layout.row#carros-cta-banner'],
+                   'rx-recomendados#herramientas',
+                   'flex-layout.row#rx-lineas-section-herramientas',
+                   'rx-confianza#rx',
+                   'rx-destacado#herramientas',
+                   'preguntas#rx-home',
+                   'rx-whatsapp#rx'],
     }
     rail['flex-layout.row#rx-p-landing-herramientas-banner'] = {
         'props': {'fullWidth': True, 'blockClass': 'rxLineaBanner'},

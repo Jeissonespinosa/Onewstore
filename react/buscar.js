@@ -228,3 +228,113 @@ export async function loDeAbajo({ categoria, universales, excluir, senal, cuanto
     patrocinados: sinRepetir(pauta, fuera).slice(0, 3),
   }
 }
+
+/* ============================================================
+   TRAER PRODUCTOS CONCRETOS (para los espacios de las landings)
+   ============================================================
+
+   Intelligent Search NO sirve para esto: acepta el parametro fq y lo
+   IGNORA. Comprobado: /product_search/?query=&fq=productId:1&fq=productId:2
+   devuelve los 53 productos del catalogo, no dos. Quien si respeta fq es el
+   catalogo clasico, y ademas acepta el slug de la URL, que es lo unico que
+   una persona puede copiar sin entrar al admin.
+
+   Dos avisos sobre la forma que devuelve el catalogo, distinta a la de IS:
+
+   1. Las especificaciones NO vienen en p.properties sino como arreglos en la
+      raiz del producto ("Marca vehículo": ["BMW"]), con sus nombres listados
+      en allSpecifications. Sin traducirlas, paraQueSirve() no encuentra nada
+      y un bomper de BMW Serie 1 saldria sin rotulo de vehiculo.
+   2. p.link viene ABSOLUTO y con el host del workspace
+      (https://devwilbis--onewstore.myvtex.com/...). Usarlo deja la tienda
+      llena de enlaces clavados a un workspace de desarrollo que manaña no
+      existe. Se descarta y se arma la ruta desde linkText.
+*/
+const CAT = '/api/catalog_system/pub/products/search'
+
+export function aProductoDeCatalogo(p) {
+  const properties = (p.allSpecifications || []).map(nombre => ({
+    name: nombre,
+    values: p[nombre] || [],
+  }))
+  return aProducto({ ...p, link: null, properties })
+}
+
+/* Trae los productos pedidos y los devuelve EN EL ORDEN EN QUE SE PIDIERON.
+   Un espacio pautado se vende en una posicion; si el catalogo los devuelve
+   en otro orden, el anunciante no recibe lo que pago.
+
+   Acepta ids ("11") y slugs ("bomper-delantero-bmw-serie-1"). */
+export async function porIds(lista, senal) {
+  const claves = (Array.isArray(lista) ? lista : String(lista || '').split(','))
+    .map(s => String(s || '').trim())
+    .filter(Boolean)
+  if (!claves.length) return []
+
+  const esId = c => /^[0-9]+$/.test(c)
+  const ids = claves.filter(esId)
+  const slugs = claves.filter(c => !esId(c))
+
+  /* Los ids van en UNA sola llamada; los slugs, uno por uno (el catalogo no
+     deja pedir varios slugs juntos). Se topan a 12 para que un dedazo en el
+     Site Editor no dispare doce peticiones. */
+  const porId = ids.length
+    ? pedir(CAT + '?' + ids.slice(0, 12).map(i => 'fq=productId:' + encodeURIComponent(i)).join('&'), senal)
+    : Promise.resolve([])
+  const porSlug = Promise.all(
+    slugs.slice(0, 12).map(s => pedir(CAT + '/' + encodeURIComponent(s) + '/p', senal))
+  )
+
+  const [a, b] = await Promise.all([porId, porSlug])
+  /* El de ids devuelve un arreglo de productos; el de slug devuelve un
+     arreglo por cada slug. Hay que aplanar el segundo antes de juntarlos. */
+  const deSlugs = (b || [])
+    .filter(Boolean)
+    .reduce((acc, x) => acc.concat(Array.isArray(x) ? x : [x]), [])
+  const crudos = (Array.isArray(a) ? a : []).concat(deSlugs)
+
+  /* Indice por id y por slug para poder devolverlos en el orden pedido. */
+  const porClave = {}
+  crudos.filter(Boolean).forEach(p => {
+    const prod = aProductoDeCatalogo(p)
+    if (p.productId) porClave[String(p.productId)] = prod
+    if (p.linkText) porClave[p.linkText] = prod
+  })
+
+  const vistos = {}
+  return claves
+    .map(c => porClave[c])
+    .filter(p => p && !vistos[p.id] && (vistos[p.id] = true))
+}
+
+/* ============================================================
+   LA RUTA DE FACETAS DEL VEHICULO GUARDADO
+   ============================================================
+
+   MARCA Y MODELO VAN JUNTOS, SIEMPRE. Nunca solo la marca.
+
+   Las especificaciones de un producto son listas PARALELAS que NO se
+   emparejan entre si. La llanta Michelin 185/65R15 del catalogo declara:
+
+     Marca vehículo: Renault, Chevrolet, Kia, Hyundai, Nissan
+     Modelo:         Logan,   Sail,      Rio, Accent,  March
+
+   Esa llanta es para el Kia RIO. Pero filtrando solo por
+   marca-vehiculo/kia tambien aparece para alguien que guardo un Kia
+   PICANTO, y no hay nada en las facetas que diga que "Kia" va con "Rio" y
+   no con "Picanto". Ofrecersela al del Picanto —y encima bajo un titulo que
+   dice "para tu Kia Picanto"— es exactamente la recomendacion que termina
+   en devolucion.
+
+   Con marca Y modelo el filtro exige las dos, y la llanta solo sale para
+   quien guardo un Rio. Es mas estricto y a veces devuelve cero; cero es la
+   respuesta correcta cuando no hay nada declarado.
+
+   El año se deja fuera a proposito: los productos se declaran para rangos y
+   casi nunca estrecha, pero cuando estrecha deja la fila vacia sin motivo.
+   ============================================================ */
+export function rutaDeVehiculo(seccion, v) {
+  if (!v || !v.marca || !v.modelo || seccion === 'herramientas') return null
+  const t = x => encodeURIComponent(String(x).toLowerCase())
+  return 'category-1/' + seccion + '/marca-vehiculo/' + t(v.marca) + '/modelo/' + t(v.modelo)
+}

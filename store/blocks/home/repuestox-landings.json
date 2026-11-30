@@ -3,51 +3,77 @@
     "blocks": [
       "flex-layout.row#repuestox-splash",
       "slider-layout#rx-hero-carros",
+      "rx-recomendados#carros",
       "flex-layout.row#rx-lineas-section-carros",
-      "flex-layout.row#rx-productos-carros",
-      "flex-layout.row#carros-cta-banner"
+      "rx-confianza#rx",
+      "rx-destacado#carros",
+      "preguntas#rx-home",
+      "rx-whatsapp#rx"
     ]
   },
   "store.custom#landing-motos": {
     "blocks": [
       "flex-layout.row#repuestox-splash",
       "slider-layout#rx-hero-motos",
-      "flex-layout.row#rx-lineas-section-motos"
+      "rx-recomendados#motos",
+      "flex-layout.row#rx-lineas-section-motos",
+      "rx-confianza#rx",
+      "rx-destacado#motos",
+      "preguntas#rx-home",
+      "rx-whatsapp#rx"
     ]
   },
-  "flex-layout.row#carros-cta-banner": {
+  "rx-recomendados#carros": {
     "props": {
-      "fullWidth": true,
-      "blockClass": "carrosCtaBanner"
-    },
-    "children": [
-      "flex-layout.col#carros-cta-banner-content"
-    ]
-  },
-  "flex-layout.col#carros-cta-banner-content": {
-    "props": {
-      "blockClass": "carrosCtaBannerContent",
-      "verticalAlign": "middle",
-      "horizontalAlign": "center",
-      "width": "100%"
-    },
-    "children": [
-      "rich-text#carros-cta-banner-title",
-      "rich-text#carros-cta-banner-button"
-    ]
-  },
-  "rich-text#carros-cta-banner-title": {
-    "props": {
-      "text": "## ¿No encuentras el repuesto que buscas?",
-      "textAlignment": "CENTER",
-      "blockClass": "carrosCtaBannerTitle"
+      "titulo": "Recomendados para ti",
+      "cuantos": 12,
+      "verMasTexto": "Ver todo",
+      "verMasUrl": "/carros"
     }
   },
-  "rich-text#carros-cta-banner-button": {
+  "rx-recomendados#motos": {
     "props": {
-      "text": "[Escríbenos y lo conseguimos](/contacto)",
-      "textAlignment": "CENTER",
-      "blockClass": "carrosCtaBannerButton"
+      "titulo": "Recomendados para ti",
+      "cuantos": 12,
+      "verMasTexto": "Ver todo",
+      "verMasUrl": "/motos"
     }
+  },
+  "rx-recomendados#herramientas": {
+    "props": {
+      "titulo": "Recomendados para ti",
+      "cuantos": 12,
+      "verMasTexto": "Ver todo",
+      "verMasUrl": "/herramientas"
+    }
+  },
+  "rx-confianza#rx": {
+    "props": {}
+  },
+  "rx-destacado#carros": {
+    "props": {
+      "titulo": "El que más sale"
+    }
+  },
+  "rx-destacado#motos": {
+    "props": {
+      "titulo": "El que más sale"
+    }
+  },
+  "rx-destacado#herramientas": {
+    "props": {
+      "titulo": "El que más sale"
+    }
+  },
+  "preguntas#rx-home": {
+    "props": {
+      "variante": "seccion",
+      "titulo": "Preguntas frecuentes",
+      "cuantas": 6,
+      "verTodasTexto": "Ver todas las preguntas"
+    }
+  },
+  "rx-whatsapp#rx": {
+    "props": {}
   }
 }

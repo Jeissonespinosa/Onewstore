@@ -210,7 +210,14 @@ class TestBloques(unittest.TestCase):
                 for u in links:
                     if u.startswith(('http', '#', 'mailto:', 'tel:')):
                         continue
-                    if u.split('?')[0] not in known:
+                    # Se compara la RUTA sola: ni la query ni el ancla
+                    # cambian a que pagina lleva el enlace. Los enlaces de
+                    # politicas del footer (/politicas#devoluciones) son
+                    # anclas dentro de /politicas, que si existe; sin
+                    # recortar el '#' salian los cinco como rotos, y un test
+                    # que grita en cinco enlaces buenos tapa el malo.
+                    ruta = u.split('?')[0].split('#')[0]
+                    if ruta not in known:
                         bad.append((u, bid, os.path.relpath(f, REPO)))
         self.assertEqual(bad, [])
 

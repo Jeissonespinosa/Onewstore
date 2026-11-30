@@ -12,7 +12,9 @@ const codigo = src
   .replace(/^export (async function|function|const) /gm, '$1 ')
   .replace(/^export .*$/gm, '')
 eval(codigo + '\nglobal.aProducto = aProducto; global.pesos = pesos;' +
-     'global.rutaFacet = rutaFacet; global.conTope = conTope; global.loDeAbajo = loDeAbajo;')
+     'global.rutaFacet = rutaFacet; global.conTope = conTope; global.loDeAbajo = loDeAbajo;' +
+     'global.porIds = porIds; global.aProductoDeCatalogo = aProductoDeCatalogo;' +
+     'global.rutaDeVehiculo = rutaDeVehiculo;')
 
 let fallos = 0
 const prueba = (nombre, real, esperado) => {
@@ -132,6 +134,130 @@ const conVehiculo = (id, nombre, marca, modelo) => prod(id, nombre, [
     abajo.deLaCategoria.map(p => p.paraQue), ['Bajaj Pulsar 200 NS'])
   prueba('y ningun universal lleva rotulo de vehiculo',
     abajo.universales.filter(p => p.paraQue), [])
+
+
+  /* ============================================================
+     ESPACIOS DE LAS LANDINGS: traer productos concretos
+     ============================================================ */
+
+  /* El catalogo clasico devuelve otra forma que Intelligent Search. */
+  const crudoCat = (id, slug, nombre, specs = {}) => ({
+    productId: id,
+    linkText: slug,
+    productName: nombre,
+    brand: 'Bosch',
+    /* Absoluto y con el host del WORKSPACE: si se usa, la tienda queda llena
+       de enlaces a un workspace de desarrollo. */
+    link: 'https://devwilbis--onewstore.myvtex.com/' + slug + '/p',
+    allSpecifications: Object.keys(specs),
+    ...specs,
+    items: [{
+      images: [{ imageUrl: 'https://x/' + id + '.png' }],
+      sellers: [{ commertialOffer: { Price: 100000, ListPrice: 100000, AvailableQuantity: 5 } }],
+    }],
+  })
+
+  console.log('\n=== la forma del catalogo se traduce bien ===')
+  {
+    const p = aProductoDeCatalogo(
+      crudoCat('11', 'bomper-bmw-serie-1', 'Bómper delantero BMW Serie 1',
+        { 'Marca vehículo': ['BMW'], Modelo: ['Serie 1'] })
+    )
+    // Las especificaciones del catalogo NO vienen en properties sino en la
+    // raiz. Sin traducirlas, el bomper saldria sin rotulo de vehiculo y
+    // alguien con un Corolla lo compraria.
+    prueba('el rotulo de vehiculo se arma desde allSpecifications', p.paraQue, 'BMW Serie 1')
+    // p.link del catalogo apunta al workspace: hay que ignorarlo.
+    prueba('la url se arma desde linkText, no desde link', p.url, '/bomper-bmw-serie-1/p')
+    prueba('nombre', p.nombre, 'Bómper delantero BMW Serie 1')
+    prueba('precio', p.precioTexto, '$ 100.000')
+  }
+
+  console.log('\n=== porIds respeta el ORDEN pedido ===')
+  {
+    // Un espacio pautado se vende EN UNA POSICION. Si el catalogo devuelve los
+    // productos en otro orden, el anunciante no recibe lo que pago.
+    const pedidas = []
+    global.fetch = async url => {
+      pedidas.push(url)
+      if (url.indexOf('fq=productId') >= 0) {
+        // A proposito al reves de como se pidieron.
+        return { ok: true, json: async () => [
+          crudoCat('30', 'c', 'Tercero'),
+          crudoCat('10', 'a', 'Primero'),
+          crudoCat('20', 'b', 'Segundo'),
+        ] }
+      }
+      return { ok: true, json: async () => [] }
+    }
+    const r = await porIds('10,20,30')
+    prueba('vuelven en el orden pedido', r.map(p => p.nombre), ['Primero', 'Segundo', 'Tercero'])
+    prueba('los ids van en UNA sola peticion', pedidas.length, 1)
+  }
+
+  console.log('\n=== porIds acepta slugs y mezcla ===')
+  {
+    global.fetch = async url => {
+      if (url.indexOf('fq=productId:10') >= 0) {
+        return { ok: true, json: async () => [crudoCat('10', 'a', 'El del id')] }
+      }
+      if (url.indexOf('/search/mi-slug/p') >= 0) {
+        return { ok: true, json: async () => [crudoCat('77', 'mi-slug', 'El del slug')] }
+      }
+      return { ok: true, json: async () => [] }
+    }
+    prueba('id + slug, en orden', (await porIds('10,mi-slug')).map(p => p.nombre),
+      ['El del id', 'El del slug'])
+    prueba('slug primero, tambien en orden', (await porIds(' mi-slug , 10 ')).map(p => p.nombre),
+      ['El del slug', 'El del id'])
+  }
+
+  console.log('\n=== porIds no se cae con basura ===')
+  {
+    global.fetch = async () => ({ ok: true, json: async () => [] })
+    prueba('vacio', await porIds(''), [])
+    prueba('nulo', await porIds(null), [])
+    prueba('solo comas', await porIds(',,,'), [])
+    // Un id que no existe no debe dejar un hueco ni un undefined en la lista.
+    prueba('id inexistente se omite', await porIds('99999'), [])
+  }
+
+  console.log('\n=== porIds no repite ===')
+  {
+    global.fetch = async url => (url.indexOf('fq=productId') >= 0
+      ? { ok: true, json: async () => [crudoCat('10', 'a', 'Uno')] }
+      : { ok: true, json: async () => [] })
+    // El mismo producto pedido por id y por slug es UN producto.
+    prueba('id repetido sale una vez', (await porIds('10,10')).length, 1)
+  }
+
+
+  console.log('\n=== el filtro por vehiculo exige MARCA Y MODELO ===')
+  // Las especificaciones de un producto son listas PARALELAS que no se
+  // emparejan. La llanta Michelin del catalogo declara:
+  //   Marca: Renault, Chevrolet, Kia, Hyundai, Nissan
+  //   Modelo: Logan,  Sail,      Rio, Accent,  March
+  // Es para el Kia RIO. Filtrando solo por marca-vehiculo/kia tambien le
+  // sale a quien guardo un Kia PICANTO, y nada en las facetas dice que
+  // "Kia" va con "Rio". Esa recomendacion termina en devolucion.
+  prueba('lleva marca Y modelo',
+    rutaDeVehiculo('carros', { marca: 'Chevrolet', modelo: 'Aveo' }),
+    'category-1/carros/marca-vehiculo/chevrolet/modelo/aveo')
+  prueba('SIN modelo no se filtra: mejor nada que la pieza de otro',
+    rutaDeVehiculo('carros', { marca: 'Kia' }), null)
+  prueba('el año no entra (los productos se declaran por rangos)',
+    rutaDeVehiculo('carros', { marca: 'Chevrolet', modelo: 'Aveo', ano: 2012 }),
+    'category-1/carros/marca-vehiculo/chevrolet/modelo/aveo')
+  prueba('motos igual',
+    rutaDeVehiculo('motos', { marca: 'Bajaj', modelo: 'Boxer CT 100' }),
+    'category-1/motos/marca-vehiculo/bajaj/modelo/boxer%20ct%20100')
+
+  console.log('\n=== en herramientas NO se filtra por vehiculo ===')
+  // Una copa de 14 no depende del carro.
+  prueba('herramientas, aunque haya vehiculo guardado',
+    rutaDeVehiculo('herramientas', { marca: 'Chevrolet', modelo: 'Aveo' }), null)
+  prueba('sin vehiculo', rutaDeVehiculo('carros', null), null)
+  prueba('vehiculo vacio', rutaDeVehiculo('carros', {}), null)
 
   console.log(fallos ? `\n${fallos} PRUEBAS FALLIDAS` : '\nTodas las pruebas pasaron')
   process.exit(fallos ? 1 : 0)

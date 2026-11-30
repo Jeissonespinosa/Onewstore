@@ -1,0 +1,14 @@
+{
+  "store.custom#politicas": {
+    "blocks": [
+      "rx-politicas#rx"
+    ]
+  },
+  // Los documentos llegan del abogado (spec 001) y se pegan en
+  // Admin > Storefront > Site Editor. Mientras esten vacios, cada seccion
+  // publica el aviso de que esta en revision y ofrece /contacto: el enlace
+  // del footer nunca cae en un 404 y no se inventa ninguna condicion.
+  "rx-politicas#rx": {
+    "props": {}
+  }
+}

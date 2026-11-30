@@ -34,6 +34,13 @@
       "description": "Cómo saber si un repuesto le sirve a tu vehículo, dónde ver el año y el motor en la licencia de tránsito, y qué significa que una pieza sirva para cualquier vehículo."
     }
   },
+  "store.custom#politicas": {
+    "path": "/politicas",
+    "title": "Políticas | Repuestox",
+    "metaTags": {
+      "description": "Términos y condiciones, devoluciones y derecho de retracto, garantía, tratamiento de datos personales y envíos de Repuestox."
+    }
+  },
   "store.custom#landing-herramientas": {
     "path": "/herramientas",
     "title": "Herramienta de taller | Repuestox",

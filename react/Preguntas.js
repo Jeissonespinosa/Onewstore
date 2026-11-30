@@ -27,6 +27,7 @@
  */
 import React, { useState } from 'react'
 import { useCssHandles } from 'vtex.css-handles'
+import { useRevelar, clasesRev, retardo } from './rxRevelar'
 
 const CSS_HANDLES = ['preguntas']
 const RED = '#FF371E'
@@ -92,9 +93,20 @@ export default function Preguntas({
 
   cierreTexto = '¿No resolvimos tu duda?',
   cierreEnlace = 'Escríbenos',
+
+  /* "pagina" = la pagina /preguntas-frecuentes, con h1 y los grupos.
+     "seccion" = el bloque de las landings: h2, sin grupos, recortado y con
+     enlace a la pagina completa. El CONTENIDO es el mismo en los dos, y a
+     proposito: dos listas de preguntas que se editan por separado terminan
+     contestando distinto a la misma pregunta. */
+  variante = 'pagina',
+  cuantas = 6,
+  verTodasTexto = 'Ver todas las preguntas',
 }) {
   const handles = useCssHandles(CSS_HANDLES)
   const [abierta, setAbierta] = useState(null)
+  const esSeccion = variante === 'seccion'
+  const [refRev, visible] = useRevelar()
 
   const grupos = [
     { nombre: grupo1, items: [[p1, r1], [p2, r2], [p3, r3], [p4, r4], [p5, r5], [p6, r6], [p7, r7]] },
@@ -103,6 +115,11 @@ export default function Preguntas({
     /* Una pregunta sin respuesta no se pinta, y un grupo sin preguntas tampoco. */
     .map(g => ({ ...g, items: g.items.filter(([p, r]) => String(p || '').trim() && String(r || '').trim()) }))
     .filter(g => g.items.length)
+
+  /* En la landing no se pintan los grupos: es una lista sola, recortada a
+     las primeras, que son las que de verdad evitan una devolucion. */
+  const tope = Math.max(2, Math.min(12, Number(cuantas) || 6))
+  const planas = grupos.reduce((acc, g) => acc.concat(g.items), []).slice(0, tope)
 
   const css = `
     .rx-pf{max-width:52rem;margin:0 auto;padding:2rem 1rem 3.5rem;color:${INK};font-family:inherit}
@@ -128,11 +145,69 @@ export default function Preguntas({
     .rx-pf__cierre a{display:inline-block;background:${RED};color:#fff;font-weight:800;
       font-size:.875rem;padding:.6rem 1.15rem;border-radius:999px;text-decoration:none}
     .rx-pf__cierre a:hover{filter:brightness(.93)}
+    .rx-pf--sec{max-width:96rem;padding:2.5rem 1rem}
+    .rx-pf--sec .rx-pf__h2{font-size:1.375rem;line-height:1.15;letter-spacing:-.02em;
+      font-weight:800;margin:0}
+    .rx-pf--sec .rx-pf__lista{max-width:52rem;margin:1.25rem auto 0}
+    .rx-pf__cab{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;
+      flex-wrap:wrap}
+    .rx-pf__todas{font-size:.8125rem;font-weight:800;color:${RED};text-decoration:none;
+      white-space:nowrap}
+    .rx-pf__todas:hover{text-decoration:underline}
+    .rx-rev{opacity:1;transform:none}
+    .rx-rev--oculto{opacity:0;transform:translateY(1.25rem)}
+    .rx-rev--entra{animation:rxEntra .62s cubic-bezier(.22,.61,.36,1) both}
+    @keyframes rxEntra{0%{opacity:0;transform:translateY(1.25rem)}100%{opacity:1;transform:none}}
     @media screen and (min-width:48rem){
       .rx-pf{padding:3rem 1.5rem 4.5rem}
       .rx-pf__h1{font-size:2.5rem}
+      .rx-pf--sec{padding:3.5rem 1.5rem}
+      .rx-pf--sec .rx-pf__h2{font-size:1.75rem}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .rx-rev,.rx-rev--oculto,.rx-rev--entra{opacity:1!important;transform:none!important;
+        animation:none!important}
     }
   `
+
+  const item = ([p, r], i) => {
+    const esta = abierta === p
+    return (
+      <div className={`rx-pf__item${esta ? ' rx-pf__item--abierta' : ''}`
+        + (esSeccion ? ' ' + clasesRev(visible, i) : '')}
+        style={esSeccion ? retardo(visible, i) : undefined} key={p}>
+        <button type="button" className="rx-pf__boton" aria-expanded={esta}
+          onClick={() => setAbierta(esta ? null : p)}>
+          <span>{p}</span>
+          <svg className="rx-pf__mas" width="14" height="14" viewBox="0 0 14 14"
+            fill="none" stroke={RED} strokeWidth="2.2" strokeLinecap="round"
+            aria-hidden="true">
+            <path d="M7 1v12M1 7h12" />
+          </svg>
+        </button>
+        {esta ? <p className="rx-pf__resp">{r}</p> : null}
+      </div>
+    )
+  }
+
+  /* La landing: una lista sola, sin grupos y sin el h1 de la pagina (ya hay
+     un h1 arriba en la landing; dos h1 en la misma pagina es un error de
+     estructura que ademas despista a un lector de pantalla). */
+  if (esSeccion) {
+    if (!planas.length) return null
+    return (
+      <section className={`rx-pf rx-pf--sec ${handles.preguntas || ''}`} ref={refRev}>
+        <style>{css}</style>
+        <div className="rx-pf__cab">
+          <h2 className="rx-pf__h2">{titulo}</h2>
+          {verTodasTexto
+            ? <a className="rx-pf__todas" href="/preguntas-frecuentes">{verTodasTexto} →</a>
+            : null}
+        </div>
+        <div className="rx-pf__lista">{planas.map(item)}</div>
+      </section>
+    )
+  }
 
   return (
     <section className={`rx-pf ${handles.preguntas || ''}`}>
@@ -143,23 +218,7 @@ export default function Preguntas({
       {grupos.map(g => (
         <div className="rx-pf__grupo" key={g.nombre}>
           <h2 className="rx-pf__gh">{g.nombre}</h2>
-          {g.items.map(([p, r]) => {
-            const esta = abierta === p
-            return (
-              <div className={`rx-pf__item${esta ? ' rx-pf__item--abierta' : ''}`} key={p}>
-                <button type="button" className="rx-pf__boton" aria-expanded={esta}
-                  onClick={() => setAbierta(esta ? null : p)}>
-                  <span>{p}</span>
-                  <svg className="rx-pf__mas" width="14" height="14" viewBox="0 0 14 14"
-                    fill="none" stroke={RED} strokeWidth="2.2" strokeLinecap="round"
-                    aria-hidden="true">
-                    <path d="M7 1v12M1 7h12" />
-                  </svg>
-                </button>
-                {esta ? <p className="rx-pf__resp">{r}</p> : null}
-              </div>
-            )
-          })}
+          {g.items.map(item)}
         </div>
       ))}
 
@@ -184,6 +243,18 @@ const props = {
   grupo2: texto('Grupo 2 — título'),
   cierreTexto: texto('Cierre — texto'),
   cierreEnlace: texto('Cierre — botón'),
+  variante: {
+    title: 'Dónde se usa',
+    description: 'Página = /preguntas-frecuentes. Sección = el bloque de las landings.',
+    type: 'string',
+    enum: ['pagina', 'seccion'],
+    enumNames: ['Página completa', 'Sección de la landing'],
+    default: 'pagina',
+  },
+  cuantas: {
+    title: 'Cuántas en la sección', type: 'number', default: 6,
+  },
+  verTodasTexto: texto('Sección — enlace a la página completa'),
 }
 for (let i = 1; i <= 11; i++) {
   props['p' + i] = texto('Pregunta ' + i)

@@ -159,6 +159,7 @@ Definidas en `store/routes.json`:
 | `/quienes-somos` | `store.custom#quienes-somos` |
 | `/contacto` | `store.custom#contacto` |
 | `/preguntas-frecuentes` | `store.custom#preguntas` |
+| `/politicas` | `store.custom#politicas` (TyC, devoluciones, garantía, datos, envíos) |
 | `/carros/<macro>[/<sub>][/<hoja>]` | `store.custom#carros-...` (generadas) |
 | `/motos/<macro>[/<sub>][/<hoja>]` | `store.custom#motos-...` (generadas) |
 | `/herramientas` y `/herramientas/<macro>[/<hoja>]` | `store.custom#landing-herramientas`, `store.custom#herramientas-...` (generadas) |
@@ -214,6 +215,26 @@ sin `titleTag` la home se queda **sin `<title>`**. Los títulos de las rutas pro
 **Master Data › entidad `contact`** — el schema `site-contact` del formulario de
 `/contacto`. Creado el 2026-11-27 a partir de `docs/contact-schema.json`. Si falta, el
 formulario muestra "Error al cargar el formulario" (ver `store/blocks/contacto.jsonc`).
+
+**Secciones de las landings** — tres cosas esperan un dato del negocio y
+mientras tanto la tienda dice la verdad en vez de inventarla:
+
+| Qué | Dónde se pone | Mientras no esté |
+|---|---|---|
+| Textos de las políticas | Site Editor › `rx-politicas#rx` › Política N — documento | Cada política publica "en revisión legal" y ofrece `/contacto` |
+| Número de WhatsApp | Site Editor › `rx-whatsapp#rx` › Número | El botón lleva a `/contacto` |
+| Plazos de envío y pasarela | Site Editor › `rx-confianza#rx` › Tarjeta 1 y 2 — texto | Texto genérico que no promete plazos |
+
+**Espacios pautados** — para vender un espacio en "Recomendados para ti" no hace
+falta contratar nada: Site Editor › `rx-recomendados#<sección>` › Espacios pautados,
+con los ids o slugs separados por coma **en el orden en que se pagaron**. Salen
+marcados "Patrocinado" (Ley 1480 de 2011). Si algún día se contrata VTEX Ads, sus
+productos aparecen solos en la misma fila, sin tocar código.
+
+**"Lo más vendido"** — hoy el producto lo elige el equipo y el rótulo dice "Elegido
+por nosotros". VTEX acepta `sort=orders:desc` pero devuelve el mismo orden que la
+relevancia porque no hay ventas facturadas. Cuando las haya, se enciende
+`rx-destacado#<sección>` › "Ordenar por ventas reales" y el rótulo cambia solo.
 
 **Redirecciones (Storefront › Redirects)** — pendientes, para las rutas que se borraron:
 `/about-us`, `/faq`, `/contact-us` y las siete `/linea-productos/*`.

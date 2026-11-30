@@ -46,5 +46,8 @@
   },
   "rx-politicas": {
     "component": "RxPoliticas"
+  },
+  "rx-footer-cuerpo": {
+    "component": "RxFooterCuerpo"
   }
 }

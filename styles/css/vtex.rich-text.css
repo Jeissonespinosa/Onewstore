@@ -345,28 +345,6 @@
   font-weight: 500;
 }
 
-/* --- Footer: enlaces de la tienda ---
-   Hoy solo "Quienes somos". /faq y /contact-us siguen siendo el andamio de
-   VTEX, en ingles y con un telefono de Nueva York: enlazarlos seria mandar
-   al cliente a una pagina rota. Entran aqui cuando se reescriban. */
-.container--repuestoxFooterLinks {
-  justify-content: center;
-}
-
-.container--repuestoxFooterLinks .link {
-  color: #010101;
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-decoration: none;
-  border-bottom: 1.5px solid rgba(255, 55, 30, 0.45);
-  padding-bottom: 2px;
-}
-
-.container--repuestoxFooterLinks .link:hover {
-  color: #FF371E;
-  border-bottom-color: #FF371E;
-}
-
 /* --- Pagina que no existe ---
    Decia "PAGE NOT FOUND", en ingles y sin una sola salida. Las salidas van
    en rojo y separadas por puntos, como una fila de enlaces, no como un
@@ -404,26 +382,6 @@
 
 .container--rx404Salidas .link:hover {
   text-decoration: underline;
-}
-
-/* --- Footer: enlaces de la tienda ---
-   Hoy solo "Quienes somos". Las de ayuda entran cuando existan. */
-.container--repuestoxFooterLinks {
-  justify-content: center;
-}
-
-.container--repuestoxFooterLinks .link {
-  color: #010101;
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-decoration: none;
-  border-bottom: 1.5px solid rgba(255, 55, 30, 0.45);
-  padding-bottom: 2px;
-}
-
-.container--repuestoxFooterLinks .link:hover {
-  color: #FF371E;
-  border-bottom-color: #FF371E;
 }
 
 /* --- Contacto --- */
@@ -470,33 +428,4 @@
   margin: 0;
   font-size: 0.9375rem;
   color: #55555C;
-}
-
-/* --- Footer: la fila de politicas ---
-   Deliberadamente mas discreta que la fila de arriba (Quienes somos,
-   Preguntas, Contacto): son documentos legales que tienen que estar al
-   alcance y poder encontrarse, no competir por la atencion con la
-   navegacion. Sin subrayado rojo, un peso menos y texto mas pequeño.
-
-   Lo que NO se le baja es el contraste: #55555C sobre el fondo del footer
-   pasa AA, y un enlace legal ilegible es justo el reclamo que una
-   Superintendencia revisa primero. */
-.container--repuestoxFooterPoliticas {
-  justify-content: center;
-}
-
-.container--repuestoxFooterPoliticas .paragraph {
-  line-height: 1.9;
-}
-
-.container--repuestoxFooterPoliticas .link {
-  color: #55555C;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.container--repuestoxFooterPoliticas .link:hover {
-  color: #FF371E;
-  text-decoration: underline;
 }

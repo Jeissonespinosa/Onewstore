@@ -7,26 +7,25 @@
   },
   "footer-layout.desktop": {
     "children": [
-      "flex-layout.row#repuestox-footer-links",
-      "flex-layout.row#repuestox-footer-politicas",
+      "rx-footer-cuerpo#rx",
       "flex-layout.row#repuestox-footer-socials",
-      "flex-layout.row#footer-payments",
       "flex-layout.row#footer-credits"
     ]
   },
   "footer-layout.mobile": {
     "children": [
-      "flex-layout.row#repuestox-footer-links",
-      "flex-layout.row#repuestox-footer-politicas",
+      "rx-footer-cuerpo#rx",
       "flex-layout.row#repuestox-footer-socials",
-      "flex-layout.row#footer-payments",
       "flex-layout.row#footer-credits"
     ]
+  },
+  "rx-footer-cuerpo#rx": {
+    "props": {}
   },
   "flex-layout.row#repuestox-footer-socials": {
     "props": {
       "blockClass": "repuestoxSocials",
-      "paddingTop": 4,
+      "paddingTop": 0,
       "paddingBottom": 2,
       "horizontalAlign": "center",
       "preventHorizontalStretch": true
@@ -65,7 +64,7 @@
     "props": {
       "blockClass": "repuestoxSocialIcon",
       "src": "https://cdn.simpleicons.org/tiktok/1f2937",
-      "alt": "TikTok",
+      "alt": "Tiktok",
       "link": {
         "url": "https://www.tiktok.com/",
         "newTab": true,
@@ -73,76 +72,20 @@
       }
     }
   },
-  "flex-layout.row#footer-payments": {
-    "children": [
-      "accepted-payment-methods"
-    ],
-    "props": {
-      "blockClass": "payment-methods",
-      "paddingTop": 2,
-      "paddingBottom": 3,
-      "horizontalAlign": "center"
-    }
-  },
-  "accepted-payment-methods": {
-    "props": {
-      "paymentMethods": [
-        "MasterCard",
-        "Visa",
-        "Diners Club"
-      ]
-    }
-  },
   "flex-layout.row#footer-credits": {
-    "children": [
-      "rich-text#footer"
-    ],
     "props": {
       "blockClass": "credits",
       "paddingBottom": 4
-    }
+    },
+    "children": [
+      "rich-text#footer"
+    ]
   },
   "rich-text#footer": {
     "props": {
       "text": "© Repuestox · Todos los derechos reservados",
       "textAlignment": "CENTER",
       "blockClass": "footer"
-    }
-  },
-  "flex-layout.row#repuestox-footer-links": {
-    "props": {
-      "blockClass": "repuestoxFooterLinks",
-      "paddingTop": 4,
-      "paddingBottom": 0,
-      "horizontalAlign": "center"
-    },
-    "children": [
-      "rich-text#repuestox-footer-links"
-    ]
-  },
-  "rich-text#repuestox-footer-links": {
-    "props": {
-      "text": "[Quiénes somos](/quienes-somos) · [Preguntas frecuentes](/preguntas-frecuentes) · [Contacto](/contacto)",
-      "textAlignment": "CENTER",
-      "blockClass": "repuestoxFooterLinks"
-    }
-  },
-  "flex-layout.row#repuestox-footer-politicas": {
-    "props": {
-      "blockClass": "repuestoxFooterPoliticas",
-      "paddingTop": 2,
-      "paddingBottom": 0,
-      "horizontalAlign": "center"
-    },
-    "children": [
-      "rich-text#repuestox-footer-politicas"
-    ]
-  },
-  "rich-text#repuestox-footer-politicas": {
-    "props": {
-      "text": "[Términos y condiciones](/politicas#terminos) · [Devoluciones y retracto](/politicas#devoluciones) · [Garantía](/politicas#garantia) · [Tratamiento de datos](/politicas#datos) · [Envíos y entregas](/politicas#envios)",
-      "textAlignment": "CENTER",
-      "blockClass": "repuestoxFooterPoliticas"
     }
   }
 }

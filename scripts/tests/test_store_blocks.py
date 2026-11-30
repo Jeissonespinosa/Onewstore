@@ -355,6 +355,65 @@ class TestInterfaces(unittest.TestCase):
 
 
 class TestCss(unittest.TestCase):
+
+    def test_sin_selectores_de_tipo(self):
+        """Ningun selector de CSS puede nombrar una etiqueta HTML.
+
+        POR QUE EXISTE. El linter de VTEX trata los selectores de tipo como
+        deprecados y NO avisa: tumba el build entero con "App build failed:
+        Usage of deprecated CSS selectors". Ya costo dos veces:
+
+          1. from/to dentro de un @keyframes —son palabras clave, pero el
+             linter las cuenta como etiquetas—; se paso a 0%/100%.
+          2. "> div:nth-child(1)" para repartir las columnas del footer; sin
+             el "div" selecciona lo mismo y compila.
+
+        Y las dos veces el fallo llego por el log de vtex link varios
+        minutos despues, con la tienda sirviendo la version anterior. Esto
+        lo caza antes de linkear.
+        """
+        # Etiquetas que de verdad aparecerian en este theme. La lista corta
+        # a proposito: se busca el error comun, no escribir un parser.
+        etiquetas = (r'a|p|div|span|ul|ol|li|img|svg|button|input|label|table|'
+                     r'tr|td|th|h1|h2|h3|h4|h5|h6|section|article|header|footer|'
+                     r'nav|main|aside|form|from|to')
+        # Una etiqueta al principio de un selector, o detras de un
+        # combinador (espacio, >, +, ~), y no pegada a . # - _ ni dentro de
+        # una palabra.
+        patron = re.compile(
+            r'(?:^|[\s>+~,])(' + etiquetas + r')(?=[\s.:,{>+~\[]|$)',
+            re.MULTILINE)
+        # vtex.login.css queda fuera, y no por comodidad: el propio build
+        # lo dice en cada corrida —"CSS validation was skipped for the
+        # following apps because of their current major version:
+        # vtex.login@2.x"—, asi que sus 5 selectores de tipo no tumban nada
+        # HOY. El mismo aviso agrega "Don't rely on this behavior when
+        # updating to a newer major version": el dia que login suba de
+        # mayor, hay que quitar esta excepcion y arreglarlos. Son
+        # .box input, dos searchBar input y dos svg.
+        EXENTOS = {'vtex.login.css'}
+        malos = []
+        for f in CSS_FILES:
+            if os.path.basename(f) in EXENTOS:
+                continue
+            texto = open(f, encoding='utf-8').read()
+            # Fuera los comentarios: ahi se habla de etiquetas sin que sean
+            # selectores.
+            texto = re.sub(r'/\*.*?\*/', '', texto, flags=re.S)
+            for linea in texto.split('\n'):
+                cuerpo = linea.strip()
+                # Solo lineas de SELECTOR: las de propiedad llevan ':' y ';'
+                # y no abren bloque.
+                if not cuerpo or cuerpo.startswith('@') or cuerpo.startswith('}'):
+                    continue
+                if not (cuerpo.endswith('{') or cuerpo.endswith(',')):
+                    continue
+                for m in patron.finditer(cuerpo):
+                    malos.append((os.path.relpath(f, REPO), cuerpo[:70], m.group(1)))
+        self.assertEqual(
+            malos, [],
+            'Selectores de tipo: el build de VTEX falla con ellos.\n' +
+            '\n'.join('%s: %s  -> "%s"' % x for x in malos))
     def test_ROJO_HOY_versiones_de_handles_coinciden_con_manifest(self):
         """
         SUPUESTO: los selectores :global(.vtex-<app>-<major>-x-...) usan el major del manifest.

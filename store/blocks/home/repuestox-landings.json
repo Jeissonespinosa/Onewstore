@@ -5,6 +5,7 @@
       "slider-layout#rx-hero-carros",
       "rx-texto-seccion#intro-carros",
       "rx-recomendados#carros",
+      "rx-visto#rx",
       "flex-layout.row#rx-lineas-section-carros",
       "rx-confianza#rx",
       "rx-destacado#carros",
@@ -19,6 +20,7 @@
       "slider-layout#rx-hero-motos",
       "rx-texto-seccion#intro-motos",
       "rx-recomendados#motos",
+      "rx-visto#rx",
       "flex-layout.row#rx-lineas-section-motos",
       "rx-confianza#rx",
       "rx-destacado#motos",
@@ -121,5 +123,8 @@
       "titulo": "Herramienta para taller y para la casa",
       "cuerpo": "Esta sección no se filtra por vehículo, y es a propósito: una copa de 14 o un torquímetro no dependen del carro que tengas.\n\nHay herramienta manual —llaves, copas, torquímetros, extractores—, herramienta eléctrica y neumática, equipos de taller como gatos, prensas y cargadores de batería, equipos de diagnóstico y medición, y todo lo de cuidado y limpieza.\n\nSi vas a hacer un trabajo puntual, mira también los consumibles: guantes, cintas, abrazaderas, tornillería y siliconas son lo que más se olvida y lo que detiene el trabajo a mitad."
     }
+  },
+  "rx-visto#rx": {
+    "props": {}
   }
 }

@@ -1,6 +1,7 @@
 {
   "store.product": {
     "children": [
+      "rx-visto-anotar#rx",
       "flex-layout.row#product-breadcrumb",
       "condition-layout.product#availability",
       "flex-layout.row#description",
@@ -183,5 +184,11 @@
         "Pinterest": true
       }
     }
+  },
+
+  // No se ve. Guarda en el navegador de quien mira
+  // para la seccion "Lo que viste" de las landings.
+  "rx-visto-anotar#rx": {
+    "props": {}
   }
 }

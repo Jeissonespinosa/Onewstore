@@ -295,3 +295,67 @@
 :global(.vtex-flex-layout-0-x-flexRowContent--rxLineasGrid) :global(.vtex-flex-layout-0-x-flexCol--rxLineaCard):hover .imageElement--rxLineaImage {
   transform: scale(1.16);
 }
+
+/* ============================================================
+   TARJETA DE MACRO CON ICONO DE MARCA (rxLineaIcono)
+   ============================================================
+   Siete macros de /carros ya tienen su icono (Wilbis los paso en
+   referencias/categoria carros). Las demas siguen con el marco punteado
+   "REEMPLAZAR" hasta que lleguen los suyos.
+
+   POR QUE NO REUSA .rxLineaImage. Esa clase arrastra dos parches que
+   existen para FOTOS DE PRODUCTO y aqui hacen daño:
+
+     - transform: scale(1.22), para compensar el margen blanco que traen
+       los PNG dentro del lienzo. Estos SVG vienen recortados al dibujo:
+       escalarlos los saca de la tarjeta.
+     - mix-blend-mode: multiply, para fundir el fondo blanco del PNG con
+       el panel. Multiplicar por blanco devuelve el fondo, asi que los
+       blancos INTERIORES del icono —el cuerpo de la bateria, la banda de
+       la llanta— se volverian del color del panel y el dibujo quedaria
+       hueco. Ese blanco es parte del trazo, no un fondo: comprobado
+       montando los PDF sobre verde, no hay ningun fondo que quitar.
+
+   El icono tampoco se estira: es cuadrado (160x160) y la tarjeta es
+   apaisada, asi que va contenido y centrado.
+   ============================================================ */
+.imageElement--rxLineaIcono {
+  display: block;
+  width: auto;
+  height: 7.5rem;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center center;
+  transition: transform 0.35s ease;
+}
+
+@media screen and (min-width: 48em) {
+  .imageElement--rxLineaIcono {
+    height: 9rem;
+  }
+}
+
+.imageElementLink--rxLineaIcono {
+  display: block;
+}
+
+:global(.vtex-flex-layout-0-x-flexCol--rxLineaCard):hover .imageElement--rxLineaIcono {
+  transform: scale(1.06);
+}
+
+/* Mas chico en la cuadricula densa de subcategorias, igual que las fotos. */
+:global(.vtex-flex-layout-0-x-flexRowContent--rxLineasGrid) .imageElement--rxLineaIcono {
+  height: 5.5rem;
+}
+
+@media screen and (min-width: 64em) {
+  :global(.vtex-flex-layout-0-x-flexRowContent--rxLineasGrid) .imageElement--rxLineaIcono {
+    height: 6.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imageElement--rxLineaIcono {
+    transition: none;
+  }
+}

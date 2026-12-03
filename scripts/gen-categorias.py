@@ -296,6 +296,41 @@ def svg_text(label):
             .replace('"', '&quot;').replace("'", '&apos;'))
 
 
+ICONOS_MARCA = {}
+_ruta_iconos = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            'catalogo', 'iconos-categorias.json')
+try:
+    with open(_ruta_iconos, encoding='utf-8') as _fh:
+        ICONOS_MARCA = (json.load(_fh) or {}).get('marca', {}) or {}
+except (IOError, ValueError):
+    # Sin el archivo todo sigue con el placeholder: no es motivo para no generar.
+    ICONOS_MARCA = {}
+
+
+def icono_de(seccion, nombre):
+    """El icono de marca de esa macro, o None.
+
+    Va por SECCION a proposito. Los nombres de macro se repiten entre
+    carros y motos —Baterias, Frenos, Llantas y rines, Filtros...— pero el
+    dibujo no sirve para las dos: el de bateria es una bateria de carro y el
+    de llanta lleva rin de automovil. Puestos en motos serian un error de
+    catalogo dibujado.
+    """
+    return (ICONOS_MARCA.get(seccion) or {}).get(nombre)
+
+
+def imagen_de_macro(seccion, nombre, etiqueta):
+    """El icono de marca si existe para esa macro; si no, el placeholder.
+
+    Wilbis paso 7 iconos para las macros de carros (referencias/categoria
+    carros/*.pdf). Las demas siguen con REEMPLAZAR hasta que lleguen los
+    suyos: media cuadricula con icono y media con el marco punteado se lee
+    como lo que es, trabajo a medio hacer.
+    """
+    icono = icono_de(seccion, nombre)
+    return icono if icono else placeholder(etiqueta)
+
+
 def placeholder(label):
     label = svg_text(label)
     return ("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'>"
@@ -808,10 +843,15 @@ def build_and_write(NODES, RAILS, routes):
                 'props': {'blockClass': 'rxLineaMedia', 'width': '100%'},
                 'children': ['image#%s-img' % cid],
             }
+            _tiene_icono = icono_de(SECTIONS.get(sec, sec), m['nombre']) is not None
             rail['image#%s-img' % cid] = {
                 'props': {
-                    'blockClass': 'rxLineaImage',
-                    'src': placeholder('%s %02d / %s' % (sec, i, m['nombre'])),
+                    # Un icono de linea no es una foto de producto: no lleva
+                    # el multiply ni el scale que compensan el margen blanco
+                    # de los PNG. Por eso clase propia.
+                    'blockClass': 'rxLineaIcono' if _tiene_icono else 'rxLineaImage',
+                    'src': imagen_de_macro(SECTIONS.get(sec, sec), m['nombre'],
+                                           '%s %02d / %s' % (sec, i, m['nombre'])),
                     'alt': m['nombre'],
                     'link': {'url': m['path'], 'newTab': False, 'attributeNofollow': False},
                 }
@@ -837,6 +877,7 @@ def build_and_write(NODES, RAILS, routes):
                    'flex-layout.row#rx-p-landing-herramientas-banner',
                    'rx-texto-seccion#intro-herramientas',
                    'rx-recomendados#herramientas',
+                   'rx-visto#rx',
                    'flex-layout.row#rx-lineas-section-herramientas',
                    'rx-confianza#rx',
                    'rx-destacado#herramientas',

@@ -52,5 +52,11 @@
   },
   "rx-texto-seccion": {
     "component": "RxTextoSeccion"
+  },
+  "rx-visto": {
+    "component": "RxVisto"
+  },
+  "rx-visto-anotar": {
+    "component": "RxVistoAnotar"
   }
 }

@@ -145,14 +145,25 @@ export default function RxRecomendados({
   if (!lista || !lista.length) return null
 
   const nombre = vehiculo && seccion !== 'herramientas' ? nombreDe(vehiculo) : null
-  /* Solo se nombra el vehiculo si alguna de las piezas de la fila esta de
-     verdad declarada para el. Decirlo sin que sea cierto es la promesa que
-     produce devoluciones. */
-  const sub = subtitulo || (nombre && hayDelVehiculo
-    ? 'Incluye piezas declaradas para tu ' + nombre + '.'
-    : '')
+  /* Tres casos, y los tres se dicen:
+
+     1. Hay vehiculo y hay piezas suyas en la fila: se nombra.
+     2. Hay vehiculo y NO hay ninguna: se DICE. Antes se callaba y rellenaba
+        con lo de la seccion, asi que alguien con un Kia Picanto guardado
+        veia "Recomendados para ti" sin una sola pieza para su carro y sin
+        ninguna explicacion. Parece que el filtro no funciona; en realidad
+        funciona y el catalogo todavia no tiene nada para ese modelo.
+     3. No hay vehiculo: no se promete nada. */
+  const sub = subtitulo || (
+    nombre && hayDelVehiculo
+      ? 'Incluye piezas declaradas para tu ' + nombre + '.'
+      : nombre
+        ? 'Todavía no tenemos piezas declaradas para tu ' + nombre +
+          '. Esto es lo demás de la sección.'
+        : '')
 
   const css = CSS_BASE + CSS_TARJETA + `
+.rx-s__st--ojo{color:#B4690E;font-weight:600}
 .rx-rec__riel{display:grid;gap:.75rem;grid-auto-flow:column;
   grid-auto-columns:minmax(9.5rem,1fr);overflow-x:auto;scroll-snap-type:x proximity;
   padding-bottom:.5rem;scrollbar-width:thin}
@@ -176,7 +187,11 @@ export default function RxRecomendados({
       <div className="rx-s__cab">
         <div>
           <h2 className="rx-s__t">{titulo}</h2>
-          {sub ? <p className="rx-s__st">{sub}</p> : null}
+          {sub
+            ? <p className={'rx-s__st' + (nombre && !hayDelVehiculo ? ' rx-s__st--ojo' : '')}>
+                {sub}
+              </p>
+            : null}
         </div>
         {verMasTexto && verMasUrl
           ? <a className="rx-s__mas" href={verMasUrl}>{verMasTexto} →</a>

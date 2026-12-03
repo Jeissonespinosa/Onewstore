@@ -875,7 +875,7 @@ def build_and_write(NODES, RAILS, routes):
     rail['store.custom#landing-herramientas'] = {
         'blocks': ['flex-layout.row#repuestox-splash',
                    'flex-layout.row#rx-p-landing-herramientas-banner',
-                   'rx-texto-seccion#intro-herramientas',
+                   'rx-intro-seccion#herramientas',
                    'rx-recomendados#herramientas',
                    'rx-visto#rx',
                    'flex-layout.row#rx-lineas-section-herramientas',

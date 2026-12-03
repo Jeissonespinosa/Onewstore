@@ -3,7 +3,7 @@
     "blocks": [
       "flex-layout.row#repuestox-splash",
       "slider-layout#rx-hero-carros",
-      "rx-texto-seccion#intro-carros",
+      "rx-intro-seccion#carros",
       "rx-recomendados#carros",
       "rx-visto#rx",
       "flex-layout.row#rx-lineas-section-carros",
@@ -18,7 +18,7 @@
     "blocks": [
       "flex-layout.row#repuestox-splash",
       "slider-layout#rx-hero-motos",
-      "rx-texto-seccion#intro-motos",
+      "rx-intro-seccion#motos",
       "rx-recomendados#motos",
       "rx-visto#rx",
       "flex-layout.row#rx-lineas-section-motos",
@@ -82,13 +82,6 @@
   "rx-whatsapp#rx": {
     "props": {}
   },
-  "rx-texto-seccion#intro-carros": {
-    "props": {
-      "variante": "intro",
-      "titulo": "Repuestos para carro",
-      "entrada": "Guarda tu carro —marca, línea, año y motor— y la tienda deja de mostrarte lo que no le sirve."
-    }
-  },
   "rx-texto-seccion#pie-carros": {
     "props": {
       "variante": "pie",
@@ -96,25 +89,11 @@
       "cuerpo": "El problema de comprar un repuesto por internet no es el precio: es no saber si le queda. Una pastilla de freno de Chevrolet Aveo no sirve en un Mazda 3, y dos Corolla del mismo año pueden llevar filtros distintos según el motor.\n\nPor eso aquí se empieza por el vehículo. Guardas marca, línea, año y —cuando de verdad cambia la pieza— el cilindraje, y a partir de ahí cada producto te dice para qué vehículo está declarado. Lo que no le sirve a tu carro deja de aparecer.\n\nTenemos frenos, filtros, lubricantes, suspensión y dirección, motor y transmisión, batería, iluminación, llantas y rines, y accesorios. Hay piezas que no dependen del vehículo —el aceite que cumple una norma, los líquidos, la herramienta— y esas van marcadas aparte, para que no las confundas con una pieza de un modelo concreto."
     }
   },
-  "rx-texto-seccion#intro-motos": {
-    "props": {
-      "variante": "intro",
-      "titulo": "Repuestos para moto",
-      "entrada": "Guarda tu moto —marca, línea y cilindraje— y la tienda deja de mostrarte lo que no le sirve."
-    }
-  },
   "rx-texto-seccion#pie-motos": {
     "props": {
       "variante": "pie",
       "titulo": "Cómo saber si el repuesto le sirve a tu moto",
       "cuerpo": "En moto el calce es todavía más estricto que en carro: una guaya de clutch o una pastilla de una Boxer CT 100 no entra en una Pulsar, aunque sean de la misma marca.\n\nAquí se empieza por la moto. Guardas marca, línea y cilindraje, y cada producto te dice para qué moto está declarado. Lo que no le sirve deja de aparecer.\n\nTenemos frenos, filtros, lubricantes 4T y 2T, motor y transmisión, eléctrico, iluminación, llantas y rines, suspensión, chasis, cascos, ropa y accesorios. El aceite por norma, los líquidos y la herramienta no dependen de la moto y van marcados aparte."
-    }
-  },
-  "rx-texto-seccion#intro-herramientas": {
-    "props": {
-      "variante": "intro",
-      "titulo": "Herramienta de taller",
-      "entrada": "Herramienta, equipos y consumibles para trabajar carro y moto. Aquí no se filtra por vehículo."
     }
   },
   "rx-texto-seccion#pie-herramientas": {
@@ -126,5 +105,21 @@
   },
   "rx-visto#rx": {
     "props": {}
+  },
+  "rx-intro-seccion#carros": {
+    "props": {
+      "titulo": "Repuestos para carro"
+    }
+  },
+  "rx-intro-seccion#motos": {
+    "props": {
+      "titulo": "Repuestos para moto"
+    }
+  },
+  "rx-intro-seccion#herramientas": {
+    "props": {
+      "titulo": "Herramienta de taller",
+      "textoHerramientas": "Herramienta, equipos y consumibles para trabajar carro y moto. Aquí no se filtra por vehículo: una copa de 14 no depende del carro."
+    }
   }
 }

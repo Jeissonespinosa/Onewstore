@@ -58,5 +58,8 @@
   },
   "rx-visto-anotar": {
     "component": "RxVistoAnotar"
+  },
+  "rx-intro-seccion": {
+    "component": "RxIntroSeccion"
   }
 }

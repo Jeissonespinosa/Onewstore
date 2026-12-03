@@ -89,6 +89,12 @@ const isCurrent = (item, path) => item.path === path
 const isOnBranch = (item, path) => path === item.path || path.indexOf(`${item.path}/`) === 0
 const hasKids = item => !!(item && item.children && item.children.length)
 
+/* ¿La pagina esta dentro de una de las tres secciones? De eso depende que
+   el menu muestre o no la columna de secciones (ver mas abajo). */
+function dentroDeSeccion(sections, path) {
+  return sections.findIndex(s => isOnBranch(s, path)) >= 0
+}
+
 /* Seccion y macro que contienen la pagina actual; si no hay, la primera. */
 function initialSelection(sections, path) {
   let section = sections.findIndex(s => isOnBranch(s, path))
@@ -127,7 +133,18 @@ function useClasses() {
   return h
 }
 
-function PanelMenu({ sections: sectionsProp, label = 'Categorías', id = 'rx-category-menu' }) {
+function PanelMenu({
+  sections: sectionsProp,
+  label = 'Categorías',
+  id = 'rx-category-menu',
+  /* 'auto'  = la columna de secciones solo aparece cuando la pagina NO esta
+                en ninguna seccion. Dentro de /carros sobra: la franja de
+                debajo del header ya marca donde estas, y repetirlo aqui
+                gasta una columna entera y un clic de mas para llegar a lo
+                que la persona venia a buscar.
+     'siempre' / 'nunca' fuerzan el comportamiento viejo o el minimo. */
+  columnaSecciones = 'auto',
+}) {
   const h = useClasses()
   const { navigate, route } = useRuntime()
   const sections = sectionsProp || (menuData && menuData.sections) || []
@@ -177,6 +194,13 @@ function PanelMenu({ sections: sectionsProp, label = 'Categorías', id = 'rx-cat
 
   const section = sections[sel.section] || sections[0]
   const macros = section.children || []
+
+  /* Dentro de /carros, /motos o /herramientas la columna de secciones sobra:
+     la franja de debajo del header ya dice donde estas, y desde ahi se
+     cambia de seccion en un clic. Fuera de las tres —la home, /contacto,
+     /politicas— no hay de donde deducirla, y entonces si se muestra. */
+  const verSecciones = columnaSecciones === 'siempre'
+    || (columnaSecciones !== 'nunca' && !dentroDeSeccion(sections, path))
   const macro = sel.macro != null ? macros[sel.macro] : null
   const subs = hasKids(macro) ? macro.children : null
 
@@ -332,15 +356,17 @@ function PanelMenu({ sections: sectionsProp, label = 'Categorías', id = 'rx-cat
           tabIndex={-1}
           onKeyDown={onPanelKeyDown}
         >
-          <div className={`${h.column} ${h.columnSections}`}>
-            <ul className={h.list}>
-              {sections.map((s, i) =>
-                renderItem(s, COL_SECTIONS, i === sel.section,
-                  () => setSel(prev => (prev.section === i ? prev : { section: i, macro: macroFor(i) })),
-                  `${id}-macros`)
-              )}
-            </ul>
-          </div>
+          {verSecciones && (
+            <div className={`${h.column} ${h.columnSections}`}>
+              <ul className={h.list}>
+                {sections.map((s, i) =>
+                  renderItem(s, COL_SECTIONS, i === sel.section,
+                    () => setSel(prev => (prev.section === i ? prev : { section: i, macro: macroFor(i) })),
+                    `${id}-macros`)
+                )}
+              </ul>
+            </div>
+          )}
 
           <div id={`${id}-macros`} className={`${h.column} ${h.columnMacros}`}>
             {renderSeeAll(section, COL_MACROS)}

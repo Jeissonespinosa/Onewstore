@@ -34,7 +34,7 @@ import React, { useEffect, useState } from 'react'
 import { useRuntime } from 'vtex.render-runtime'
 import { useCssHandles } from 'vtex.css-handles'
 import menuData from './category-menu.json'
-import { seccionDe, rutaDe } from './vehiculo'
+import { rutaDe } from './vehiculo'
 
 const CSS_HANDLES = ['rxBarraSecciones']
 const BASE = '/api/io/_v/api/intelligent-search'
@@ -59,6 +59,14 @@ const SECCIONES = [
 
 const NOMBRE = { carros: 'Carros', motos: 'Motos', herramientas: 'Herramientas' }
 
+/* La seccion solo si la ruta cuelga de ella. Devuelve null en la home,
+   /contacto, /politicas y las fichas de producto. */
+export function seccionDeVerdad(ruta) {
+  const p = String(ruta || '').toLowerCase().split('?')[0]
+  const hit = SECCIONES.find(s => p === s.ruta || p.indexOf(s.ruta + '/') === 0)
+  return hit ? hit.id : null
+}
+
 const Icono = ({ ico }) => (
   <svg viewBox={ico.vb} aria-hidden="true" focusable="false"
     dangerouslySetInnerHTML={{ __html: ico.d }} />
@@ -78,7 +86,22 @@ export default function RxBarraSecciones({
   const handles = useCssHandles(CSS_HANDLES)
   const { route } = useRuntime()
   const ruta = rutaDe(route)
-  const seccion = seccionDe(ruta) || 'carros'
+  /* NO se usa seccionDe() para decidir que pestaña se enciende. Esa funcion
+     devuelve 'carros' para TODO lo que no sea /motos ni /herramientas —la
+     home, /contacto, /politicas, una ficha de producto— y hace bien, porque
+     el selector de vehiculo del header necesita una seccion siempre. Pero
+     aqui esa misma respuesta es una mentira: enciende Carros en /contacto y
+     la persona cree que esta navegando filtrada por carros.
+
+     Marcar de menos es un detalle; marcar mal es un error. Asi que la
+     pestaña solo se enciende si la ruta DE VERDAD cuelga de la seccion.
+
+     Importa mas desde que el menu "Categorias" se fia de esta misma señal
+     para decidir si enseña la columna de secciones. */
+  const seccion = seccionDeVerdad(ruta)
+  /* Para los atajos si hace falta UNA seccion: sin estar en ninguna, se
+     muestran los de carros, que es la mas pedida, pero sin marcar nada. */
+  const seccionAtajos = seccion || 'carros'
   const [deBusquedas, setDeBusquedas] = useState(null)
 
   const tope = Math.max(2, Math.min(8, Number(cuantas) || 5))
@@ -103,7 +126,7 @@ export default function RxBarraSecciones({
 
   const atajos = deBusquedas
     ? deBusquedas.map(t => ({ n: t.term, p: '/' + seccion + '?_q=' + encodeURIComponent(t.term) }))
-    : macrosDe(seccion).slice(0, tope).map(m => ({ n: m.nombre, p: m.path }))
+    : macrosDe(seccionAtajos).slice(0, tope).map(m => ({ n: m.nombre, p: m.path }))
 
   const css = `
     .rx-bs{border-bottom:1px solid rgba(1,1,1,.1);background:#fff}

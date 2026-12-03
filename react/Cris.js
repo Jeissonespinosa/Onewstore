@@ -1208,6 +1208,20 @@ export default function Cris({
     .rx-cris--barra .rx-cris__go{right:.25rem;top:.25rem;height:1.875rem;width:1.875rem;
       padding:0;display:flex;align-items:center;justify-content:center}
 
+    /* EN CELULAR NO SE PINTA LA LUPA DEL FINAL.
+       Ya hay una lupa dentro del campo, a la izquierda, que es la que dice
+       "esto es un buscador". La del final era una SEGUNDA lupa que ademas
+       obligaba a reservarle 3rem de relleno al texto, en la pantalla donde
+       menos ancho hay. Y nadie la toca: en el telefono se busca dando enter,
+       y la tecla del teclado ya dice "buscar" (ver enterKeyHint en el input).
+
+       Solo se esconde cuando el boton es SOLO lupa. Cuando lleva texto
+       —"Agregar vehiculo"— es una accion de verdad y se queda. */
+    @media screen and (max-width:39.99rem){
+      .rx-cris--barra .rx-cris__go--lupa{display:none}
+      .rx-cris--barra .rx-cris__input{padding-right:1rem}
+    }
+
     @media screen and (min-width:40rem){
       .rx-cris--barra .rx-cris__input{height:2.875rem;font-size:.875rem;
         padding:0 3rem 0 2.5rem}
@@ -1284,12 +1298,18 @@ export default function Cris({
           placeholder={pideVehiculo ? placeholder : placeholderHerramientas}
           aria-label={pideVehiculo ? placeholder : placeholderHerramientas}
           autoComplete="off"
+          /* La tecla de enter del telefono pasa a decir "buscar" en vez de
+             "intro": es lo que reemplaza al boton de la lupa. */
+          enterKeyHint="search"
+          inputMode="search"
           onChange={e => { setTexto(e.target.value); setAbierto(true); setPaso(null) }}
           onFocus={() => setAbierto(true)}
         />
         {/* En la barra del header no cabe la palabra: el boton queda como
             lupa, con el texto en aria-label para que se siga anunciando. */}
-        <button type="submit" className="rx-cris__go" aria-label={boton}>
+        <button type="submit"
+          className={'rx-cris__go' + (armaVehiculo ? '' : ' rx-cris__go--lupa')}
+          aria-label={boton}>
           {armaVehiculo ? boton : (
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#fff"
               strokeWidth="2" strokeLinecap="round" aria-hidden="true">

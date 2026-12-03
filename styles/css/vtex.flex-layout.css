@@ -67,6 +67,22 @@
   gap: 0.25rem;
 }
 
+/* EL GRUPO DE LA DERECHA VA APRETADO, no repartido.
+   La fila del header lleva un gap uniforme de 1.25rem, pensado para separar
+   bloques distintos: categorias, logo, buscador. Pero vehiculo, sesion y
+   carrito son UN grupo —las acciones— y con el mismo hueco entre ellos se
+   leian como tres bloques independientes, ocupando 464 px de 1440 y
+   dejando al buscador en el 40%. Apretarlos los agrupa a la vista y le
+   devuelve el espacio a lo que la gente de verdad usa. */
+.flexCol--vehiculoDesktop {
+  margin-left: 0.25rem;
+  margin-right: -0.5rem;
+}
+
+.flexRow--headerActions {
+  margin-left: -0.5rem;
+}
+
 /* ---------- movil ---------- */
 .flexRowContent--main-header-mobile {
   background-color: #ffffff;

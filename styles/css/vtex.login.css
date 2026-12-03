@@ -99,10 +99,15 @@
   Por eso .profile / .buttonLink solos no bastan: hay que pisar .vtex-button y .gray.
 */
 
-/* Login del header (referencias/header): icono de usuario + dos
-   lineas: "Inicio de sesión" pequeno y "Cuenta" en negrita. Sin
-   fondo ni borde. Este archivo no pasa validacion, por eso puede
-   usar ::after y pseudo-clases. */
+/* Login del header: icono de usuario + UNA linea, "Cuenta". Sin fondo ni
+   borde. Este archivo no pasa validacion, por eso puede usar ::after y
+   pseudo-clases.
+
+   ANTES ERAN DOS LINEAS ("Inicio de sesión" pequeno y "Cuenta" en negrita)
+   y se comian 105 px. En una fila de 1440 el grupo de la derecha —vehiculo,
+   sesion y carrito— ocupaba 464 px y al buscador le quedaban 574, el 40%.
+   El buscador es lo que la gente usa; la sesion es una salida ocasional.
+   Exito resuelve lo mismo con una sola etiqueta corta bajo el icono. */
 .container > :global(div) > :global(.vtex-button),
 .profile > :global(div) > :global(.vtex-button) {
   background-color: transparent !important;
@@ -156,16 +161,17 @@
 
 .label {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  color: rgba(1, 1, 1, 0.55) !important;
+  align-items: center;
   font-family: var(--rx-font);
-  font-size: 0.75rem;
-  font-weight: 500;
   line-height: 1.15;
-  letter-spacing: 0;
+  letter-spacing: -0.01em;
   text-transform: none;
   text-align: left;
+  /* El texto que trae el bloque ("Inicio de sesión") no se pinta: lo
+     reemplaza el ::after. Se deja en el DOM —y en el aria-label del
+     boton— para que un lector de pantalla siga anunciando la accion
+     completa, que "Cuenta" a secas no explica. */
+  font-size: 0;
 }
 
 .label::after {
@@ -173,7 +179,7 @@
   color: #010101;
   font-size: 1rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .arrowUp {

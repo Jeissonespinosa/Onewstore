@@ -49,5 +49,8 @@
   },
   "rx-footer-cuerpo": {
     "component": "RxFooterCuerpo"
+  },
+  "rx-texto-seccion": {
+    "component": "RxTextoSeccion"
   }
 }

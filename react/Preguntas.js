@@ -139,6 +139,9 @@ export default function Preguntas({
     .rx-pf__item--abierta .rx-pf__mas{transform:rotate(45deg)}
     .rx-pf__resp{padding:0 1.125rem 1.125rem;margin:0;font-size:.875rem;line-height:1.6;
       color:${TINTA_SUAVE}}
+    /* Sin esto, la regla de arriba le devuelve el display y la respuesta
+       oculta se ve igual. */
+    .rx-pf__resp[hidden]{display:none}
     .rx-pf__cierre{margin-top:2.5rem;padding:1.25rem;border-radius:.875rem;background:#F7F7F8;
       display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;justify-content:space-between}
     .rx-pf__cierre span{font-size:.9375rem;font-weight:700}
@@ -170,13 +173,22 @@ export default function Preguntas({
     }
   `
 
+  const idDe = pregunta => 'rx-r-' + String(pregunta)
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 40)
+
   const item = ([p, r], i) => {
     const esta = abierta === p
+    const idResp = idDe(p)
     return (
       <div className={`rx-pf__item${esta ? ' rx-pf__item--abierta' : ''}`
         + (esSeccion ? ' ' + clasesRev(visible, i) : '')}
         style={esSeccion ? retardo(visible, i) : undefined} key={p}>
         <button type="button" className="rx-pf__boton" aria-expanded={esta}
+          aria-controls={idResp}
           onClick={() => setAbierta(esta ? null : p)}>
           <span>{p}</span>
           <svg className="rx-pf__mas" width="14" height="14" viewBox="0 0 14 14"
@@ -185,7 +197,12 @@ export default function Preguntas({
             <path d="M7 1v12M1 7h12" />
           </svg>
         </button>
-        {esta ? <p className="rx-pf__resp">{r}</p> : null}
+        {/* La respuesta va SIEMPRE en el HTML y se oculta con CSS, no se
+            deja de pintar. Antes solo existia al abrir, y eso la escondia
+            de dos lectores a la vez: el buscador, que no la indexa, y un
+            lector de pantalla, que anuncia el boton como desplegable y no
+            encuentra nada que anunciar. */}
+        <p className="rx-pf__resp" id={idResp} hidden={!esta}>{r}</p>
       </div>
     )
   }

@@ -49,6 +49,17 @@ export default function RxWhatsapp({
   botonTexto = 'Escribir por WhatsApp',
   botonAlterno = 'Escríbenos',
   urlAlterna = '/contacto',
+
+  /* La banda de imagen con velo oscuro que tenia el bloque anterior. Vacia
+     = tarjeta gris, que sigue siendo legible; con imagen, la banda.
+
+     NO se deja una URL por defecto a proposito. La version anterior traia
+     una foto de Unsplash enlazada en caliente: una direccion de un tercero
+     que puede cambiar o caerse y dejar la seccion en negro, en la pagina
+     que mas pesa de la landing. La foto va subida al CMS de VTEX
+     (Admin > Storefront > Files) o a un dominio propio. */
+  imagen = '',
+  veloOscuro = 62,
 }) {
   const handles = useCssHandles(CSS_HANDLES)
   const { route } = useRuntime()
@@ -67,10 +78,20 @@ export default function RxWhatsapp({
   const destino = url || urlAlterna
   if (!destino) return null
 
+  /* El velo tiene que ser lo bastante oscuro para que el texto blanco pase
+     contraste AA sobre CUALQUIER foto, no solo sobre una clara. 62% era el
+     valor del bloque anterior y da de sobra; por debajo de ~50% una foto
+     con cielo deja el titular ilegible. */
+  const velo = Math.max(35, Math.min(85, Number(veloOscuro) || 62)) / 100
+  const conImagen = !!String(imagen || '').trim()
+
   const css = CSS_BASE + `
 .rx-wa{background:var(--rx-gris);border-radius:1.25rem;padding:1.75rem 1.25rem;
   display:flex;flex-direction:column;gap:.75rem;align-items:flex-start;position:relative;
   overflow:hidden}
+.rx-wa--foto{background-color:#010101;background-size:cover;background-position:center;
+  min-height:18rem;justify-content:center;padding:2.5rem 1.5rem}
+.rx-wa--foto .rx-wa__t,.rx-wa--foto .rx-wa__d{color:#fff}
 .rx-wa__t{font-size:1.25rem;line-height:1.2;letter-spacing:-.02em;font-weight:800;margin:0}
 .rx-wa__d{font-size:.875rem;line-height:1.55;color:var(--rx-suave);margin:0;max-width:40rem}
 .rx-wa__b{display:inline-flex;align-items:center;gap:.5rem;margin-top:.25rem;
@@ -80,14 +101,25 @@ export default function RxWhatsapp({
 .rx-wa__b:hover{filter:brightness(.93)}
 @media screen and (min-width:48rem){
   .rx-wa{padding:2.5rem 2rem}
+  .rx-wa--foto{min-height:22rem;padding:3.5rem 3rem}
   .rx-wa__t{font-size:1.5rem}
+  .rx-wa--foto .rx-wa__t{font-size:2rem}
 }
 `
 
   return (
     <section className={`rx-s ${handles.rxWhatsapp || ''}`} ref={refRev}>
       <style>{css}</style>
-      <div className={'rx-wa ' + clasesRev(visible, 0)} style={retardo(visible, 0)}>
+      <div
+        className={'rx-wa ' + (conImagen ? 'rx-wa--foto ' : '') + clasesRev(visible, 0)}
+        style={conImagen
+          ? {
+            ...retardo(visible, 0),
+            backgroundImage: 'linear-gradient(rgba(1,1,1,' + velo + '),rgba(1,1,1,' + velo +
+              ')),url("' + imagen + '")',
+          }
+          : retardo(visible, 0)}
+      >
         <h2 className="rx-wa__t">{titulo}</h2>
         <p className="rx-wa__d">{texto}</p>
         <a
@@ -127,5 +159,15 @@ RxWhatsapp.schema = {
     botonTexto: texto_('Botón — texto (con número)'),
     botonAlterno: texto_('Botón — texto (sin número)'),
     urlAlterna: texto_('Botón — destino sin número'),
+    imagen: texto_('Imagen de fondo',
+      'URL de la foto. Súbela a Admin > Storefront > Files o a un dominio propio: ' +
+      'una dirección de un tercero puede caerse y dejar la sección en negro. ' +
+      'Vacía = tarjeta gris.'),
+    veloOscuro: {
+      title: 'Oscurecer la foto (%)',
+      description: 'Cuánto se oscurece para que el texto blanco se lea. 62 es el valor ' +
+        'que tenía el bloque anterior. Por debajo de 50 una foto clara deja el titular ilegible.',
+      type: 'number', default: 62,
+    },
   },
 }

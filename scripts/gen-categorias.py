@@ -835,12 +835,14 @@ def build_and_write(NODES, RAILS, routes):
     rail['store.custom#landing-herramientas'] = {
         'blocks': ['flex-layout.row#repuestox-splash',
                    'flex-layout.row#rx-p-landing-herramientas-banner',
+                   'rx-texto-seccion#intro-herramientas',
                    'rx-recomendados#herramientas',
                    'flex-layout.row#rx-lineas-section-herramientas',
                    'rx-confianza#rx',
                    'rx-destacado#herramientas',
                    'preguntas#rx-home',
-                   'rx-whatsapp#rx'],
+                   'rx-whatsapp#rx',
+                   'rx-texto-seccion#pie-herramientas'],
     }
     rail['flex-layout.row#rx-p-landing-herramientas-banner'] = {
         'props': {'fullWidth': True, 'blockClass': 'rxLineaBanner'},

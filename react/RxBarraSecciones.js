@@ -82,6 +82,12 @@ export default function RxBarraSecciones({
   etiqueta = 'Lo más buscado',
   cuantas = 5,
   usarBuscadas = false,
+  /* En CELULAR las dos mitades van en sitios distintos del header, asi que
+     el bloque se monta dos veces:
+       'pestanas' — encima de la barra, pegadas al borde
+       'atajos'   — debajo de la barra
+     En escritorio cabe todo en una fila: 'todo'. */
+  parte = 'todo',
 }) {
   const handles = useCssHandles(CSS_HANDLES)
   const { route } = useRuntime()
@@ -148,45 +154,84 @@ export default function RxBarraSecciones({
       font-weight:600;color:#55555C;text-decoration:none;white-space:nowrap;
       border:1px solid transparent}
     .rx-bs__chip:hover{color:#FF371E;border-color:#FF371E;background:rgba(255,55,30,.06)}
-    /* En celular las pestañas ocupan el ancho y los atajos pasan abajo:
-       el dedo no apunta fino y 48 px de alto es lo minimo comodo. */
-    .rx-bs__in{flex-wrap:wrap}
-    .rx-bs__secs{display:flex;flex:1 1 100%}
-    .rx-bs__secs .rx-bs__sec{flex:1 1 0;justify-content:center;padding:0 .25rem}
-    .rx-bs__resto{display:flex;align-items:center;gap:.25rem;flex:1 1 100%;
-      min-width:0;padding-bottom:.5rem}
-    .rx-bs__sep,.rx-bs__etq{display:none}
+    .rx-bs__secs{display:flex}
+    .rx-bs__resto{display:flex;align-items:center;gap:.25rem;min-width:0;flex:1 1 auto}
+
+    /* ---- CELULAR: las pestañas van PEGADAS ENCIMA de la barra ----
+       Es la metafora de las pestañas del navegador: la activa se "une" al
+       fondo blanco de la barra y las otras dos quedan hundidas sobre el
+       gris. Se entiende sin leer nada, que es justo lo que hace falta
+       cuando el rotulo no cabe y solo queda el dibujo.
+
+       Encima y no debajo porque en el telefono lo de arriba del todo es lo
+       que se ve sin bajar, y "en que seccion estoy" condiciona todo lo
+       demas: el buscador, el vehiculo y las categorias. */
+    .rx-bs--pestanas{border-bottom:0;background:#F2F0EF;
+      padding:.375rem .375rem 0}
+    .rx-bs--pestanas .rx-bs__in{padding:0;gap:.25rem;min-height:0}
+    .rx-bs--pestanas .rx-bs__secs{flex:1 1 100%}
+    .rx-bs--pestanas .rx-bs__sec{flex:1 1 0;justify-content:center;padding:0 .25rem;
+      min-height:2.75rem;border-bottom:0;border-radius:.625rem .625rem 0 0;
+      font-size:.8125rem;background:transparent}
+    .rx-bs--pestanas .rx-bs__sec svg{height:.9375rem;max-width:1.5rem}
+    .rx-bs--pestanas .rx-bs__sec:hover{background:rgba(255,255,255,.55)}
+    .rx-bs--pestanas .rx-bs__sec[aria-current="page"]{background:#fff;color:#FF371E;
+      font-weight:800;box-shadow:inset 0 2px 0 #FF371E}
+
+    /* ---- CELULAR: los atajos, debajo de la barra ----
+       Sin el rotulo "LO MAS BUSCADO": en un telefono de 390 px se come un
+       tercio del ancho antes de que se vea el primer atajo. Los atajos se
+       explican solos; el rotulo solo cabe en escritorio. */
+    .rx-bs--atajos .rx-bs__in{padding:.5rem 1rem}
+    .rx-bs--atajos .rx-bs__etq{display:none}
+    .rx-bs--atajos .rx-bs__chip{background:#F7F7F8}
+
+    /* ---- La fila completa de escritorio ---- */
+    .rx-bs--todo .rx-bs__in{flex-wrap:wrap}
+    .rx-bs--todo .rx-bs__secs{flex:1 1 100%}
+    .rx-bs--todo .rx-bs__secs .rx-bs__sec{flex:1 1 0;justify-content:center;padding:0 .25rem}
+    .rx-bs--todo .rx-bs__resto{flex:1 1 100%;padding-bottom:.5rem}
+    .rx-bs--todo .rx-bs__sep,.rx-bs--todo .rx-bs__etq{display:none}
     @media screen and (min-width:48rem){
-      .rx-bs__in{flex-wrap:nowrap;padding:0 1.5rem}
-      .rx-bs__secs{flex:0 0 auto}
-      .rx-bs__secs .rx-bs__sec{flex:0 0 auto;justify-content:flex-start;padding:0 .875rem}
-      .rx-bs__resto{flex:1 1 auto;padding-bottom:0}
-      .rx-bs__sep,.rx-bs__etq{display:block}
+      .rx-bs--todo .rx-bs__in{flex-wrap:nowrap;padding:0 1.5rem}
+      .rx-bs--todo .rx-bs__secs{flex:0 0 auto}
+      .rx-bs--todo .rx-bs__secs .rx-bs__sec{flex:0 0 auto;justify-content:flex-start;
+        padding:0 .875rem}
+      .rx-bs--todo .rx-bs__resto{flex:1 1 auto;padding-bottom:0}
+      .rx-bs--todo .rx-bs__sep,.rx-bs--todo .rx-bs__etq{display:block}
     }
   `
 
+  const verPestanas = parte !== 'atajos'
+  const verAtajos = parte !== 'pestanas'
+
   return (
-    <nav className={`rx-bs ${handles.rxBarraSecciones || ''}`} aria-label="Secciones de la tienda">
+    <nav className={`rx-bs rx-bs--${parte} ${handles.rxBarraSecciones || ''}`}
+      aria-label={verPestanas ? 'Secciones de la tienda' : 'Categorías más pedidas'}>
       <style>{css}</style>
       <div className="rx-bs__in">
-        <div className="rx-bs__secs">
-          {SECCIONES.map(s => (
-            <a key={s.id} className="rx-bs__sec" href={s.ruta}
-              {...(s.id === seccion ? { 'aria-current': 'page' } : {})}>
-              <Icono ico={s.ico} />
-              {s.etq}
-            </a>
-          ))}
-        </div>
-        <span className="rx-bs__sep" aria-hidden="true" />
-        <div className="rx-bs__resto">
-          {etiqueta ? <span className="rx-bs__etq">{etiqueta}</span> : null}
-          <div className="rx-bs__chips">
-            {atajos.map(a => (
-              <a key={a.n} className="rx-bs__chip" href={a.p}>{a.n}</a>
+        {verPestanas && (
+          <div className="rx-bs__secs">
+            {SECCIONES.map(s => (
+              <a key={s.id} className="rx-bs__sec" href={s.ruta}
+                {...(s.id === seccion ? { 'aria-current': 'page' } : {})}>
+                <Icono ico={s.ico} />
+                {s.etq}
+              </a>
             ))}
           </div>
-        </div>
+        )}
+        {verPestanas && verAtajos ? <span className="rx-bs__sep" aria-hidden="true" /> : null}
+        {verAtajos && (
+          <div className="rx-bs__resto">
+            {etiqueta ? <span className="rx-bs__etq">{etiqueta}</span> : null}
+            <div className="rx-bs__chips">
+              {atajos.map(a => (
+                <a key={a.n} className="rx-bs__chip" href={a.p}>{a.n}</a>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </nav>
   )
@@ -199,6 +244,15 @@ RxBarraSecciones.schema = {
   properties: {
     etiqueta: { title: 'Rótulo de los atajos', type: 'string' },
     cuantas: { title: 'Cuántos atajos', type: 'number', default: 5 },
+    parte: {
+      title: 'Qué mitad pinta',
+      description: 'En celular las pestañas van encima de la barra y los atajos debajo, ' +
+        'así que el bloque se monta dos veces. En computador cabe todo: "todo".',
+      type: 'string',
+      enum: ['todo', 'pestanas', 'atajos'],
+      enumNames: ['Todo (computador)', 'Solo las pestañas', 'Solo los atajos'],
+      default: 'todo',
+    },
     usarBuscadas: {
       title: 'Usar las búsquedas reales',
       description: 'Apagado mientras la tienda no tenga visitas: hoy el único registro ' +

@@ -55,9 +55,9 @@
       "blockClass": "sticky-header"
     },
     "children": [
-      "flex-layout.row#4-desktop"
-    ,
-      "rx-barra-secciones#rx"]
+      "flex-layout.row#4-desktop",
+      "rx-barra-secciones#rx"
+    ]
   },
   "flex-layout.row#4-desktop": {
     "props": {
@@ -184,9 +184,10 @@
       "blockClass": "sticky-header-mobile"
     },
     "children": [
-      "flex-layout.row#1-mobile"
-    ,
-      "rx-barra-secciones#rx"]
+      "rx-barra-secciones#pestanas",
+      "flex-layout.row#1-mobile",
+      "rx-barra-secciones#atajos"
+    ]
   },
   "flex-layout.row#1-mobile": {
     "children": [
@@ -287,5 +288,21 @@
      no en su lugar: ese menu ya resuelve bien el teclado. */
   "rx-barra-secciones#rx": {
     "props": {}
+  },
+
+  /* CELULAR: las pestañas van PEGADAS ENCIMA de la barra, como las del
+     navegador: la activa se une al fondo blanco y las otras dos quedan
+     hundidas sobre el gris. Se entiende sin leer, que es lo que hace
+     falta cuando el rotulo no cabe y solo queda el dibujo.
+
+     Arriba del todo y no debajo porque en el telefono eso es lo que se
+     ve sin bajar, y "en que seccion estoy" condiciona todo lo demas:
+     el buscador, el vehiculo y las categorias. */
+  "rx-barra-secciones#pestanas": {
+    "props": { "parte": "pestanas" }
+  },
+
+  "rx-barra-secciones#atajos": {
+    "props": { "parte": "atajos" }
   }
 }

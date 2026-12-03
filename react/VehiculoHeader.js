@@ -478,6 +478,14 @@ export default function VehiculoHeader({
     ? `Mis vehículos, ${lista.length} guardado${lista.length > 1 ? 's' : ''}. Filtrando por ${nombre}`
     : 'Agregar mi vehículo'
 
+  /* EN HERRAMIENTAS NO HAY VEHICULO QUE PEDIR. Una copa de 14 o un
+     torquimetro no dependen del carro, y el resto de la seccion ya lo dice:
+     la landing no filtra, el destacado no muestra columna de vehiculo y las
+     recomendaciones no lo nombran. Dejar aqui un boton de "Agregar
+     vehiculo" contradecia todo eso y hacia pensar que la seccion si filtra.
+     Se retira entero: boton y panel. */
+  if (seccion === 'herramientas') return null
+
   return (
     <div className={`rx-veh ${handles.vehiculoHeader || ''}`}>
       <style>{css}</style>

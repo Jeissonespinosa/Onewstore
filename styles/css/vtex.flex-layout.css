@@ -75,12 +75,15 @@
    dejando al buscador en el 40%. Apretarlos los agrupa a la vista y le
    devuelve el espacio a lo que la gente de verdad usa. */
 .flexCol--vehiculoDesktop {
-  margin-left: 0.25rem;
+  /* Pegada al grupo de acciones, pero NO encima. La pildora es un control
+     con borde propio; a 4 px del icono de la cuenta los dos se leian como
+     una sola cosa pegada. 12 px es lo justo para que se vean del mismo
+     grupo sin tocarse. */
   margin-right: -0.5rem;
 }
 
 .flexRow--headerActions {
-  margin-left: -0.5rem;
+  margin-left: -0.25rem;
 }
 
 /* ---------- movil ---------- */

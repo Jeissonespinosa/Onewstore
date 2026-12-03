@@ -319,8 +319,15 @@ export default function VehiculoHeader({
 
        2. QUE SE VEA. El icono medía 30 px de CAJA pero el dibujo solo
           ocupaba el 56% de ella, asi que se veia de 17. Ahora el SVG va
-          recortado al dibujo (ver react/iconosVehiculo.js), asi que 32 px
-          de caja son 32 px de dibujo: casi el doble de lo que se veia. */
+          recortado al dibujo (ver react/iconosVehiculo.js).
+
+          Y el dibujo va a 40, no a 32. Con vehiculo guardado el icono es
+          el carro en BLANCO sobre el circulo rojo, y ese trazo es fino: a
+          32 px queda por debajo del pixel y el icono entero se lee como
+          una mancha roja — el dibujo del vehiculo desaparece. Comprobado
+          renderizando el mismo SVG a 32, 36, 40 y 44: desde 40 se
+          distingue el carro de la moto. A 40 el circulo casi llena el
+          boton de 44, que es lo correcto para un boton de icono redondo. */
     .rx-veh__circulo { width: 44px; height: 44px; box-sizing: border-box;
       display: flex; align-items: center; justify-content: center;
       position: relative }
@@ -333,8 +340,15 @@ export default function VehiculoHeader({
 
     /* Escritorio: pildora. Punteada mientras esta vacia (es un hueco por
        llenar) y continua cuando ya hay carro. */
+    /* 280 y no 250. Con 250 un "Chevrolet Onix 1.0T" se cortaba por DOS
+       pixeles y quedaba "Chevrolet Onix 1....": la peor elipsis posible,
+       parece roto y no ahorra nada. El nombre del vehiculo es la
+       informacion que justifica toda la tienda —es lo que dice que esta
+       filtrando por TU carro—, asi que se le dan los 30 px. Se los quita al
+       buscador, que pasa de 580 a ~550 y no se nota. Los nombres de verdad
+       largos siguen con elipsis, pero cortando donde se entiende. */
     .rx-veh__pildora { display: flex; align-items: center; gap: 8px; height: 44px;
-      padding: 0 16px; border-radius: 999px; max-width: 250px; box-sizing: border-box;
+      padding: 0 16px; border-radius: 999px; max-width: 280px; box-sizing: border-box;
       border: 1.5px dashed rgba(255,55,30,.55); background: transparent }
     .rx-veh__pildora--lleno { border-style: solid; border-color: rgba(255,55,30,.45);
       background: rgba(255,55,30,.09) }
@@ -500,7 +514,7 @@ export default function VehiculoHeader({
       >
         {variante === 'circulo' ? (
           <span className={`rx-veh__circulo rx-veh__circulo--propio ${pop ? 'rx-veh__pop' : ''}`}>
-            {pintar(circuloDe(seccion, hay), 32)}
+            {pintar(circuloDe(seccion, hay), 40)}
             {lista.length > 1 ? (
               <span className="rx-veh__cuantos" aria-hidden="true">{lista.length}</span>
             ) : null}

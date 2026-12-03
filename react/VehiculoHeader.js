@@ -307,13 +307,26 @@ export default function VehiculoHeader({
     /* El circulo, el borde y la insignia "+" vienen DENTRO del SVG que paso
        Wilbis, asi que aqui ya no se dibuja ninguno: solo se reserva el
        hueco. Antes esta regla pintaba un borde propio y le montaba encima
-       un "+" aparte; con el icono de marca eso saldria por duplicado. */
-    .rx-veh__circulo { width: 30px; height: 30px; box-sizing: border-box;
+       un "+" aparte; con el icono de marca eso saldria por duplicado.
+
+       44x44 Y NO 30x30. Dos cosas a la vez:
+
+       1. El AREA TACTIL. 30 px es menos del minimo comodo para un dedo, y
+          la hamburguesa de al lado ya tenia 44. Este es el boton mas
+          importante de la tienda —es el que hace que deje de mostrar lo que
+          no sirve— y era el mas dificil de acertar. El area va en el
+          contenedor; el dibujo se queda en 32.
+
+       2. QUE SE VEA. El icono medía 30 px de CAJA pero el dibujo solo
+          ocupaba el 56% de ella, asi que se veia de 17. Ahora el SVG va
+          recortado al dibujo (ver react/iconosVehiculo.js), asi que 32 px
+          de caja son 32 px de dibujo: casi el doble de lo que se veia. */
+    .rx-veh__circulo { width: 44px; height: 44px; box-sizing: border-box;
       display: flex; align-items: center; justify-content: center;
       position: relative }
     /* Cuantos hay guardados. Solo aparece con mas de uno: con uno solo seria
        un "1" que no informa nada. */
-    .rx-veh__cuantos { position: absolute; top: -5px; right: -6px; min-width: 15px; height: 15px;
+    .rx-veh__cuantos { position: absolute; top: 2px; right: 1px; min-width: 15px; height: 15px;
       box-sizing: border-box; padding: 0 3px; border-radius: 999px; background: ${INK};
       border: 1.5px solid #fff; color: #fff; font-size: 9px; font-weight: 800;
       line-height: 12px; text-align: center }
@@ -479,7 +492,7 @@ export default function VehiculoHeader({
       >
         {variante === 'circulo' ? (
           <span className={`rx-veh__circulo rx-veh__circulo--propio ${pop ? 'rx-veh__pop' : ''}`}>
-            {pintar(circuloDe(seccion, hay), 30)}
+            {pintar(circuloDe(seccion, hay), 32)}
             {lista.length > 1 ? (
               <span className="rx-veh__cuantos" aria-hidden="true">{lista.length}</span>
             ) : null}

@@ -61,5 +61,8 @@
   },
   "rx-intro-seccion": {
     "component": "RxIntroSeccion"
+  },
+  "rx-barra-secciones": {
+    "component": "RxBarraSecciones"
   }
 }

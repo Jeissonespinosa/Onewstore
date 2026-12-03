@@ -56,7 +56,8 @@
     },
     "children": [
       "flex-layout.row#4-desktop"
-    ]
+    ,
+      "rx-barra-secciones#rx"]
   },
   "flex-layout.row#4-desktop": {
     "props": {
@@ -184,7 +185,8 @@
     },
     "children": [
       "flex-layout.row#1-mobile"
-    ]
+    ,
+      "rx-barra-secciones#rx"]
   },
   "flex-layout.row#1-mobile": {
     "children": [
@@ -278,5 +280,12 @@
       "login",
       "minicart.v2"
     ]
+  },
+
+  /* La franja que marca en que seccion estas y deja a mano
+     las categorias mas pedidas. Va al lado del boton "Categorias",
+     no en su lugar: ese menu ya resuelve bien el teclado. */
+  "rx-barra-secciones#rx": {
+    "props": {}
   }
 }

@@ -382,10 +382,12 @@ export default function VehiculoHeader({
     .rx-veh__ficha--activo { background: rgba(255,55,30,.07); border-color: rgba(255,55,30,.22);
       cursor: default }
     .rx-veh__ficha:not(.rx-veh__ficha--activo):hover { border-color: rgba(255,55,30,.45) }
-    .rx-veh__disco { width: 34px; height: 34px; flex-shrink: 0; border-radius: 999px;
+    .rx-veh__disco { width: 38px; height: 38px; flex-shrink: 0; border-radius: 999px;
       display: flex; align-items: center; justify-content: center; box-sizing: border-box;
       border: 1.5px solid rgba(255,55,30,.5); background: #fff }
-    .rx-veh__ficha--activo .rx-veh__disco { background: ${RED}; border-color: ${RED} }
+    /* El del activo trae su propio circulo dentro del SVG: aqui solo se
+       reserva el hueco, sin borde ni fondo que lo dupliquen. */
+    .rx-veh__disco--propio { border: 0; background: none }
     .rx-veh__nom { display: block; font-size: 13.5px; font-weight: 800; white-space: nowrap;
       overflow: hidden; text-overflow: ellipsis; color: ${INK} }
     .rx-veh__sub { display: block; font-size: 11.5px; color: #6b6b70; font-weight: 600;
@@ -691,10 +693,25 @@ export default function VehiculoHeader({
                         : `Filtrar la tienda por ${nombreConMotor(v)}`}
                       onClick={esActivo ? undefined : () => activar(i)}
                     >
-                      <span className="rx-veh__disco">
-                        {pintar(lineaDe(seccion), 14,
-                          { color: esActivo ? '#FFFFFF' : RED })}
-                      </span>
+                      {/* La ficha ACTIVA lleva el icono de "guardado" de Wilbis
+                          —el circulo rojo con el vehiculo en blanco— que es
+                          literalmente este estado dibujado. No se vuelve a
+                          componer con un circulo de CSS y la linea dentro,
+                          que era hacer a mano lo que ya existe.
+
+                          Las otras fichas SI llevan el disco de CSS con la
+                          linea: el icono "sin guardar" no sirve ahi porque
+                          trae la insignia "+", y esos vehiculos ya estan
+                          guardados; solo no son el activo. */}
+                      {esActivo ? (
+                        <span className="rx-veh__disco rx-veh__disco--propio">
+                          {pintar(circuloDe(seccion, true), 38)}
+                        </span>
+                      ) : (
+                        <span className="rx-veh__disco">
+                          {pintar(lineaDe(seccion), 14, { color: RED })}
+                        </span>
+                      )}
                       <span style={{ flexGrow: 1, minWidth: 0 }}>
                         <span className="rx-veh__nom">{nombreConMotor(v)}</span>
                         <span className="rx-veh__sub">

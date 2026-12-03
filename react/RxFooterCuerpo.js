@@ -172,9 +172,15 @@ export default function RxFooterCuerpo({
         <div className="rx-fc__zona-pagos">
           {pagosTitulo ? <h3 className="rx-fc__pagos-t">{pagosTitulo}</h3> : null}
           <div className="rx-fc__pagos">
+            {/* La clave va en un <span> y no en el <img>: VTEX reescribe los
+                <img> envolviendolos en su MaybeLazyImage, y la clave se
+                queda dentro del envoltorio en vez de en el elemento del
+                arreglo. React avisaba por consola en cada render. */}
             {medios.map(m => (
-              <img key={m} className="rx-fc__pago" src={ICONO + m + '/55555C'}
-                alt={MARCAS_PAGO[m]} title={MARCAS_PAGO[m]} loading="lazy" />
+              <span key={m} style={{ display: 'inline-flex' }}>
+                <img className="rx-fc__pago" src={ICONO + m + '/55555C'}
+                  alt={MARCAS_PAGO[m]} title={MARCAS_PAGO[m]} loading="lazy" />
+              </span>
             ))}
           </div>
         </div>

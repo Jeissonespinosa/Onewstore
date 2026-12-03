@@ -34,6 +34,8 @@ import {
   motoresDe, pideMotor, esElectrico, modeloCoincide, esVersion, plano, VERSIONES,
 } from './vehiculo'
 
+import { circuloDe, lineaDe } from './iconosVehiculo'
+
 const CSS_HANDLES = ['vehiculoHeader', 'vehiculoBoton', 'vehiculoPanel']
 const RED = '#FF371E'
 const INK = '#010101'
@@ -270,32 +272,22 @@ export default function VehiculoHeader({
     return con[0] || '1248'
   }
 
-  /* En /motos el icono es una moto. Mismo viewBox y mismo trazo redondo que
-     el carro, asi que todos los tamaños de abajo calzan sin tocar nada. */
+  /* Los iconos que paso Wilbis. Antes aqui habia un carro y una moto
+     dibujados a mano, que servian de relleno pero no eran los de la marca.
+
+     Dos dibujos distintos a proposito (ver react/iconosVehiculo.js):
+       - celular: el del CIRCULO, que ya trae el estado —contorno con "+"
+         si no hay vehiculo, lleno si si— porque ahi no cabe texto al lado;
+       - escritorio: solo la LINEA, porque el estado lo dice el texto de la
+         pildora y una linea combina con la lupa y el carrito.
+     El "+" y el relleno vienen DENTRO del SVG del circulo, asi que ya no
+     hay que montarle una insignia aparte. */
   const esMoto = seccion === 'motos'
-  const iconoCarro = (color, ancho, alto) => (
-    <svg width={ancho} height={alto} viewBox="0 0 30 22" fill="none" stroke={color}
-      strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"
-      aria-hidden="true" style={{ flexShrink: 0 }}>
-      {esMoto ? (
-        /* Lateral con tanque y sillin. La version "bicicleta" (solo ruedas y
-           cuadro) se descarto: a 24 px no se distinguia de una bici. */
-        <>
-          <circle cx="6.5" cy="16" r="3.8" />
-          <circle cx="23.5" cy="16" r="3.8" />
-          <path d="M6.5 16 L10.5 16 L13 11 L18 11 L20 16 L23.5 16" />
-          <path d="M13 11 Q15.5 8 18.5 8.5" />
-          <path d="M18.5 8.5 L21 5 L24 5" />
-          <path d="M10.5 11 L9 8.5 L13 8.5" />
-        </>
-      ) : (
-        <>
-          <path d="M4 12 L6.5 5.5 Q7 4 8.5 4 L21.5 4 Q23 4 23.5 5.5 L26 12" />
-          <path d="M2.5 12 L27.5 12 L27.5 17 L2.5 17 Z" />
-          <path d="M6 17 L6 19.5 M24 17 L24 19.5" />
-        </>
-      )}
-    </svg>
+
+  const pintar = (ico, alto, estilo) => (
+    <svg viewBox={ico.vb} height={alto} aria-hidden="true" focusable="false"
+      style={{ width: 'auto', flexShrink: 0, display: 'block', ...(estilo || {}) }}
+      dangerouslySetInnerHTML={{ __html: ico.d }} />
   )
 
   const equis = (color, tam) => (
@@ -312,13 +304,13 @@ export default function VehiculoHeader({
 
     /* Movil: circulo de 30 px. El + va chiquito y en la esquina para no
        taparle el carro, que es lo que tiene que reconocerse primero. */
-    .rx-veh__circulo { width: 30px; height: 30px; border-radius: 999px; box-sizing: border-box;
-      border: 1.5px solid ${RED}; display: flex; align-items: center; justify-content: center;
+    /* El circulo, el borde y la insignia "+" vienen DENTRO del SVG que paso
+       Wilbis, asi que aqui ya no se dibuja ninguno: solo se reserva el
+       hueco. Antes esta regla pintaba un borde propio y le montaba encima
+       un "+" aparte; con el icono de marca eso saldria por duplicado. */
+    .rx-veh__circulo { width: 30px; height: 30px; box-sizing: border-box;
+      display: flex; align-items: center; justify-content: center;
       position: relative }
-    .rx-veh__circulo--lleno { background: ${RED} }
-    .rx-veh__mas { position: absolute; top: -3px; right: -3px; width: 12px; height: 12px;
-      border-radius: 999px; background: ${RED}; border: 1.5px solid #fff;
-      display: flex; align-items: center; justify-content: center }
     /* Cuantos hay guardados. Solo aparece con mas de uno: con uno solo seria
        un "1" que no informa nada. */
     .rx-veh__cuantos { position: absolute; top: -5px; right: -6px; min-width: 15px; height: 15px;
@@ -486,23 +478,15 @@ export default function VehiculoHeader({
         onClick={() => setVista(vista === null ? 'lista' : null)}
       >
         {variante === 'circulo' ? (
-          <span className={`rx-veh__circulo ${hay ? 'rx-veh__circulo--lleno' : ''} ${pop ? 'rx-veh__pop' : ''}`}>
-            {iconoCarro(hay ? '#FFFFFF' : RED, 19, 14)}
-            {!hay ? (
-              <span className="rx-veh__mas" aria-hidden="true">
-                <svg width="6" height="6" viewBox="0 0 10 10" fill="none" stroke="#fff"
-                  strokeWidth="2.8" strokeLinecap="round" aria-hidden="true">
-                  <path d="M5 1.5v7M1.5 5h7" />
-                </svg>
-              </span>
-            ) : null}
+          <span className={`rx-veh__circulo rx-veh__circulo--propio ${pop ? 'rx-veh__pop' : ''}`}>
+            {pintar(circuloDe(seccion, hay), 30)}
             {lista.length > 1 ? (
               <span className="rx-veh__cuantos" aria-hidden="true">{lista.length}</span>
             ) : null}
           </span>
         ) : (
           <span className={`rx-veh__pildora ${hay ? 'rx-veh__pildora--lleno' : ''} ${pop ? 'rx-veh__pop' : ''}`}>
-            {iconoCarro(RED, 24, 17)}
+            {pintar(lineaDe(seccion), 17, { color: RED })}
             {!hay ? (
               <svg width="12" height="12" viewBox="0 0 10 10" fill="none" stroke={RED}
                 strokeWidth="2.4" strokeLinecap="round" aria-hidden="true" style={{ flexShrink: 0 }}>
@@ -673,7 +657,8 @@ export default function VehiculoHeader({
                       onClick={esActivo ? undefined : () => activar(i)}
                     >
                       <span className="rx-veh__disco">
-                        {iconoCarro(esActivo ? '#FFFFFF' : RED, 21, 15)}
+                        {pintar(lineaDe(seccion), 14,
+                          { color: esActivo ? '#FFFFFF' : RED })}
                       </span>
                       <span style={{ flexGrow: 1, minWidth: 0 }}>
                         <span className="rx-veh__nom">{nombreConMotor(v)}</span>

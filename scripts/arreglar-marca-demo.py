@@ -20,6 +20,11 @@ VTEX REEMPLAZA el objeto completo, no hace merge. Mandar {"BrandId": N} borra
 nombre, descripcion, categoria y todo lo demas. Aqui se hace GET, se cambia
 UN campo sobre el objeto que vino, y se manda de vuelta entero.
 
+AL COMPROBAR, MIRA brand/list Y NO brand/{id}. Los dos leen marcas pero no
+dicen lo mismo: despues de escribir, el directo sigue devolviendo la version
+vieja durante un rato (cache), mientras la lista ya trae la nueva. Comprobando
+por el directo parece que el cambio no se aplico.
+
 ESTO ES CATALOGO DE PRODUCCION. No pasa por release ni por el tema: lo que
 cambia se ve en la tienda en cuanto reindexe. Por eso el modo por defecto es
 el plan y hay que pedir --ejecutar a proposito.
@@ -103,16 +108,31 @@ def main():
         id_nueva = None
         print('1. Marca "%s": se crearia (hoy no existe).' % MARCA_NUEVA)
     else:
-        # Sin Title ni MetaTagDescription a proposito: vacios se ven vacios,
-        # pero el texto de ejemplo en ingles se publica como si fuera nuestro.
+        # OJO CON EL NOMBRE DEL CAMPO. El cuerpo de ESCRITURA de marcas usa
+        # "Active"; el de LECTURA devuelve "isActive". No son el mismo campo
+        # con distinta caja: son dos nombres distintos. Mandando IsActive la
+        # marca se creo INACTIVA sin un solo error —VTEX ignora el campo que
+        # no conoce y Active queda en false por defecto— y los tres productos
+        # quedaron colgando de una marca apagada, justo lo que este script
+        # existe para evitar. Se mandan los dos por si acaso.
         est, r = call(tk, 'POST', '/api/catalog/pvt/brand', {
-            'Name': MARCA_NUEVA, 'IsActive': True, 'Title': MARCA_NUEVA,
-            'MetaTagDescription': '',
+            'Name': MARCA_NUEVA, 'Active': True, 'IsActive': True,
+            'Title': MARCA_NUEVA, 'MetaTagDescription': '',
         })
         if est not in (200, 201):
             sys.exit('ERROR creando la marca: %s %s' % (est, r))
         id_nueva = r.get('Id') or r.get('id')
-        print('1. Marca "%s": CREADA con id %s.' % (MARCA_NUEVA, id_nueva))
+        if not r.get('Active', True):
+            # Cinturon: si aun asi nace apagada, se enciende antes de
+            # colgarle productos.
+            call(tk, 'PUT', '/api/catalog/pvt/brand/%s' % id_nueva, {
+                'Id': id_nueva, 'Name': MARCA_NUEVA, 'Title': MARCA_NUEVA,
+                'MetaTagDescription': '', 'Active': True, 'IsActive': True,
+            })
+            print('1. Marca "%s": CREADA con id %s (nacio inactiva, se activo).'
+                  % (MARCA_NUEVA, id_nueva))
+        else:
+            print('1. Marca "%s": CREADA con id %s.' % (MARCA_NUEVA, id_nueva))
 
     # --- 2. los productos ----------------------------------------------------
     print('\n2. Productos')
@@ -156,10 +176,11 @@ def main():
         print('   NO se desactiva: quedaron productos sin mover. Revisa los errores de arriba.')
     else:
         est, r = call(tk, 'PUT', '/api/catalog/pvt/brand/%d' % MARCA_DEMO, {
+            'Id': MARCA_DEMO,
             'Name': demo.get('name') or demo.get('Name'),
             'Title': demo.get('title') or demo.get('Title') or '',
             'MetaTagDescription': demo.get('metaTagDescription') or '',
-            'IsActive': False,
+            'Active': False, 'IsActive': False,
         })
         print('   DESACTIVADA.' if est in (200, 201) else '   ERROR %s: %s' % (est, r))
 

@@ -142,9 +142,46 @@ export async function buscarEnTienda(q, senal) {
 /* Lo mas buscado, para cuando la caja esta vacia. Tambien se alimenta del
    trafico, asi que puede venir corto o vacio: quien llama no debe contar con
    que traiga algo. */
-export async function masBuscado(senal) {
+/* Lo que se ofrece en la caja vacia del buscador, por seccion.
+
+   NO son busquedas reales: son las frases que una persona ESCRIBE cuando
+   busca estas piezas, elegidas sobre el catalogo que hay. Se nota la
+   diferencia con una lista de categorias —"Pastillas de freno"— porque una
+   categoria se elige del menu y una busqueda se teclea: "pastillas de
+   freno aveo" lleva el vehiculo dentro, que es como de verdad se busca un
+   repuesto.
+
+   Dejan de usarse solas en cuanto haya busquedas reales suficientes. */
+const RECOMENDADAS = {
+  carros: ['pastillas de freno', 'filtro de aceite', 'amortiguadores',
+           'batería', 'llantas', 'bujías'],
+  motos: ['pastillas de freno', 'kit de arrastre', 'aceite 4t',
+          'guaya de clutch', 'llantas', 'batería'],
+  herramientas: ['juego de copas', 'torquímetro', 'gato hidráulico',
+                 'multímetro', 'hidrolavadora', 'guantes'],
+}
+
+/* Cuantas busquedas reales hacen falta para fiarse de top_searches.
+
+   El endpoint responde desde el primer dia, pero en una tienda sin
+   visitas lo unico que registra son las pruebas del equipo: hoy devuelve
+   "pastillas"(6), "boxer ct"(2), "llantas"(2), "llanta"(2) — "boxer ct" es
+   literalmente una busqueda de desarrollo. Publicar eso es publicar
+   nuestro testing, y ademas "llantas" y "llanta" por separado delatan que
+   no hay volumen. Con el umbral, hasta que no haya terminos de verdad
+   repetidos se muestran las recomendadas. */
+const MINIMO_BUSQUEDAS = 15
+
+export async function masBuscado(senal, seccion) {
+  const recomendadas = RECOMENDADAS[seccion] || RECOMENDADAS.carros
   const d = await pedir(`${BASE}/top_searches`, senal)
-  return ((d && d.searches) || []).slice(0, 6).map(s => s.term).filter(Boolean)
+  const reales = ((d && d.searches) || [])
+    .filter(s => s && s.term && s.count >= MINIMO_BUSQUEDAS)
+    .slice(0, 6)
+    .map(s => s.term)
+  /* Media lista de terminos reales y media de recomendadas seria lo peor:
+     no se sabria cual es cual. O todas reales, o todas recomendadas. */
+  return reales.length >= 4 ? reales : recomendadas
 }
 
 export { pesos as formatearPesos }

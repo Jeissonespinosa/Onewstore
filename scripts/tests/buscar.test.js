@@ -14,7 +14,8 @@ const codigo = src
 eval(codigo + '\nglobal.aProducto = aProducto; global.pesos = pesos;' +
      'global.rutaFacet = rutaFacet; global.conTope = conTope; global.loDeAbajo = loDeAbajo;' +
      'global.porIds = porIds; global.aProductoDeCatalogo = aProductoDeCatalogo;' +
-     'global.rutaDeVehiculo = rutaDeVehiculo;')
+     'global.rutaDeVehiculo = rutaDeVehiculo; global.masBuscado = masBuscado;' +
+     'global.RECOMENDADAS = RECOMENDADAS; global.MINIMO_BUSQUEDAS = MINIMO_BUSQUEDAS;')
 
 let fallos = 0
 const prueba = (nombre, real, esperado) => {
@@ -258,6 +259,60 @@ const conVehiculo = (id, nombre, marca, modelo) => prod(id, nombre, [
     rutaDeVehiculo('herramientas', { marca: 'Chevrolet', modelo: 'Aveo' }), null)
   prueba('sin vehiculo', rutaDeVehiculo('carros', null), null)
   prueba('vehiculo vacio', rutaDeVehiculo('carros', {}), null)
+
+
+  console.log('\n=== la caja vacia NO publica nuestras pruebas ===')
+  // top_searches responde desde el primer dia, pero en una tienda sin
+  // visitas lo unico que registra son las busquedas del equipo. Hoy
+  // devuelve "boxer ct" con 2 visitas: es literalmente una prueba de
+  // desarrollo. Publicarla es publicar nuestro testing.
+  {
+    global.fetch = async () => ({ ok: true, json: async () => ({ searches: [
+      { term: 'pastillas', count: 6 }, { term: 'boxer ct', count: 2 },
+      { term: 'llantas', count: 2 }, { term: 'llanta', count: 2 },
+    ] }) })
+    const r = await masBuscado(undefined, 'motos')
+    prueba('con pocas busquedas se usan las recomendadas', r, RECOMENDADAS.motos)
+    prueba('y "boxer ct" no sale', r.indexOf('boxer ct'), -1)
+  }
+
+  console.log('\n=== con trafico de verdad si se usan ===')
+  {
+    const muchas = ['pastillas de freno bajaj', 'kit arrastre pulsar', 'aceite motul',
+                    'llanta 90/90-17', 'bujia ngk', 'guaya clutch']
+      .map(t => ({ term: t, count: MINIMO_BUSQUEDAS + 10 }))
+    global.fetch = async () => ({ ok: true, json: async () => ({ searches: muchas }) })
+    prueba('salen las reales', await masBuscado(undefined, 'motos'), muchas.map(x => x.term))
+  }
+
+  console.log('\n=== nunca se mezclan las dos ===')
+  {
+    // Media lista real y media recomendada seria lo peor: no se sabria
+    // cual es cual.
+    global.fetch = async () => ({ ok: true, json: async () => ({ searches: [
+      { term: 'frenos', count: 50 }, { term: 'filtros', count: 40 },
+      { term: 'pastillas', count: 2 },
+    ] }) })
+    const r = await masBuscado(undefined, 'carros')
+    prueba('con solo 2 que pasan el umbral, van las recomendadas', r, RECOMENDADAS.carros)
+  }
+
+  console.log('\n=== cada seccion tiene las suyas ===')
+  {
+    global.fetch = async () => ({ ok: true, json: async () => ({ searches: [] }) })
+    prueba('motos habla de kit de arrastre',
+      (await masBuscado(undefined, 'motos')).indexOf('kit de arrastre') >= 0, true)
+    prueba('herramientas no habla de pastillas',
+      (await masBuscado(undefined, 'herramientas')).some(t => /pastilla/.test(t)), false)
+    // Una seccion desconocida no puede dejar la caja vacia.
+    prueba('seccion rara cae en carros', await masBuscado(undefined, 'otra'), RECOMENDADAS.carros)
+  }
+
+  console.log('\n=== si el endpoint falla, igual hay algo que ofrecer ===')
+  {
+    global.fetch = async () => { throw new Error('caido') }
+    prueba('red caida -> recomendadas', await masBuscado(undefined, 'carros'), RECOMENDADAS.carros)
+  }
 
   console.log(fallos ? `\n${fallos} PRUEBAS FALLIDAS` : '\nTodas las pruebas pasaron')
   process.exit(fallos ? 1 : 0)

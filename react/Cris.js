@@ -425,7 +425,7 @@ export default function Cris({
   /* Lo mas buscado: una sola vez, para la caja vacia. */
   useEffect(() => {
     let vivo = true
-    masBuscado().then(t => { if (vivo) setMasBuscadas(t) })
+    masBuscado(undefined, seccion).then(t => { if (vivo) setMasBuscadas(t) })
     return () => { vivo = false }
   }, [])
 
@@ -1220,13 +1220,82 @@ export default function Cris({
     @media screen and (max-width:39.99rem){
       .rx-cris--barra .rx-cris__go--lupa{display:none}
       .rx-cris--barra .rx-cris__input{padding-right:1rem}
+
+      /* ---- EN CELULAR EL BUSCADOR TOMA LA PANTALLA ----
+         Antes era un desplegable de 331 px colgando del campo, encima del
+         contenido y sin velo: cabian cuatro sugerencias a medias y se leia
+         como un error de maqueta. En un telefono el campo compite con la
+         hamburguesa, el logo, el vehiculo, la cuenta y el carrito, asi que
+         nunca va a tener ancho mientras siga dentro de la fila.
+
+         Al enfocar sale de la fila: se fija arriba, a todo el ancho, con el
+         resto del header tapado por el velo, y el panel ocupa lo que queda
+         de pantalla. Es lo que hace exito.com y la razon es la misma: en
+         movil buscar no es una accion mas de la barra, es a lo que vino la
+         persona, y mientras busca no necesita ver nada mas.
+
+         Se usa dvh y no vh: en el telefono la barra del navegador aparece y
+         desaparece, y con vh el panel queda cortado por abajo o se mete
+         debajo del teclado. */
+      .rx-cris--tomado{position:fixed;left:0;right:0;top:0;bottom:0;z-index:70;
+        display:flex;flex-direction:column;max-width:none;margin:0}
+      .rx-cris--tomado .rx-cris__velo{position:fixed;inset:0;z-index:-1;
+        background:rgba(1,1,1,.45);border:0;padding:0;margin:0;cursor:default}
+
+      /* OJO: EL PANEL ES HIJO DEL <form>, no de la raiz. El form es flex en
+         FILA —volver, campo— asi que al soltarle el panel dentro quedaba
+         como una tercera columna de 146 px al lado del campo, y el campo
+         centrado a media pantalla. Se arregla dejando que el form envuelva:
+         volver y campo en la primera linea, y el panel ocupando una linea
+         entera debajo (flex-basis 100%).
+
+         align-content: flex-start es necesario: sin el, un form alto
+         reparte el espacio sobrante entre las lineas y separa el panel del
+         campo. */
+      .rx-cris--tomado .rx-cris__box{position:relative;z-index:1;background:#fff;
+        flex:1 1 auto;min-height:0;
+        display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;
+        gap:.25rem;padding:.5rem .75rem 0;box-shadow:0 1px 0 rgba(1,1,1,.06)}
+      .rx-cris--tomado .rx-cris__volver{flex:0 0 auto;width:2.5rem;height:2.5rem;
+        display:flex;align-items:center;justify-content:center;border:0;background:none;
+        color:#010101;cursor:pointer;border-radius:999px}
+      .rx-cris--tomado .rx-cris__input{flex:1 1 0;min-width:0;height:2.5rem;
+        padding-left:1rem}
+      /* La lupa de la izquierda se esconde en este modo. Su "top:50%" es
+         relativo al form, que aqui ocupa toda la pantalla, asi que acababa
+         flotando a media lista. Y no hace falta: la flecha de volver ya
+         esta en ese sitio y el panel abierto deja claro que se esta
+         buscando. Exito tampoco la pone en esta vista. */
+      .rx-cris--tomado .rx-cris__lupa{display:none}
+      /* El panel deja de colgar del campo: es el resto de la pantalla.
+         min-height:0 para que pueda encogerse y hacer scroll en vez de
+         desbordar por abajo. */
+      .rx-cris--tomado .rx-cris__panel{position:static;flex:1 1 100%;min-height:0;
+        margin-top:.5rem;max-height:none;border:0;border-radius:0;box-shadow:none;
+        overflow-y:auto;padding:0 0 1.5rem}
+      .rx-cris--tomado .rx-cris__op{padding:.875rem;font-size:.9375rem;min-height:3rem}
     }
 
+    /* El velo y el boton de volver son SOLO de celular: en computador el
+       panel colgando del campo funciona bien y tapar la pagina entera para
+       elegir una sugerencia seria desproporcionado. */
+    @media screen and (min-width:40rem){
+      .rx-cris__velo,.rx-cris__volver{display:none}
+    }
+
+    /* EN COMPUTADOR, UNA SOLA LUPA: la del final.
+       Habia dos —una decorativa dentro del campo a la izquierda y el boton
+       de enviar a la derecha— y dos lupas en la misma caja no explican el
+       doble, confunden sobre cual se toca. Exito tiene una sola, la del
+       final, y el campo gana los 2.5rem que se reservaban a la izquierda.
+
+       En celular es al reves: ahi se quedo la de la izquierda y se quito el
+       boton del final, porque se busca dando enter (ver mas arriba). */
     @media screen and (min-width:40rem){
       .rx-cris--barra .rx-cris__input{height:2.875rem;font-size:.875rem;
-        padding:0 3rem 0 2.5rem}
+        padding:0 3rem 0 1.125rem}
       .rx-cris--barra .rx-cris__go{height:2.375rem;width:2.375rem;right:.25rem;top:.25rem}
-      .rx-cris--barra .rx-cris__lupa{left:.875rem}
+      .rx-cris--barra .rx-cris__lupa{display:none}
     }
     /* ---- el aviso ----
        Rojo claro, no rojo pleno: avisa sin parecer un error de la tienda.
@@ -1264,7 +1333,9 @@ export default function Cris({
   `
 
   return (
-    <div className={`rx-cris ${armaVehiculo ? '' : 'rx-cris--barra'} ${handles.cris || ''}`}>
+    <div className={`rx-cris ${armaVehiculo ? '' : 'rx-cris--barra'}`
+      + (abierto && !armaVehiculo ? ' rx-cris--tomado' : '')
+      + ` ${handles.cris || ''}`}>
       <style>{css}</style>
 
       {armaVehiculo && pideVehiculo && vehiculo && vehiculo.marca ? (
@@ -1280,7 +1351,27 @@ export default function Cris({
         </div>
       ) : null}
 
+      {/* El velo solo existe cuando el buscador toma la pantalla en celular.
+          Cierra al tocarlo, que es lo que espera cualquiera: si la caja se
+          comio la pantalla, tocar afuera tiene que devolverte. */}
+      {abierto && !armaVehiculo ? (
+        <button type="button" className="rx-cris__velo" aria-label="Cerrar el buscador"
+          onMouseDown={e => { e.preventDefault(); setAbierto(false); caja.current && caja.current.blur() }} />
+      ) : null}
+
       <form className="rx-cris__box" onSubmit={enviar} role="search">
+        {/* Volver. Sin esto, con el buscador a pantalla completa en celular
+            la unica salida es el boton de atras del telefono, que saca de
+            la pagina en vez de cerrar la caja. */}
+        {abierto && !armaVehiculo ? (
+          <button type="button" className="rx-cris__volver" aria-label="Cerrar el buscador"
+            onMouseDown={e => { e.preventDefault(); setAbierto(false); caja.current && caja.current.blur() }}>
+            <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor"
+              strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M11 3 5 9l6 6" />
+            </svg>
+          </button>
+        ) : null}
         {/* La lupa solo en la barra del header: en el panel ancho el boton
             "Buscar" ya dice de que se trata. */}
         {!armaVehiculo ? (

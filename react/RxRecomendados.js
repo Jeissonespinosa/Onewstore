@@ -43,7 +43,7 @@ import { useCssHandles } from 'vtex.css-handles'
 import { porIds, aProducto, rutaDeVehiculo } from './buscar'
 import { seccionDe, rutaDe, leer, nombreDe, suscribir } from './vehiculo'
 import { useRevelar, CSS_BASE, clasesRev, retardo } from './rxRevelar'
-import RxTarjeta, { CSS_TARJETA } from './rxTarjeta'
+import RxTarjeta, { RxTarjetaHueco, CSS_TARJETA } from './rxTarjeta'
 
 const CSS_HANDLES = ['rxRecomendados']
 const BASE = '/api/io/_v/api/intelligent-search'
@@ -140,9 +140,29 @@ export default function RxRecomendados({
     return () => { vivo = false }
   }, [seccion, pautados, destacados, cuantos, vehiculo && vehiculo.marca, vehiculo && vehiculo.modelo])
 
-  /* Mientras no haya respuesta no se pinta nada: un titulo sobre una fila
-     vacia parece la tienda rota. */
-  if (!lista || !lista.length) return null
+  /* CARGANDO y VACIO no son lo mismo, y antes se trataban igual.
+     lista === null es "todavia no contesto"; lista === [] es "contesto y no
+     hay nada".
+
+     Devolver null en los dos casos salia caro: la seccion no ocupaba nada y
+     entraba de golpe al llegar la peticion, empujando la pagina. Medido en
+     /herramientas a 614px: 366 px insertados en y=483, dentro del pliegue
+     de 665, y un CLS de 0.327. En /carros y /motos no se notaba porque su
+     hero-slider mide 576 px y deja el riel en y=884, fuera de pantalla: la
+     misma inserccion, pero donde nadie la ve.
+
+     Asi que mientras carga se reserva el hueco con tarjetas en gris, y solo
+     si la respuesta viene vacia se quita la seccion (un titulo sobre una
+     fila vacia si parece la tienda rota).
+
+     En movil el riel es un carrusel de UNA fila, asi que su alto no depende
+     de cuantas tarjetas haya y el hueco es exacto. De 48rem para arriba es
+     una rejilla y el numero si cuenta: se piden las mismas que el fetch
+     (cuantosOk), y si el catalogo devuelve menos, la rejilla se ajusta.
+     Ahi no importa tanto porque a esa anchura el riel ya cae bajo el
+     pliegue. */
+  const cargando = lista === null
+  if (!cargando && !lista.length) return null
 
   const nombre = vehiculo && seccion !== 'herramientas' ? nombreDe(vehiculo) : null
   /* Tres casos, y los tres se dicen:
@@ -154,7 +174,16 @@ export default function RxRecomendados({
         ninguna explicacion. Parece que el filtro no funciona; en realidad
         funciona y el catalogo todavia no tiene nada para ese modelo.
      3. No hay vehiculo: no se promete nada. */
-  const sub = subtitulo || (
+  /* Mientras carga no se sabe cual de los tres subtitulos toca
+     (hayDelVehiculo sale del fetch), y poner el equivocado y corregirlo es
+     peor que no poner ninguno. Se calla. */
+  /* Si hay vehiculo guardado va a haber subtitulo si o si (una de las dos
+     frases), asi que su linea se reserva ya. Sin vehiculo no hay subtitulo
+     y no se reserva nada. Lo que no se puede saber es CUAL de las dos, y la
+     larga ocupa dos lineas: en ese caso crece una. Mejor eso que perder la
+     linea entera, que es lo que pasaba. */
+  const reservaSub = cargando && !!vehiculo && seccion !== 'herramientas'
+  const sub = cargando ? '' : subtitulo || (
     nombre && hayDelVehiculo
       ? 'Incluye piezas declaradas para tu ' + nombre + '.'
       : nombre
@@ -164,6 +193,10 @@ export default function RxRecomendados({
 
   const css = CSS_BASE + CSS_TARJETA + `
 .rx-s__st--ojo{color:#B4690E;font-weight:600}
+.rx-s__st--hueco{display:block;width:70%;max-width:26rem;color:transparent;
+  background:#ECECEF;border-radius:.25rem;
+  animation:rxLatido 1.4s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.rx-s__st--hueco{animation:none}}
 .rx-rec__riel{display:grid;gap:.75rem;grid-auto-flow:column;
   grid-auto-columns:minmax(9.5rem,1fr);overflow-x:auto;scroll-snap-type:x proximity;
   padding-bottom:.5rem;scrollbar-width:thin}
@@ -191,22 +224,29 @@ export default function RxRecomendados({
             ? <p className={'rx-s__st' + (nombre && !hayDelVehiculo ? ' rx-s__st--ojo' : '')}>
                 {sub}
               </p>
-            : null}
+            : reservaSub
+              ? <p className="rx-s__st rx-s__st--hueco" aria-hidden="true">&nbsp;</p>
+              : null}
         </div>
         {verMasTexto && verMasUrl
           ? <a className="rx-s__mas" href={verMasUrl}>{verMasTexto} →</a>
           : null}
       </div>
       <div className="rx-rec__riel">
-        {lista.map((p, i) => (
-          <RxTarjeta
-            key={p.id}
-            p={p}
-            pautado={!!p.pautado}
-            className={clasesRev(visible, i)}
-            style={retardo(visible, i)}
-          />
-        ))}
+        {cargando
+          ? Array.from({ length: Math.max(2, Math.min(20, Number(cuantos) || 12)) },
+              (unused, i) => (
+                <RxTarjetaHueco key={'hueco' + i} conPara={seccion !== 'herramientas'} />
+              ))
+          : lista.map((p, i) => (
+              <RxTarjeta
+                key={p.id}
+                p={p}
+                pautado={!!p.pautado}
+                className={clasesRev(visible, i)}
+                style={retardo(visible, i)}
+              />
+            ))}
       </div>
     </section>
   )

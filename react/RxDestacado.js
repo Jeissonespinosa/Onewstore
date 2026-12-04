@@ -73,6 +73,11 @@ export default function RxDestacado({
 
   const [vehiculo, setVehiculo] = useState(null)
   const [hero, setHero] = useState(null)
+  /* hero === null significa DOS cosas —todavia no contesto, y contesto
+     que no hay— y por eso hace falta una bandera aparte: sin ella no se
+     puede reservar hueco solo mientras carga. En RxRecomendados no hizo
+     falta porque alli el vacio es [] y se distingue de null. */
+  const [cargando, setCargando] = useState(true)
   const [delVehiculo, setDelVehiculo] = useState([])
   const [refRev, visible] = useRevelar()
 
@@ -86,13 +91,17 @@ export default function RxDestacado({
      (por ventas solo si el equipo lo encendio). */
   useEffect(() => {
     let vivo = true
+    /* Se reinicia en cada peticion: al navegar de /carros a /motos la
+       bandera ya estaba en false y la seccion se habria quedado sin
+       reservar hueco mientras llega el hero nuevo. */
+    setCargando(true)
     const porVentas = usarVentas ? '&sort=' + encodeURIComponent('orders:desc') : ''
     const pedir = destacado
       ? porIds(destacado)
       : traer(BASE + '/product_search/category-1/' + seccion + '?count=1' + porVentas)
     pedir
-      .then(l => { if (vivo) setHero((l || [])[0] || null) })
-      .catch(() => { if (vivo) setHero(null) })
+      .then(l => { if (vivo) { setHero((l || [])[0] || null); setCargando(false) } })
+      .catch(() => { if (vivo) { setHero(null); setCargando(false) } })
     return () => { vivo = false }
   }, [seccion, destacado, usarVentas])
 
@@ -107,7 +116,12 @@ export default function RxDestacado({
     return () => { vivo = false }
   }, [seccion, cuantosDelVehiculo, vehiculo && vehiculo.marca, vehiculo && vehiculo.modelo])
 
-  if (!hero) return null
+  /* Mientras carga se reserva el hueco; si contesto y no hay hero, la
+     seccion se va. Ver el comentario de la guarda en RxRecomendados: el
+     coste de no reservar se midio en /herramientas, 366 px entrando dentro
+     del pliegue. Aqui el bloque mide 279 px (25 de cabecera + 154 del hero
+     + 80 de relleno + 20 del margen de la cabecera). */
+  if (!cargando && !hero) return null
 
   const nombre = vehiculo && seccion !== 'herramientas' ? nombreDe(vehiculo) : null
   /* El rotulo solo dice "lo mas vendido" si de verdad se esta ordenando por
@@ -142,6 +156,26 @@ export default function RxDestacado({
 .rx-d__inv button{display:inline-block;margin-top:.625rem;background:${RED};color:#fff;
   border:0;font:inherit;font-weight:800;font-size:.8125rem;padding:.5rem 1rem;
   border-radius:999px;cursor:pointer}
+/* ---- EL HERO EN HUECO ----
+   Mismas clases que el de verdad, asi que el alto sale solo: medido a
+   614px, 154 px (120 de foto + 32 de relleno). Solo se apaga el texto y
+   se pintan las cajas de gris. El rotulo rojo tambien se agrisa: en rojo
+   llamaria la atencion sobre algo que todavia no existe. */
+.rx-d__hero--hueco{pointer-events:none}
+.rx-d__hero--hueco .rx-d__rot,
+.rx-d__hero--hueco .rx-d__nom,
+.rx-d__hero--hueco .rx-d__precio{color:transparent;background:#ECECEF;border-radius:.25rem}
+.rx-d__hero--hueco .rx-d__rot{display:block;width:5.5rem}
+.rx-d__hero--hueco .rx-d__nom{display:block;width:85%}
+.rx-d__hero--hueco .rx-d__precio{display:block;width:45%}
+.rx-d__hero--hueco .rx-d__foto,
+.rx-d__hero--hueco .rx-d__rot,
+.rx-d__hero--hueco .rx-d__nom,
+.rx-d__hero--hueco .rx-d__precio{animation:rxLatido 1.4s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){
+  .rx-d__hero--hueco .rx-d__foto,.rx-d__hero--hueco .rx-d__rot,
+  .rx-d__hero--hueco .rx-d__nom,.rx-d__hero--hueco .rx-d__precio{animation:none}
+}
 @media screen and (min-width:48rem){
   .rx-d__caja{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.75rem}
   .rx-d__caja--sola{grid-template-columns:minmax(0,1fr)}
@@ -156,7 +190,20 @@ export default function RxDestacado({
     <section className={`rx-s ${handles.rxDestacado || ''}`} ref={refRev}>
       <style>{css}</style>
       <div className="rx-s__cab"><h2 className="rx-s__t">{titulo}</h2></div>
-      <div className={'rx-d__caja' + (haySegunda ? '' : ' rx-d__caja--sola')}>
+      <div className={'rx-d__caja' + (haySegunda && !cargando ? '' : ' rx-d__caja--sola')}>
+        {cargando ? (
+          /* Sin columna de al lado mientras carga: lo que va ahi depende del
+             vehiculo y de su fila de productos, y ponerlo para quitarlo
+             despues es cambiar la pagina dos veces en lugar de una. */
+          <span className="rx-d__hero rx-d__hero--hueco" aria-hidden="true">
+            <span className="rx-d__foto" />
+            <span className="rx-d__info">
+              <span className="rx-d__rot">&nbsp;</span>
+              <span className="rx-d__nom">&nbsp;</span>
+              <span className="rx-d__precio">&nbsp;</span>
+            </span>
+          </span>
+        ) : (
         <a className={'rx-d__hero ' + clasesRev(visible, 0)} style={retardo(visible, 0)}
           href={hero.url || '#'}>
           {hero.imagen
@@ -171,8 +218,9 @@ export default function RxDestacado({
               : <span className="rx-c__consultar">Consultar precio</span>}
           </span>
         </a>
+        )}
 
-        {haySegunda ? <div className="rx-d__lado">
+        {haySegunda && !cargando ? <div className="rx-d__lado">
           {delVehiculo.length ? (
             <React.Fragment>
               <h3 className="rx-d__lh">

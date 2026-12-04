@@ -35,7 +35,69 @@ export const CSS_TARJETA = `
   text-transform:uppercase;background:#ECECEF;color:#6B6B70;border-radius:999px;
   padding:.125rem .4375rem}
 @media (prefers-reduced-motion:reduce){.rx-c,.rx-c:hover{transition:none;transform:none}}
+
+/* ---- LA TARJETA EN HUECO, MIENTRAS CARGA ----
+   Reutiliza las clases de la tarjeta de verdad a proposito: asi el alto
+   sale por construccion y no de un numero copiado que se desfasa el dia
+   que alguien toque un padding. Medido a 614px: 233 px las dos, que es
+   130 de foto + 12 de marca + 34 de nombre (dos lineas) + 17 del pie +
+   20 de relleno + 18 de huecos.
+
+   Solo cambia la pinta: el texto se vuelve transparente y las cajas se
+   pintan de gris. El nombre son DOS barras con un degradado de topes
+   duros, no un bloque gris de 34 px, porque un bloque no se lee como
+   texto cargando.
+
+   display:block en las tres barras para que tengan ancho propio: en
+   linea, un &nbsp; de color transparente mide 4 px y no se ve nada.
+   Cambiar .rx-c__nom de -webkit-box a block no altera el alto (el
+   line-clamp solo actua si el texto desborda, y aqui no hay texto). */
+.rx-c--hueco{pointer-events:none}
+.rx-c--hueco .rx-c__marca,
+.rx-c--hueco .rx-c__nom,
+.rx-c--hueco .rx-c__para,
+.rx-c--hueco .rx-c__precio{color:transparent;background:#ECECEF;border-radius:.25rem}
+.rx-c--hueco .rx-c__marca{display:block;width:40%}
+.rx-c--hueco .rx-c__para{display:block;width:60%}
+.rx-c--hueco .rx-c__precio{display:block;width:55%}
+.rx-c--hueco .rx-c__nom{display:block;width:100%;border-radius:0;
+  background:linear-gradient(#ECECEF 0,#ECECEF 45%,transparent 45%,transparent 55%,#ECECEF 55%,#ECECEF 100%)}
+.rx-c--hueco .rx-c__sin-img,
+.rx-c--hueco .rx-c__marca,
+.rx-c--hueco .rx-c__nom,
+.rx-c--hueco .rx-c__para,
+.rx-c--hueco .rx-c__precio{animation:rxLatido 1.4s ease-in-out infinite alternate}
+/* 0%/100% y no from/to: el validador de VTEX cuenta from y to como
+   selectores de tipo y tumba el build. Aqui va en un <style>, que no se
+   valida, pero la regla de la casa se respeta igual. */
+@keyframes rxLatido{0%{opacity:1}100%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){
+  .rx-c--hueco .rx-c__sin-img,.rx-c--hueco .rx-c__marca,
+  .rx-c--hueco .rx-c__nom,.rx-c--hueco .rx-c__para,
+  .rx-c--hueco .rx-c__precio{animation:none}
+}
 `
+
+/* El hueco que guarda el sitio de una tarjeta mientras llega la peticion.
+   aria-hidden porque no dice nada: un lector de pantalla no tiene que
+   anunciar cuatro cajas grises. */
+export function RxTarjetaHueco({ conPara = false }) {
+  return (
+    <span className="rx-c rx-c--hueco" aria-hidden="true">
+      <span className="rx-c__sin-img" />
+      <span className="rx-c__marca">&nbsp;</span>
+      <span className="rx-c__nom">&nbsp;<br />&nbsp;</span>
+      {/* El rotulo "Para ..." suma 20 px (13 de linea + 6 de hueco) y lo
+          llevan las piezas declaradas para un vehiculo: en /carros 11 de 12,
+          en /herramientas ninguna, porque esa seccion no filtra por
+          vehiculo. Sin esta bandera el hueco acertaba en una y se quedaba
+          corto en las otras dos. Medido a 614px: 233 px sin rotulo,
+          253 con el. */}
+      {conPara ? <span className="rx-c__para">&nbsp;</span> : null}
+      <span className="rx-c__pie"><span className="rx-c__precio">&nbsp;</span></span>
+    </span>
+  )
+}
 
 export default function RxTarjeta({ p, pautado = false, className = '', style }) {
   if (!p) return null

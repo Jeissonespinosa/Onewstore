@@ -1945,7 +1945,7 @@
   },
   "rich-text#rx-p-landing-herramientas-title": {
     "props": {
-      "text": "# Herramientas, cuidado y taller",
+      "text": "Herramientas, cuidado y taller",
       "blockClass": "rxTitle"
     }
   }

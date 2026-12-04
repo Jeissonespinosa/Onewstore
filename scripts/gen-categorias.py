@@ -901,7 +901,15 @@ def build_and_write(NODES, RAILS, routes):
         'children': ['rich-text#rx-p-landing-herramientas-eyebrow', 'rich-text#rx-p-landing-herramientas-title'],
     }
     rail['rich-text#rx-p-landing-herramientas-eyebrow'] = {'props': {'text': 'Para carros y motos', 'blockClass': 'rxEyebrow'}}
-    rail['rich-text#rx-p-landing-herramientas-title'] = {'props': {'text': '# Herramientas, cuidado y taller', 'blockClass': 'rxTitle'}}
+    # SIN la almohadilla de markdown: con '# ' rich-text devuelve un <h1> y
+    # RxIntroSeccion ya pone el h1 de la pagina ('Herramienta de taller'),
+    # asi que /herramientas salia con DOS h1 (medido en vivo; /carros y
+    # /motos no, porque su primer bloque es el hero-slider y ese no aporta
+    # encabezados). Se quita el encabezado en vez de bajarlo a h2 para que
+    # el banner sea decoracion como esos hero, y para no dejar un h2 ANTES
+    # del h1. No cambia nada visual: vtex.rich-text.css estila .paragraph y
+    # .headingLevel1 igual bajo .container--rxTitle.
+    rail['rich-text#rx-p-landing-herramientas-title'] = {'props': {'text': 'Herramientas, cuidado y taller', 'blockClass': 'rxTitle'}}
 
     rail_lines = []
     for sec, macros in RAILS.items():

@@ -42,12 +42,18 @@
       "sticky-layout#4-desktop"
     ]
   },
+  /* blockClass para poder ocultar la FILA, no solo la barra que lleva
+     dentro. Ocultar vtex-telemarketing-1-x-container deja el relleno
+     propio de la fila: 15 px que existen mientras esta montado el arbol
+     de escritorio y se pierden al relevarse, y el contenido de la pagina
+     sube de golpe. Medido: el bloque principal pasaba de y=171 a y=156. */
   "flex-layout.row#1-desktop": {
     "children": [
       "telemarketing"
     ],
     "props": {
-      "fullWidth": true
+      "fullWidth": true,
+      "blockClass": "telemarketingRow"
     }
   },
   "sticky-layout#4-desktop": {

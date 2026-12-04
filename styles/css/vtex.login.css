@@ -530,6 +530,6 @@
 
 /* La barra de telemarketing si sigue fuera del home: es una franja
    de soporte que no aporta en la primera pantalla. */
-:global(.render-route-store-home) :global(.vtex-telemarketing-1-x-container) {
+:global(.render-route-store-home) :global(.vtex-telemarketing-2-x-container) {
   display: none !important;
 }

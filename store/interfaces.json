@@ -64,5 +64,11 @@
   },
   "rx-barra-secciones": {
     "component": "RxBarraSecciones"
+  },
+  "purchase-rating": {
+    "component": "PurchaseRating"
+  },
+  "feedback-button": {
+    "component": "FeedbackButton"
   }
 }

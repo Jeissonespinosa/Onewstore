@@ -142,7 +142,7 @@ no en el código. Por eso, sin un documento de contexto, es fácil confundir lo
 | CU-7 | **Devolver / retracto / garantía** | **No existe**: `/devoluciones-y-garantias` cae en "no encontramos ningún resultado". Solo hay referencia legal en la spec 001 (Ley 1480, art. 47). | [Hecho·sitio] |
 | CU-8 | **Publicar producto como seller** | **No existe** en el sitio. `/condiciones-sellers` no existe y no se vio portal de seller. Solo hay una propuesta de carga (§5.4). | [Hecho·sitio + spec] |
 | CU-9 | **Contactar a Repuestox** | `/contact-us` muestra "Error al cargar el formulario". | [Hecho·sitio] |
-| CU-10 | **Calificar la compra / enviar feedback del sitio** | **No existe**; spec 002 en `draft` (rating de 5 estrellas al finalizar la compra y botón flotante de feedback). El PDP tiene declarados `product-rating-summary` y `product-questions-and-answers` pero no se renderizaron (reseñas de producto: fuera de alcance de la 002). | [Hecho·código + sitio] |
+| CU-10 | **Calificar la compra / enviar feedback del sitio** | **Implementado en `devdiego`, no publicado**; spec 002 en `implementing` (rating de 5 estrellas en la confirmación del pedido y botón flotante de feedback, con servicio propio `onewstore.feedback-service`). El PDP tiene declarados `product-rating-summary` y `product-questions-and-answers` pero no se renderizaron (reseñas de producto: fuera de alcance de la 002). | [Hecho·código + sitio] |
 | CU-11 | **Aceptar TyC al comprar** | **No existe**; spec 001 en `draft`. | [Hecho·sitio + spec] |
 
 ## 7. Estado actual: producción vs. diseño
@@ -167,8 +167,9 @@ no en el código. Por eso, sin un documento de contexto, es fácil confundir lo
 | Catálogo real (árbol de 567 páginas, productos, imágenes, compatibilidad) | **Sin cargar**: 8 productos de prueba; imágenes y slides con placeholder ("REEMPLAZAR … 1600x700") | [Hecho·sitio] |
 | Marketplace con sellers terceros | **Objetivo**, no operativo. Un solo seller (el propio). Sin condiciones, comisiones ni portal visibles. | [Hecho·sitio] + [Inferido] |
 | TyC y 6 páginas legales (D2-D7) | **Diseño** (spec 001 `draft`); las rutas no existen | [Hecho·sitio + spec] |
-| Feedback de compra y del sitio | **Diseño** (spec 002 `draft`) | [Hecho·spec] |
+| Feedback de compra y del sitio | **Implementado en `devdiego`, sin publicar** (spec 002 `implementing`) | [Hecho·código] |
 | Menú global de categorías | **Construido** (spec 003 `done`): botón «Categorías» en el header de todas las páginas, panel de 3 columnas en escritorio y drawer con acordeón en móvil; datos en `react/category-menu.json`, generado por `scripts/gen-categorias.py`. Probado en workspace `devdiego`, no publicado | [Hecho·código + spec] |
+| Tiempo de carga | **Optimizado** (spec 010 `done`): se quitó el `@import` de Google Fonts (render bloqueante ~1 005 → ~163 ms), Montserrat es la única familia (también en los tokens de `style.json`) y el hero de la inicio sirve 800 px al móvil. Lighthouse móvil final 74 / 74 / 69 y escritorio 88 / 90 / 93 en el workspace `pruebamedidas` (inicio / categoría / ficha). Meta de +10 móvil **no alcanzada** (excepción aceptada R1). Pendientes fuera del repo: reCAPTCHA de la plataforma (~354 KB en todas las páginas) y el logo de 2551 px. `devdiego` ya no existe; `pruebatema` resuelve mal las rutas de catálogo; se midió en `pruebamedidas`. No publicado | [Hecho·medido + spec] |
 | Checkout, pagos, envíos | **Sin personalizar y sin verificar** | [Hecho·sitio] |
 | Contacto | Roto en el workspace | [Hecho·sitio] |
 | Producción | **No hay tienda en producción con dominio propio: el proyecto está en desarrollo.** El git declara 5.3.0 instalada en `master`, pero eso no equivale a una tienda abierta al público. | [Hecho·equipo] + [Hecho·git] |
@@ -241,7 +242,7 @@ decisiones de negocio y no se asignan sin confirmación del equipo.
 | Q8 | ¿Árbol completo o subconjunto en VTEX primero? | 003 | **Parcial**: aún no se carga. Falta elegir el subconjunto y el método de validación. | Por asignar | Por definir |
 | Q9 | ¿Hay producción? ¿Qué cambió en 5.3.0? | AC-3 (000) | **Resuelta**: no hay tienda en producción (en desarrollo); 5.3.0 no cambió nada. | — | — |
 | Q10 | Comprador objetivo; usados, remanufacturados o importados | 001, 005 | **Resuelta**: particulares y talleres (y flotas); solo nuevos e importados. | — | — |
-| Q11 | ¿Quién lee el feedback (compra y sitio), con qué frecuencia y cómo se entera? *(antes: moderación de reseñas; la 002 ahora es feedback privado)* | 002 | **Abierta** (actores) | Por asignar | Por definir |
+| Q11 | ¿Quién lee el feedback (compra y sitio), con qué frecuencia y cómo se entera? *(antes: moderación de reseñas; la 002 ahora es feedback privado)* | 002 | **Resuelta** (2026-11-24): los asesores lo revisan como **tickets de soporte asignables**, en un sistema aparte (página para sellers, administradores y asesores, en .NET) que lee el feedback por la API de Master Data. Ese sistema aún no tiene spec. | Diego | — |
 | Q12 | ¿Cómo aparece un producto en varios tipos de vehículo? ¿Y los rines? | `como-cargan-los-sellers.md` | **Resuelta** para llantas: selección múltiple (2026-11-15). **Rines: especificaciones, fusión de hojas y selector aprobados (2026-11-15)**; `Material` confirmado; rines de motos decididos (`Número de rayos`, sin `Huecos` ni PCD). Queda ejecutar: alta de las especificaciones en el admin, fusión en el JSON y avanzar la spec 007 (borrador). | Por asignar | Por definir |
 
 **Q7: decisión y alternativas** (las alternativas son propuestas [Inferido], no verificadas con proveedores):

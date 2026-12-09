@@ -156,10 +156,13 @@
      separados por cuanta certeza hay de que el producto le sirve. Cada uno
      se pinta solo si tiene contenido, asi que con el catalogo joven la
      mayoria de las veces no aparece nada y la pagina no miente. */
+  /* Sin blockClass: "rxAbajo" no tenia una sola regla de CSS en ninguna
+     rama —ni aqui, ni en release, ni en el antepasado comun— asi que era un
+     gancho de estilo que no enganchaba nada. Mismo caso que
+     repuestoxSplitSlotCopyCenter, que release quito en el #7. */
   "flex-layout.row#rx-abajo": {
     "props": {
-      "fullWidth": true,
-      "blockClass": "rxAbajo"
+      "fullWidth": true
     },
     "children": [
       "tambien-te-interesa#rx"

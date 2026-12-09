@@ -1,5 +1,7 @@
 /*
- * Config de jest para react/VehicleSelector.js.
+ * Config de jest para los tests de react/: CategoryMenu, CategoryMenuDrawer,
+ * FeedbackButton y PurchaseRating. Nacio para VehicleSelector.js, que se
+ * retiro al pasar el vehiculo a su propia puerta (vehiculo-header).
  *
  * Vive en react/__tests__/ (y no en react/) a proposito: .vtexignore excluye
  * react/__tests__/** y el builder react 3.x trata cualquier .js en la raiz

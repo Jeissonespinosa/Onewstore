@@ -281,9 +281,16 @@
 }
 
 /* Ilustracion mas baja en la cuadricula de lineas. */
+/* El marco punteado comparte caja con los iconos: medido, usaba 148 px de
+   zona de imagen contra los 116 de un icono, asi que su tarjeta sobresalia
+   de la fila. Y no lleva el scale de las fotos de producto: ese existe para
+   compensar el margen blanco de los PNG, y aqui agranda el marco sin mas. */
 :global(.vtex-flex-layout-0-x-flexRowContent--rxLineasGrid) .imageElement--rxLineaImage {
-  height: 6.5rem;
-  transform: scale(1.1);
+  width: 5.5rem;
+  height: 5.5rem;
+  max-width: 100%;
+  object-fit: contain;
+  transform: none;
 }
 
 @media screen and (min-width: 64em) {
@@ -319,9 +326,21 @@
    El icono tampoco se estira: es cuadrado (160x160) y la tarjeta es
    apaisada, asi que va contenido y centrado.
    ============================================================ */
+/* CAJA CUADRADA, no alto fijo.
+   Antes era width:auto + height:7.5rem, o sea que se normalizaba por el
+   ALTO: con el mismo alto, un icono de proporcion 1,5 ocupaba 157x104 y uno
+   cuadrado 104x104. Un 51% mas de area para el mismo sitio, y por eso unos
+   se veian sobredimensionados al lado de otros. Medido en /carros.
+   Con una caja cuadrada y contain, los 19 caben en el mismo hueco y el
+   tamaño optico se empareja, que es como se monta cualquier set de iconos. */
 .imageElement--rxLineaIcono {
   display: block;
-  width: auto;
+  /* Caja cuadrada FIJA, no un porcentaje. Con width:100% el ancho se
+     resolvia contra el <a> que envuelve la imagen, y ese se encoge al
+     contenido: medido, cada icono salia de su tamaño natural (84, 93, 99,
+     104...) en vez del mismo para todos. Con medida fija los 19 caben en
+     el mismo hueco y contain los escala dentro. */
+  width: 7.5rem;
   height: 7.5rem;
   max-width: 100%;
   object-fit: contain;
@@ -331,6 +350,7 @@
 
 @media screen and (min-width: 48em) {
   .imageElement--rxLineaIcono {
+    width: 9rem;
     height: 9rem;
   }
 }
@@ -345,11 +365,18 @@
 
 /* Mas chico en la cuadricula densa de subcategorias, igual que las fotos. */
 :global(.vtex-flex-layout-0-x-flexRowContent--rxLineasGrid) .imageElement--rxLineaIcono {
+  width: 5.5rem;
   height: 5.5rem;
 }
 
 @media screen and (min-width: 64em) {
+  :global(.vtex-flex-layout-0-x-flexRowContent--rxLineasGrid) .imageElement--rxLineaImage {
+    width: 6.5rem;
+    height: 6.5rem;
+  }
+
   :global(.vtex-flex-layout-0-x-flexRowContent--rxLineasGrid) .imageElement--rxLineaIcono {
+    width: 6.5rem;
     height: 6.5rem;
   }
 }

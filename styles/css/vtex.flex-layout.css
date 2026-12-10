@@ -892,7 +892,13 @@
    (11 lineas en carros) queda centrada. El ancho de cada tarjeta
    se calcula para que quepan 3 / 4 / 6 por fila. */
 .flexRowContent--rxLineasGrid {
-  --rx-cols: 3;
+  /* DOS columnas en celular, no tres. Con tres, a 390 px la tarjeta queda
+     en 111 px y, quitando el relleno (32) y la flecha con su hueco (~26),
+     al nombre le sobran 53 px: "Lubricantes y mantenimiento" a 15 px pide
+     200, o sea cuatro renglones de trece pixeles. Con dos columnas la
+     tarjeta pasa a 173 y el nombre a ~125, que entra en dos renglones.
+     Es lo que hacen Exito y Mercado Libre con fichas que llevan rotulo. */
+  --rx-cols: 2;
   --rx-gap: 0.75rem;
   display: flex;
   flex-wrap: wrap;
@@ -924,6 +930,27 @@
   .flexRowContent--rxLineasGrid {
     --rx-cols: 6;
     --rx-gap: 1.25rem;
+  }
+}
+
+/* ---- CELULAR: la flecha estorba y las filas se descuadran ----
+   En una tarjeta de 173 px, el nombre y la flecha compiten por la misma
+   linea: medido, al rotulo le quedaban 103 px y "Lubricantes y
+   mantenimiento" se partia en CUATRO renglones. La flecha no hace falta:
+   la tarjeta entera ya es un enlace, asi que es decoracion que cuesta
+   ancho. Fuera de 40rem para arriba vuelve, que ahi sobra sitio.
+
+   Y se reserva el alto de DOS renglones de nombre para que todas las
+   tarjetas midan igual. Sin esto las filas salian de 170, 194, 218 y 226
+   px segun lo largo del rotulo, y la cuadricula se veia desordenada. */
+@media screen and (max-width: 39.99em) {
+  .flexRowContent--rxLineasGrid .container--rxLineaArrow {
+    display: none;
+  }
+
+  .flexRowContent--rxLineasGrid .flexRowContent--rxLineaFoot {
+    align-items: flex-start;
+    min-height: 3.65rem;
   }
 }
 

@@ -55,3 +55,63 @@ sea blanco (tema oscuro, píldora roja) se cambia esa variable.
 El `<clipPath>` que trae cada SVG es la caja completa (`M0 160H160V0H0Z`):
 no recorta nada. Si se incrustan varios en la misma página hay que quitarlo
 o renombrar el id, porque los cuatro lo llaman `clip_1` y chocan.
+
+---
+
+# Iconos de categoría
+
+Los de `docs/iconos/categorias/`, que son la imagen de cada tarjeta de macro
+en las landings. Salen de `referencias/categoria carros/*.pdf` (esa carpeta
+guarda también los de moto y los de herramienta; manda el nombre del
+archivo).
+
+No se tocan a mano. Dos guiones:
+
+```
+python3 scripts/gen-iconos-categoria.py --escribir   # PDF -> SVG
+python3 scripts/gen-iconos-mapa.py --escribir        # reparte macro -> SVG
+python3 scripts/gen-categorias.py                    # regenera los bloques
+```
+
+El primero recorta a la caja del dibujo (los PDF vienen en 160×160 con el
+dibujo al 51-80%), pasa todo gris a blanco y le pone `fill` a las rutas que
+no lo traen. El segundo escribe la rama `marca` de
+`catalogo/iconos-categorias.json`, que es de donde `gen-categorias.py` saca
+la imagen de cada tarjeta.
+
+## Qué se reusa entre secciones
+
+`icono_de()` lo avisa: los nombres de macro se repiten entre carros y motos
+pero el dibujo no siempre sirve para las dos. El reparto es explícito en
+`gen-iconos-mapa.py`:
+
+- `accesorios` (guantes, mando, retrovisor) y `tecnologia-y-seguridad`
+  (escudo, candado, chip) son genéricos: van en carros **y** motos.
+- `suspension-y-direccion` lleva un **volante**: solo carros.
+- `motor-y-transmision` es un bloque de motor de carro: solo carros.
+- `llantas-y-rines` es un rin de automóvil; motos tiene el suyo de radios,
+  `llantas-y-rines-moto`.
+
+## Dibujos que traían dos cosas
+
+`categorrias carroceria y climatizacion.pdf` era un coche **más** un copo de
+nieve y dos rizos de aire encima del capó. Wilbis pidió dejar solo la
+carrocería, así que los trazos 2, 3 y 4 se saltan (`SALTAR` en
+`gen-iconos-categoria.py`). Se identificaron midiendo sus cajas, no a ojo:
+el copo vive en `x 16.8-34.3, y 53.5-73.3` y el coche en `y 62.4-97.4`, en
+el hueco que deja el capó al bajar. Comprobación de que salió: el SVG mide
+136×35; con el copo mediría 44 de alto.
+
+El coche queda muy apaisado (3,89:1) y en la tarjeta lo limita el ancho, no
+el alto, así que se ve más bajo que sus vecinos. Rellenar el lienzo hasta
+dejarlo cuadrado NO ayuda: `object-fit: contain` dibujaría el coche igual de
+ancho dentro de una caja más alta, o sea más pequeño. Mismo caso que
+`vehiculo-carro-linea.svg` (133×41), que en la píldora se ve bien.
+
+## Lo que todavía no tiene icono
+
+Siete macros siguen con el marco punteado `REEMPLAZAR` porque no hay dibujo:
+Carros/Eléctrico y electrónico; Motos/Cascos, Ropa, Eléctrico y electrónico,
+Motor y transmisión y Suspensión y dirección; Herramientas/Equipos de
+taller. Las dos de motos no son por falta de PDF sino por criterio: el de
+suspensión lleva volante y el de motor es un bloque de carro.

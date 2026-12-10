@@ -1190,7 +1190,9 @@ def build_and_write(NODES, RAILS, routes):
     panel deslizante) y los productos.
 
     Panel de filtros:
-    - vehicle-selector: componente propio (react/VehicleSelector.js).
+    - vehiculo-header: componente propio (react/VehiculoHeader.js). Sustituyo
+      al antiguo vehicle-selector, retirado cuando Cris paso a llevar la
+      busqueda y el vehiculo entro por su propia puerta.
       Sin props query/map toma la categoria base de la RUTA ACTUAL,
       por eso un solo layout sirve para todas las hojas. Lee
       Marca vehiculo -> Modelo -> Ano de las especificaciones

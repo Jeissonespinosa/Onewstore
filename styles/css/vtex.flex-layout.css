@@ -26,17 +26,61 @@
     gap: 1.25rem;
     padding: 0 2rem;
   }
+
+/* En pantalla intermedia el header se aprieta en vez de desbordarse.
+   Medido a 768 con la pildora ya recortada y la cuenta en solo icono, el
+   contenido pedia 939 px contra 768 de caja: lo que sobraba eran los 64 px
+   de relleno lateral y los 80 de separacion entre columnas. Con 1rem de
+   relleno y 0.75rem de gap entra, y el buscador baja su suelo a 9rem, que
+   sigue dejando leer "Busca tu repuesto".
+   Nota: por debajo de esto manda el header de MOVIL; esto es el seguro por
+   si el dispositivo pide el sitio de escritorio, como hace Safari de iPad
+   por omision. */
+@media screen and (max-width: 64rem) {
+  .flexRowContent--main-header {
+    gap: 0.75rem;
+    padding: 0 1rem;
+  }
+
+  .flexCol--crisDesktop {
+    min-width: 9rem;
+  }
+}
 }
 
 .flexCol--crisDesktop {
-  min-width: 0;
+  /* El suelo del buscador. Es lo que la gente usa, asi que es lo ultimo que
+     se encoge: por debajo de 14rem deja de caber "Busca tu repuesto" y la
+     caja se lee como un adorno, no como un campo. */
+  min-width: 14rem;
 }
 
 .flexCol--categoriesDesktop,
 .flexCol--logoDesktop,
+/* La pildora del vehiculo. UNA sola regla: antes habia tres repartidas por
+   el archivo (flex-shrink aqui, un margen alla, el width otra vez mas
+   abajo) y por eso convivio un margin-right NEGATIVO con un comentario que
+   pedia separacion. Lo que no esta junto no se revisa junto.
+
+   El espaciado con la cuenta lo fija el gap de .flexRowContent--main-header
+   (1.25rem) y nada mas: un gap de flex no lo colapsa nadie. */
+/* VTEX envuelve cada hijo en .flexColChild, y ese tambien necesita poder
+   encoger: si no, corta la cadena y la pildora se queda rigida igual. */
+.flexCol--vehiculoDesktop .flexColChild {
+  min-width: 0;
+}
+
 .flexCol--vehiculoDesktop {
-  flex-shrink: 0;
+  /* CEDE antes que el buscador. Con flex-shrink:0 la pildora se quedaba en
+     253 px pasara lo que pasara y toda la compresion se la comia Cris:
+     medido, a 1024 px el buscador bajaba a 69 px y en iPad quedaba
+     inservible. La pildora si puede encoger —el nombre ya se recorta con
+     ellipsis— y el icono, el contador y la flecha no se deforman porque
+     llevan flex-shrink:0 propio. */
+  flex-shrink: 1;
+  min-width: 0;
   width: auto;
+  margin-right: 0;
 }
 
 .flexRowContent--headerActions {
@@ -51,16 +95,11 @@
    leian como tres bloques independientes, ocupando 464 px de 1440 y
    dejando al buscador en el 40%. Apretarlos los agrupa a la vista y le
    devuelve el espacio a lo que la gente de verdad usa. */
-.flexCol--vehiculoDesktop {
-  /* Pegada al grupo de acciones, pero NO encima. La pildora es un control
-     con borde propio; a 4 px del icono de la cuenta los dos se leian como
-     una sola cosa pegada. 12 px es lo justo para que se vean del mismo
-     grupo sin tocarse. */
-  margin-right: -0.5rem;
-}
 
+/* Tambien sin margen negativo: ver la nota de .flexCol--vehiculoDesktop.
+   Entre los dos se comian 12 de los 20 px de separacion de la fila. */
 .flexRow--headerActions {
-  margin-left: -0.25rem;
+  margin-left: 0;
 }
 
 /* ---------- movil ---------- */
@@ -92,9 +131,6 @@
 .flexCol--logoMobile,
 .flexCol--vehiculoMobile,
 .flexCol--categoriesMobile,
-.flexCol--vehiculoDesktop {
-  width: auto;
-}
 
 .flexRowContent--main-header :global(.vtex-menu-2-x-styledLink) {
   color: #727273;

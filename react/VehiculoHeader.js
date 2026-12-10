@@ -298,7 +298,13 @@ export default function VehiculoHeader({
   )
 
   const css = `
-    .rx-veh { position: relative; display: flex; align-items: center }
+    /* min-width:0 en toda la cadena. Un hijo flex nunca baja de su contenido
+       si no se le dice, asi que sin esto la pildora se quedaba rigida en
+       253 px y la fila del header se desbordaba 43 px a 1024 y 299 a 768.
+       El ellipsis del nombre solo entra en juego cuando el ancho puede
+       ceder; el icono, el contador y la flecha no se deforman porque
+       llevan flex-shrink:0 propio. */
+    .rx-veh { position: relative; display: flex; align-items: center; min-width: 0 }
     .rx-veh__btn { border: 0; background: transparent; cursor: pointer; padding: 0;
       display: flex; align-items: center; justify-content: center; font: inherit }
 
@@ -348,12 +354,30 @@ export default function VehiculoHeader({
        buscador, que pasa de 580 a ~550 y no se nota. Los nombres de verdad
        largos siguen con elipsis, pero cortando donde se entiende. */
     .rx-veh__pildora { display: flex; align-items: center; gap: 8px; height: 44px;
-      padding: 0 16px; border-radius: 999px; max-width: 280px; box-sizing: border-box;
+      padding: 0 16px; border-radius: 999px; max-width: 280px; min-width: 0;
+      box-sizing: border-box;
       border: 1.5px dashed rgba(255,55,30,.55); background: transparent }
     .rx-veh__pildora--lleno { border-style: solid; border-color: rgba(255,55,30,.45);
       background: rgba(255,55,30,.09) }
+    /* MENOS ANCHO EN PANTALLA INTERMEDIA. En portatil e iPad la fila del
+       header no da para los 253 px que pide "Kia Picanto 1.25" entero: el
+       contenido medido era de 1067 px rigidos y a 1024 se desbordaba 43.
+       Se desbordaba por arriba, no por abajo, asi que la pildora acababa
+       encima del icono de la cuenta — que es justo lo que se ve en la foto
+       que paso Wilbis.
+       No se deja a la negociacion del flex porque los hijos reales de esa
+       fila son divs de Tachyons sin handle, con min-width:auto, y para
+       tocarlos haria falta el combinador ">", que el validador de CSS de
+       VTEX no admite fuera de vtex.login.css. Un tope por media query es
+       predecible y se lee de un vistazo. El nombre se recorta solo. */
+    @media screen and (max-width: 80rem) { .rx-veh__pildora { max-width: 210px } }
+    @media screen and (max-width: 64rem) { .rx-veh__pildora { max-width: 165px } }
+    /* iPad en vertical (768): sin la etiqueta "Cuenta" y con la pildora
+       aqui, la fila entra sin desbordarse. */
+    @media screen and (max-width: 48rem) { .rx-veh__pildora { max-width: 128px } }
     .rx-veh__texto { font-size: 13.5px; font-weight: 700; white-space: nowrap;
-      overflow: hidden; text-overflow: ellipsis; color: ${RED} }
+      overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto;
+      color: ${RED} }
     .rx-veh__pildora--lleno .rx-veh__texto { color: ${INK} }
     .rx-veh__contador { font-size: 10.5px; font-weight: 800; color: #fff; background: ${INK};
       border-radius: 999px; padding: 1px 6px; flex-shrink: 0 }

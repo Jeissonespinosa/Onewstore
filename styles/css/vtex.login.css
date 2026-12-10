@@ -205,6 +205,23 @@
   font-size: 0;
 }
 
+/* ---- EN PANTALLA ESTRECHA, SOLO EL ICONO ----
+   Wilbis: "en celular que el usuario este pegado al carrito ya que oculta
+   el buscador". Pasa tambien en iPad, y por una razon que no se ve: Safari
+   de iPad pide el sitio de ESCRITORIO por omision, asi que ahi se monta el
+   header de escritorio —con la etiqueta "Cuenta" y la pildora ancha— en una
+   pantalla que no da para los dos. La etiqueta se lleva unos 55 px que le
+   hacen falta al buscador, y de paso separa la cuenta del carrito.
+
+   Por debajo de 64rem queda solo el icono: el usuario y el carrito se leen
+   como un grupo y el buscador recupera el ancho. El aria-label del boton no
+   cambia, asi que un lector de pantalla sigue anunciando la accion entera. */
+@media screen and (max-width: 64rem) {
+  .label {
+    display: none !important;
+  }
+}
+
 .label::after {
   content: 'Cuenta';
   color: #010101;

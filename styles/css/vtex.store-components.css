@@ -18,11 +18,18 @@
   object-position: center center;
 }
 
+/* CONTAIN, no cover. Las ilustraciones de Wilbis llevan la palabra
+   —CARROS, MOTOS— DENTRO del dibujo, asi que recortarlas parte el texto:
+   con cover se leia "ARRO" y "MOTO" y los personajes salian cortados. Eso
+   servia para las fotos de Unsplash que habia antes, que eran fondo y nada
+   mas; una composicion con texto hay que mostrarla entera.
+   El fondo de la ilustracion es blanco, igual que el de la tarjeta, asi que
+   el poco aire que deja contain no se ve. */
 .imageElement--repuestoxSplitHeroImage {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 0.5s ease;
 }
 

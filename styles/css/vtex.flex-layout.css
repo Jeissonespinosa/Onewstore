@@ -213,7 +213,21 @@
 /* Movil: las dos tarjetas se reparten la pantalla al 50% cada una. */
 @media screen and (min-width: 48em) {
   .flexRowContent--repuestoxSplitHero {
+    /* La proporcion de las ilustraciones de Wilbis (1339x937 y 1354x915,
+       o sea 1,43 y 1,48) por las dos columnas: asi contain las muestra
+       enteras y no deja franjas arriba y abajo. */
+    aspect-ratio: 3.1 / 1;
+    height: auto;
+    min-height: 0;
     grid-template-columns: 1fr 1fr;
+    /* Con gap:0 las dos palabras se tocaban y se leia "CARROSMOTOS" de
+       corrido. Con las fotos de antes daba igual —eran fondo— pero estas
+       ilustraciones llevan el texto dentro y necesitan aire entre ellas. */
+    gap: 2.5rem;
+    /* Aire arriba tambien: la ilustracion esta recortada justo al dibujo,
+       asi que sin esto las letras nacen pegadas al borde de la pantalla
+       (en el home el header va oculto y la franja arranca en y=0). */
+    padding: 1.75rem 1.5rem;
   }
 
   /* HERRAMIENTAS: una sola imagen de lado a lado debajo del selector. */

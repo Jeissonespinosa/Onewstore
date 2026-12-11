@@ -183,7 +183,11 @@
   height: 100svh;
   min-height: 30rem;
   margin: 0;
-  padding: 0;
+  /* En celular las dos van apiladas y necesitan el mismo aire que en
+     computador: sin esto se tocan y, con la palabra dentro del dibujo,
+     se leen como una sola pieza. */
+  gap: 1.25rem;
+  padding: 1rem;
 }
 
 /* El wrapper de cada columna no lleva el modificador del blockClass,
@@ -206,27 +210,21 @@
   height: 100%;
   min-height: 0;
   overflow: hidden;
-  background-color: #f5f6f8;
+  /* Blanco, no el gris #f5f6f8 de antes: las ilustraciones traen fondo
+     blanco propio y sobre gris se les veia el recuadro. */
+  background-color: #ffffff;
   cursor: pointer;
 }
 
 /* Movil: las dos tarjetas se reparten la pantalla al 50% cada una. */
 @media screen and (min-width: 48em) {
   .flexRowContent--repuestoxSplitHero {
-    /* La proporcion de las ilustraciones de Wilbis (1339x937 y 1354x915,
-       o sea 1,43 y 1,48) por las dos columnas: asi contain las muestra
-       enteras y no deja franjas arriba y abajo. */
-    aspect-ratio: 3.1 / 1;
-    height: auto;
-    min-height: 0;
     grid-template-columns: 1fr 1fr;
-    /* Con gap:0 las dos palabras se tocaban y se leia "CARROSMOTOS" de
-       corrido. Con las fotos de antes daba igual —eran fondo— pero estas
-       ilustraciones llevan el texto dentro y necesitan aire entre ellas. */
+    /* El alto de pantalla completa se queda como estaba: lo que cambia es
+       el DIBUJO, que ahora va centrado a media caja sobre blanco, no a
+       sangre. Llegue a achatar la franja con un aspect-ratio y era un
+       error: cambiaba la forma del hero, que Wilbis pidio respetar. */
     gap: 2.5rem;
-    /* Aire arriba tambien: la ilustracion esta recortada justo al dibujo,
-       asi que sin esto las letras nacen pegadas al borde de la pantalla
-       (en el home el header va oculto y la franja arranca en y=0). */
     padding: 1.75rem 1.5rem;
   }
 
@@ -253,6 +251,12 @@
   z-index: 0;
   padding: 0;
   margin: 0;
+  /* Centra el dibujo en la tarjeta. Antes la imagen iba a sangre y el
+     hueco no tenia que alinear nada; ahora la ilustracion ocupa como la
+     mitad y el resto es fondo blanco. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .flexCol--repuestoxSplitCol .flexColChild--repuestoxSplitSlotCopy,
@@ -278,8 +282,22 @@
   padding-bottom: 0;
 }
 
-.flexCol--repuestoxSplitCol:hover .imageElement--repuestoxSplitHeroImage {
-  transform: scale(1.04);
+/* AL PASAR EL CURSOR. Una sola regla (habia dos iguales repartidas por el
+   archivo) y con mas recorrido que el scale(1.04) de antes, que sobre un
+   dibujo centrado casi no se notaba: ahora crece y sube un poco, que es lo
+   que da la sensacion de que la tarjeta responde.
+   Solo donde hay cursor de verdad: en tactil el :hover se queda pegado
+   despues de tocar, y la tarjeta quedaria agrandada sin motivo. */
+@media (hover: hover) and (pointer: fine) {
+  .flexCol--repuestoxSplitCol:hover .imageElement--repuestoxSplitHeroImage {
+    transform: translateY(-0.5rem) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flexCol--repuestoxSplitCol:hover .imageElement--repuestoxSplitHeroImage {
+    transform: none;
+  }
 }
 
 /* --- Carros landing: hero --- */

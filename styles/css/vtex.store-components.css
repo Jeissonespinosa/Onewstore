@@ -27,10 +27,20 @@
    el poco aire que deja contain no se ve. */
 .imageElement--repuestoxSplitHeroImage {
   display: block;
-  width: 100%;
-  height: 100%;
+  /* A MEDIA CAJA Y CENTRADO, sobre fondo blanco. La ilustracion ya no va
+     a sangre: lleva la palabra dentro, asi que de borde a borde se comia
+     la pantalla y se leia apretada. Ocupa como la mitad del alto y se
+     centra; el resto es blanco, que es el mismo fondo del dibujo y no se
+     nota el corte. El ancho de la tarjeta no cambia. */
+  width: auto;
+  height: auto;
+  max-width: 78%;
+  max-height: 52%;
   object-fit: contain;
-  transition: transform 0.5s ease;
+  /* La animacion al pasar el cursor: sube un poco y crece. Se nota mas que
+     un scale solo, y la curva de salida hace que el movimiento se pose en
+     vez de frenar en seco. */
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 /* --- Splash: el logo que gira al entrar ---

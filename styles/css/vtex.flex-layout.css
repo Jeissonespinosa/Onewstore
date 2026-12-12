@@ -282,24 +282,6 @@
   padding-bottom: 0;
 }
 
-/* AL PASAR EL CURSOR. Una sola regla (habia dos iguales repartidas por el
-   archivo) y con mas recorrido que el scale(1.04) de antes, que sobre un
-   dibujo centrado casi no se notaba: ahora crece y sube un poco, que es lo
-   que da la sensacion de que la tarjeta responde.
-   Solo donde hay cursor de verdad: en tactil el :hover se queda pegado
-   despues de tocar, y la tarjeta quedaria agrandada sin motivo. */
-@media (hover: hover) and (pointer: fine) {
-  .flexCol--repuestoxSplitCol:hover .imageElement--repuestoxSplitHeroImage {
-    transform: translateY(-0.5rem) scale(1.06);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flexCol--repuestoxSplitCol:hover .imageElement--repuestoxSplitHeroImage {
-    transform: none;
-  }
-}
-
 /* --- Carros landing: hero --- */
 
 /* --- Home Repuestox: splash / loading overlay --- */

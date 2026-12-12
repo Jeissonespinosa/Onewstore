@@ -43,6 +43,39 @@
   transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
+/* CENTRADO. El <a> que VTEX pone alrededor de la imagen es display:block y
+   ocupa los 676 px de la tarjeta, asi que la imagen —que mide el 78%— se
+   quedaba pegada a la izquierda: medido, 0 px de margen izquierdo y 149
+   del derecho. Centrar el hueco no bastaba porque el hueco centra AL
+   ENLACE, y el enlace ya era del ancho entero. */
+.imageElementLink--repuestoxSplitHeroImage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* AL PASAR EL CURSOR, cada tarjeta por su cuenta.
+   Esta regla vivia en vtex.flex-layout.css y estaba MUERTA: alli el
+   compilador le pone el prefijo de flex-layout a todas las clases, y salia
+   .vtex-flex-layout-0-x-imageElement--..., que no existe. La imagen es de
+   store-components, asi que la regla tiene que vivir aqui y nombrar la
+   tarjeta con :global(). Por eso no se animaba nada.
+   Solo con cursor de verdad: en tactil el :hover se queda pegado despues
+   de tocar y la tarjeta quedaria agrandada sin motivo. */
+@media (hover: hover) and (pointer: fine) {
+  :global(.vtex-flex-layout-0-x-flexCol--repuestoxSplitCol):hover .imageElement--repuestoxSplitHeroImage {
+    transform: translateY(-0.5rem) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.vtex-flex-layout-0-x-flexCol--repuestoxSplitCol):hover .imageElement--repuestoxSplitHeroImage {
+    transform: none;
+  }
+}
+
 /* --- Splash: el logo que gira al entrar ---
    Daba tirones, y eran tres cosas a la vez:
 

@@ -67,14 +67,19 @@
 :global(.vtex-flex-layout-0-x-flexRowContent--repuestoxSplitHero) .imageElement--repuestoxSplitHeroImage {
   width: auto;
   height: auto;
-  max-width: 82%;
-  max-height: 68%;
+  max-width: 90%;
+  max-height: 80%;
 }
 
 @media screen and (min-width: 48em) {
   :global(.vtex-flex-layout-0-x-flexRowContent--repuestoxSplitHero) .imageElement--repuestoxSplitHeroImage {
-    max-width: 78%;
-    max-height: 56%;
+    /* El tope que manda es el ALTO: medido, la ilustracion salia a 383x269
+       en un hueco de 676x480, o sea clavada en el 56%, mientras el ancho
+       iba al 57% de un maximo del 78%. Al lado de la banda de
+       herramientas —que va a sangre, 1440 px— se veian pequeñas.
+       El ancho sube a la par para que no se convierta en el nuevo tope. */
+    max-width: 90%;
+    max-height: 80%;
   }
 }
 

@@ -54,6 +54,15 @@ MAPA = {
     'categoria carros/categorias herramientas electricas y meunaticas.pdf':
         'herramientas-electricas-y-neumaticas',
     'categoria carros/categorrias carroceria y climatizacion.pdf': 'carroceria',
+    # Segunda tanda (11-dic): cubren las siete macros que quedaban con el
+    # marco REEMPLAZAR.
+    'categoria carros/categoria accesorios carro.pdf': 'accesorios-carro',
+    'categoria carros/categoria electrico y electronico.pdf': 'electrico-y-electronico',
+    'categoria carros/categoria equipos de taller.pdf': 'equipos-de-taller',
+    'categoria carros/categoria cascos.pdf': 'cascos',
+    'categoria carros/categoria ropa.pdf': 'ropa',
+    'categoria carros/categoria motor y transmision moto.pdf': 'motor-y-transmision-moto',
+    'categoria carros/categoria suspencion y direccion moto.pdf': 'suspension-y-direccion-moto',
 }
 
 # Trazos que no entran, por indice de get_drawings(). Ver la cabecera.

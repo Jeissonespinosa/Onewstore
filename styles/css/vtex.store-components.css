@@ -18,12 +18,111 @@
   object-position: center center;
 }
 
+/* CONTAIN, no cover. Las ilustraciones de Wilbis llevan la palabra
+   —CARROS, MOTOS— DENTRO del dibujo, asi que recortarlas parte el texto:
+   con cover se leia "ARRO" y "MOTO" y los personajes salian cortados. Eso
+   servia para las fotos de Unsplash que habia antes, que eran fondo y nada
+   mas; una composicion con texto hay que mostrarla entera.
+   El fondo de la ilustracion es blanco, igual que el de la tarjeta, asi que
+   el poco aire que deja contain no se ve. */
 .imageElement--repuestoxSplitHeroImage {
   display: block;
+  /* A MEDIA CAJA Y CENTRADO, sobre fondo blanco. La ilustracion ya no va
+     a sangre: lleva la palabra dentro, asi que de borde a borde se comia
+     la pantalla y se leia apretada. Ocupa como la mitad del alto y se
+     centra; el resto es blanco, que es el mismo fondo del dibujo y no se
+     nota el corte. El ancho de la tarjeta no cambia. */
   width: 100%;
   height: 100%;
+  object-fit: contain;
+  /* La animacion al pasar el cursor: sube un poco y crece. Se nota mas que
+     un scale solo, y la curva de salida hace que el movimiento se pose en
+     vez de frenar en seco. */
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* CENTRADO. El <a> que VTEX pone alrededor de la imagen es display:block y
+   ocupa los 676 px de la tarjeta, asi que la imagen —que mide el 78%— se
+   quedaba pegada a la izquierda: medido, 0 px de margen izquierdo y 149
+   del derecho. Centrar el hueco no bastaba porque el hueco centra AL
+   ENLACE, y el enlace ya era del ancho entero. */
+.imageElementLink--repuestoxSplitHeroImage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* MEDIA CAJA Y CENTRADO: SOLO CARROS Y MOTOS.
+   Antes esto estaba en la regla general y le caia tambien a la banda de
+   herramientas, que comparte blockClass. Esa banda no es una ilustracion
+   centrada sino un fondo a sangre, y su SVG mide 300x94, asi que acababa
+   pintada a 656x205 en una franja de 1440x450: un rectangulo pequeño
+   perdido en medio del blanco. Por eso Wilbis no la encontraba.
+
+   Mas alto en CELULAR (68%) que en computador (56%): en el telefono cada
+   tarjeta es media pantalla y el dibujo se veia pequeño con tanto blanco
+   alrededor. */
+:global(.vtex-flex-layout-0-x-flexRowContent--repuestoxSplitHero) .imageElement--repuestoxSplitHeroImage {
+  width: auto;
+  height: auto;
+  max-width: 90%;
+  max-height: 80%;
+}
+
+@media screen and (min-width: 48em) {
+  :global(.vtex-flex-layout-0-x-flexRowContent--repuestoxSplitHero) .imageElement--repuestoxSplitHeroImage {
+    /* El tope que manda es el ALTO: medido, la ilustracion salia a 383x269
+       en un hueco de 676x480, o sea clavada en el 56%, mientras el ancho
+       iba al 57% de un maximo del 78%. Al lado de la banda de
+       herramientas —que va a sangre, 1440 px— se veian pequeñas.
+       El ancho sube a la par para que no se convierta en el nuevo tope. */
+    max-width: 90%;
+    max-height: 80%;
+  }
+}
+
+/* La banda de herramientas vuelve a sangre, como estaba.
+   El enlace tambien vuelve a BLOQUE: centrarlo con flex convertia la
+   imagen en un item flex, y un item flex con width:100% se encoge igual
+   hasta su contenido. Medido: la banda salia a 1086 px en una franja de
+   1440. El centrado flex hace falta en carros y motos, donde el dibujo
+   mide menos que la tarjeta; aqui la imagen ES la franja. */
+:global(.vtex-flex-layout-0-x-flexRowContent--repuestoxToolsHero) .imageElementLink--repuestoxSplitHeroImage {
+  display: block;
+}
+
+:global(.vtex-flex-layout-0-x-flexRowContent--repuestoxToolsHero) .imageElement--repuestoxSplitHeroImage {
+  width: 100%;
+  height: 100%;
+  /* max-width/max-height a none A PROPOSITO: la fila de herramientas lleva
+     LAS DOS blockClass —repuestoxSplitHero y repuestoxToolsHero— asi que
+     todo lo que se escribe "acotado al hero" le cae tambien. Era lo que
+     dejaba la banda en 1086 px dentro de una franja de 1440. */
+  max-width: none;
+  max-height: none;
   object-fit: cover;
-  transition: transform 0.5s ease;
+}
+
+/* AL PASAR EL CURSOR, cada tarjeta por su cuenta.
+   Esta regla vivia en vtex.flex-layout.css y estaba MUERTA: alli el
+   compilador le pone el prefijo de flex-layout a todas las clases, y salia
+   .vtex-flex-layout-0-x-imageElement--..., que no existe. La imagen es de
+   store-components, asi que la regla tiene que vivir aqui y nombrar la
+   tarjeta con :global(). Por eso no se animaba nada.
+   Solo con cursor de verdad: en tactil el :hover se queda pegado despues
+   de tocar y la tarjeta quedaria agrandada sin motivo. */
+@media (hover: hover) and (pointer: fine) {
+  :global(.vtex-flex-layout-0-x-flexCol--repuestoxSplitCol):hover .imageElement--repuestoxSplitHeroImage {
+    transform: translateY(-0.5rem) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.vtex-flex-layout-0-x-flexCol--repuestoxSplitCol):hover .imageElement--repuestoxSplitHeroImage {
+    transform: none;
+  }
 }
 
 /* --- Splash: el logo que gira al entrar ---

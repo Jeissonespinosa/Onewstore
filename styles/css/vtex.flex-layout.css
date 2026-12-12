@@ -183,7 +183,11 @@
   height: 100svh;
   min-height: 30rem;
   margin: 0;
-  padding: 0;
+  /* En celular las dos van apiladas y necesitan el mismo aire que en
+     computador: sin esto se tocan y, con la palabra dentro del dibujo,
+     se leen como una sola pieza. */
+  gap: 1.25rem;
+  padding: 1rem;
 }
 
 /* El wrapper de cada columna no lleva el modificador del blockClass,
@@ -206,7 +210,9 @@
   height: 100%;
   min-height: 0;
   overflow: hidden;
-  background-color: #f5f6f8;
+  /* Blanco, no el gris #f5f6f8 de antes: las ilustraciones traen fondo
+     blanco propio y sobre gris se les veia el recuadro. */
+  background-color: #ffffff;
   cursor: pointer;
 }
 
@@ -214,6 +220,19 @@
 @media screen and (min-width: 48em) {
   .flexRowContent--repuestoxSplitHero {
     grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    padding: 1.75rem 1.5rem;
+    /* 66svh en vez de la pantalla entera. El home es UNA decision —carro,
+       moto o herramienta— y con el hero a 100svh la tercera opcion
+       empezaba exactamente en el pliegue (medido: y=812 en una ventana de
+       812), sin nada que invitara a bajar. Wilbis: "ya no se puede
+       ubicar". Con 66svh la banda de herramientas asoma y se ven las tres
+       de un vistazo.
+       En CELULAR no se toca: ahi el hero sigue a pantalla completa, porque
+       dos tarjetas apiladas en 66svh dejarian el dibujo diminuto y en el
+       telefono bajar es el gesto natural. */
+    height: 66svh;
+    min-height: 26rem;
   }
 
   /* HERRAMIENTAS: una sola imagen de lado a lado debajo del selector. */
@@ -228,6 +247,10 @@
   height: auto;
   min-height: 18rem;
   aspect-ratio: 16 / 5;
+  /* Sin el relleno ni la separacion del hero: los hereda por compartir
+     la blockClass repuestoxSplitHero, y aqui la banda va a sangre. */
+  padding: 0;
+  gap: 0;
 }
 
 .flexCol--repuestoxSplitCol .flexColChild--repuestoxSplitSlotImage,
@@ -239,6 +262,12 @@
   z-index: 0;
   padding: 0;
   margin: 0;
+  /* Centra el dibujo en la tarjeta. Antes la imagen iba a sangre y el
+     hueco no tenia que alinear nada; ahora la ilustracion ocupa como la
+     mitad y el resto es fondo blanco. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .flexCol--repuestoxSplitCol .flexColChild--repuestoxSplitSlotCopy,
@@ -262,10 +291,6 @@
 .flexRowContent--repuestoxToolsHero .flexCol--repuestoxSplitCol .flexCol--repuestoxSplitSlotCopy {
   justify-content: center;
   padding-bottom: 0;
-}
-
-.flexCol--repuestoxSplitCol:hover .imageElement--repuestoxSplitHeroImage {
-  transform: scale(1.04);
 }
 
 /* --- Carros landing: hero --- */

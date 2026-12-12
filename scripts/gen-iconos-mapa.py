@@ -44,7 +44,11 @@ MAPA = {
         'Lubricantes y mantenimiento': 'lubricantes-y-mantenimiento',
         'Motor y transmisión': 'motor-y-transmision',
         'Suspensión y dirección': 'suspension-y-direccion',
-        'Accesorios': 'accesorios',
+        # Accesorios tiene dibujo PROPIO por seccion desde la segunda tanda:
+        # el de carro son soporte de celular, ambientador y aspiradora; el
+        # de moto (el generico de antes) son guantes, mando y retrovisor.
+        'Accesorios': 'accesorios-carro',
+        'Eléctrico y electrónico': 'electrico-y-electronico',
         # Solo la carroceria: el PDF traia ademas un copo de nieve y dos
         # rizos de aire (la climatizacion) y Wilbis pidio dejar el coche
         # solo. Se quitan en gen-iconos-categoria.py, no aqui.
@@ -61,6 +65,14 @@ MAPA = {
         'Chasis y carrocería': 'chasis-y-carroceria',
         'Accesorios': 'accesorios',
         'Tecnología y seguridad': 'tecnologia-y-seguridad',
+        # Segunda tanda: motos estrena motor y suspension PROPIOS. Antes se
+        # quedaron sin icono a proposito, porque el de carros lleva volante
+        # y un bloque de motor de automovil.
+        'Motor y transmisión': 'motor-y-transmision-moto',
+        'Suspensión y dirección': 'suspension-y-direccion-moto',
+        'Cascos': 'cascos',
+        'Ropa': 'ropa',
+        'Eléctrico y electrónico': 'electrico-y-electronico',
     },
     'Herramientas': {
         'Herramientas manuales': 'herramientas-manuales',
@@ -69,6 +81,7 @@ MAPA = {
         'Diagnóstico y medición': 'diagnostico-y-medicion',
         'Consumibles de taller': 'consumibles-de-taller',
         'Equipos de lavado y pulido': 'equipos-de-lavado-y-pulido',
+        'Equipos de taller': 'equipos-de-taller',
     },
 }
 

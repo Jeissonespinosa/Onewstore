@@ -32,10 +32,8 @@
      la pantalla y se leia apretada. Ocupa como la mitad del alto y se
      centra; el resto es blanco, que es el mismo fondo del dibujo y no se
      nota el corte. El ancho de la tarjeta no cambia. */
-  width: auto;
-  height: auto;
-  max-width: 78%;
-  max-height: 52%;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   /* La animacion al pasar el cursor: sube un poco y crece. Se nota mas que
      un scale solo, y la curva de salida hace que el movimiento se pose en
@@ -54,6 +52,52 @@
   justify-content: center;
   width: 100%;
   height: 100%;
+}
+
+/* MEDIA CAJA Y CENTRADO: SOLO CARROS Y MOTOS.
+   Antes esto estaba en la regla general y le caia tambien a la banda de
+   herramientas, que comparte blockClass. Esa banda no es una ilustracion
+   centrada sino un fondo a sangre, y su SVG mide 300x94, asi que acababa
+   pintada a 656x205 en una franja de 1440x450: un rectangulo pequeño
+   perdido en medio del blanco. Por eso Wilbis no la encontraba.
+
+   Mas alto en CELULAR (68%) que en computador (56%): en el telefono cada
+   tarjeta es media pantalla y el dibujo se veia pequeño con tanto blanco
+   alrededor. */
+:global(.vtex-flex-layout-0-x-flexRowContent--repuestoxSplitHero) .imageElement--repuestoxSplitHeroImage {
+  width: auto;
+  height: auto;
+  max-width: 82%;
+  max-height: 68%;
+}
+
+@media screen and (min-width: 48em) {
+  :global(.vtex-flex-layout-0-x-flexRowContent--repuestoxSplitHero) .imageElement--repuestoxSplitHeroImage {
+    max-width: 78%;
+    max-height: 56%;
+  }
+}
+
+/* La banda de herramientas vuelve a sangre, como estaba.
+   El enlace tambien vuelve a BLOQUE: centrarlo con flex convertia la
+   imagen en un item flex, y un item flex con width:100% se encoge igual
+   hasta su contenido. Medido: la banda salia a 1086 px en una franja de
+   1440. El centrado flex hace falta en carros y motos, donde el dibujo
+   mide menos que la tarjeta; aqui la imagen ES la franja. */
+:global(.vtex-flex-layout-0-x-flexRowContent--repuestoxToolsHero) .imageElementLink--repuestoxSplitHeroImage {
+  display: block;
+}
+
+:global(.vtex-flex-layout-0-x-flexRowContent--repuestoxToolsHero) .imageElement--repuestoxSplitHeroImage {
+  width: 100%;
+  height: 100%;
+  /* max-width/max-height a none A PROPOSITO: la fila de herramientas lleva
+     LAS DOS blockClass —repuestoxSplitHero y repuestoxToolsHero— asi que
+     todo lo que se escribe "acotado al hero" le cae tambien. Era lo que
+     dejaba la banda en 1086 px dentro de una franja de 1440. */
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
 }
 
 /* AL PASAR EL CURSOR, cada tarjeta por su cuenta.

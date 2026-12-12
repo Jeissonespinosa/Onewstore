@@ -220,12 +220,19 @@
 @media screen and (min-width: 48em) {
   .flexRowContent--repuestoxSplitHero {
     grid-template-columns: 1fr 1fr;
-    /* El alto de pantalla completa se queda como estaba: lo que cambia es
-       el DIBUJO, que ahora va centrado a media caja sobre blanco, no a
-       sangre. Llegue a achatar la franja con un aspect-ratio y era un
-       error: cambiaba la forma del hero, que Wilbis pidio respetar. */
     gap: 2.5rem;
     padding: 1.75rem 1.5rem;
+    /* 66svh en vez de la pantalla entera. El home es UNA decision —carro,
+       moto o herramienta— y con el hero a 100svh la tercera opcion
+       empezaba exactamente en el pliegue (medido: y=812 en una ventana de
+       812), sin nada que invitara a bajar. Wilbis: "ya no se puede
+       ubicar". Con 66svh la banda de herramientas asoma y se ven las tres
+       de un vistazo.
+       En CELULAR no se toca: ahi el hero sigue a pantalla completa, porque
+       dos tarjetas apiladas en 66svh dejarian el dibujo diminuto y en el
+       telefono bajar es el gesto natural. */
+    height: 66svh;
+    min-height: 26rem;
   }
 
   /* HERRAMIENTAS: una sola imagen de lado a lado debajo del selector. */
@@ -240,6 +247,10 @@
   height: auto;
   min-height: 18rem;
   aspect-ratio: 16 / 5;
+  /* Sin el relleno ni la separacion del hero: los hereda por compartir
+     la blockClass repuestoxSplitHero, y aqui la banda va a sangre. */
+  padding: 0;
+  gap: 0;
 }
 
 .flexCol--repuestoxSplitCol .flexColChild--repuestoxSplitSlotImage,

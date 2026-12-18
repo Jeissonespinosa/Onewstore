@@ -1,10 +1,19 @@
 # Texto para el ticket a soporte de VTEX — Sign in with Apple
 
-Dónde: Admin → Help → Support → *Create request*
-(lleva a `supporticket.vtex.com/support`; pide confirmar identidad con el
-correo de la cuenta).
+Dónde: **ya no es el portal.** La cuenta `onewstore` entró en la beta del
+*AI Co-Pilot* y `supporticket.vtex.com/support` lo bloquea: al elegir
+categoría salta un aviso de VTEX que dice que, para esta cuenta, las
+solicitudes de soporte se crean desde el Admin.
+
+El canal ahora es: **Admin → botón «Copilot» (arriba a la derecha)**. Se
+escribe la consulta en el chat y, si no la resuelve, se escala a un agente
+de soporte desde ahí mismo.
 
 Producto/módulo sugerido: **VTEX ID / Autenticación**.
+
+> Aviso: el Copilot puede ejecutar cambios en la tienda, no solo
+> responder. Pide aprobación antes de cada cambio. Para esta consulta no
+> hay que aprobarle nada: es una pregunta, no una modificación.
 
 ---
 
@@ -47,6 +56,13 @@ Las preguntas concretas:
 - Por separado, para confirmar: para habilitar **Google en el ámbito de la
   tienda** (no solo Admin), ¿basta con configurarlo en Admin → Store
   Settings → Account → Login, o hace falta alguna habilitación de su lado?
+- Y para dejar las credenciales de Google bien dadas de alta: **¿cuál es
+  exactamente la URI de redirección autorizada y el dominio** que debemos
+  declarar en Google Cloud Console para la cuenta `onewstore`? ¿Se declara
+  el dominio de myvtex (`onewstore.myvtex.com`, y el entorno de desarrollo
+  `devwilbis--onewstore.myvtex.com`), el dominio definitivo de la tienda, o
+  los tres? Si lo correcto es el dominio definitivo, ¿hay que registrarlo
+  antes en Admin → Store Settings → Stores para que VTEX ID lo acepte?
 
 Gracias.
 
@@ -62,3 +78,6 @@ Gracias.
   se pierde otra ronda de ida y vuelta.
 - **Mete la duda de Google al final.** Es barata de responder y de paso
   confirma el único paso que nos falta para encender Google.
+- **La del dominio va en el mismo ticket, no en otro.** La URI de
+  redirección es un dato de la misma configuración de VTEX ID; abrir un
+  ticket aparte lo repartiría entre dos agentes y dos tiempos de respuesta.

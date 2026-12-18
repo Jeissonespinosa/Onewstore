@@ -1,4 +1,22 @@
-# Texto para el ticket a soporte de VTEX — Sign in with Apple
+# Ticket a soporte de VTEX — Sign in with Apple
+
+> **Enviado el 2026-12-18. Ticket #1498298.**
+> `https://support.vtex.com/hc/es-mx/requests/1498298`
+> También desde el Admin: `https://onewstore.myvtex.com/admin/app/support-center/1498298`
+> Sin adjuntos. Si soporte pide capturas o un HAR de un intento de login,
+> se añaden directamente en el ticket.
+>
+> Lo pedido, en cuatro puntos: habilitar la beta de Sign in with Apple en
+> `onewstore`; explicar por qué el endpoint de proveedores responde
+> distinto con y sin `scope` y qué falta para que Google salga en el
+> ámbito de la tienda; confirmar qué URI de redirección y qué dominios
+> declarar en Google Cloud Console (y si el dominio definitivo debe
+> registrarse antes en Store Settings → Stores); e informar de si hay
+> roadmap o fecha de disponibilidad general para Apple.
+>
+> Lo que el Copilot ya respondió antes de abrirlo está recogido en
+> `login-google-apple.md`. El texto de abajo es el que se preparó a mano y
+> se usó como base.
 
 Dónde: **ya no es el portal.** La cuenta `onewstore` entró en la beta del
 *AI Co-Pilot* y `supporticket.vtex.com/support` lo bloquea: al elegir

@@ -301,6 +301,55 @@
   white-space: nowrap;
 }
 
+/* ---- ENTRAR CON GOOGLE ----
+   Todavia no se ve: VTEX ID tiene Google habilitado para el ambito ADMIN
+   pero no para el de la TIENDA. Comprobado contra la misma API que
+   consulta el storefront:
+
+     .../pub/authentication/providers                      -> ['Google']
+     .../pub/authentication/providers?scope=onewstore      -> []
+
+   El dia que se habilite para clientes, vtex.login pinta el boton solo
+   —recorre oAuthProviders y crea uno por proveedor, no hace falta tocar el
+   bloque— y sin estas reglas saldria con el aspecto por defecto del
+   Styleguide, descuadrado al lado de las dos pildoras de e-mail. Esto lo
+   deja igual que ellas: blanco con borde, como la opcion secundaria.
+
+   Ver docs/login-google-apple.md. */
+.oauth,
+.oauthProvider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 999px !important;
+  border: 1.5px solid rgba(1, 1, 1, 0.14) !important;
+  background-color: #ffffff !important;
+  color: #010101 !important;
+  font-family: var(--rx-font);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.oauth:hover,
+.oauthProvider:hover {
+  border-color: #FF371E !important;
+  color: #FF371E !important;
+}
+
+.oauthLabel {
+  font-family: var(--rx-font);
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .accessCodeOptionBtn :global(.vtex-button) {
   background-color: #FF371E !important;
   border-color: #FF371E !important;

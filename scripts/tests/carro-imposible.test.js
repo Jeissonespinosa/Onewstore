@@ -21,6 +21,7 @@ const ok = (cond, que) => {
 
 const src = fs.readFileSync('react/vehiculo.js', 'utf8')
 const motorizaciones = JSON.parse(fs.readFileSync('react/data/motorizaciones.json', 'utf8'))
+const categoriasMotor = JSON.parse(fs.readFileSync('react/data/categorias-motor.json', 'utf8'))
 const almacen = {}
 global.window = {
   localStorage: {

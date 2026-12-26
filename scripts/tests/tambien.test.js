@@ -15,6 +15,7 @@ const indice = JSON.parse(fs.readFileSync('react/cris-index.json', 'utf8'))
 /* vehiculo.js es ESM y trae imports de JSON: no se puede require. Se evalua
    igual que en vehiculo.test.js, solo para tener nombreDe. */
 const motorizaciones = JSON.parse(fs.readFileSync('react/data/motorizaciones.json', 'utf8'))
+const categoriasMotor = JSON.parse(fs.readFileSync('react/data/categorias-motor.json', 'utf8'))
 global.window = { localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
   addEventListener() {}, removeEventListener() {}, dispatchEvent() {} }
 global.CustomEvent = function (t, i) { return { type: t, ...(i || {}) } }

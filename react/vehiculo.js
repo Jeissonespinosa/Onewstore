@@ -589,6 +589,7 @@ export function rutaDe(route) {
    existio: preferimos no preguntar a preguntar mal.
    ------------------------------------------------------------------ */
 import motorizaciones from './data/motorizaciones.json'
+import categoriasMotor from './data/categorias-motor.json'
 
 /* QUE SE LE MUESTRA AL CLIENTE. Tres niveles de respaldo, y los dos
    primeros se muestran:
@@ -675,6 +676,29 @@ export function motorDeFiltro(seccion, marca, modelo, id) {
 }
 
 /* ---------------------------------------------------------------------------
+   DONDE SE PUEDE FILTRAR POR MOTOR, QUE NO ES EN TODAS PARTES
+
+   En VTEX un producto SIN valor en una especificacion no es "sirve para
+   todos": queda FUERA del filtro. Medido en /carros con el catalogo de
+   prueba: sin filtrar salen 35 productos, filtrando por Motor=1.2 Gasolina
+   sale 1.
+
+   Asi que aplicar el motor en toda la tienda le esconderia al cliente las
+   pastillas, la carroceria y las llantas en cuanto escogiera su motor —
+   piezas que no declaran motor porque no dependen de el. El filtro se aplica
+   solo donde la pieza cambia con el motor y, por tanto, donde todos los
+   productos lo declaran.
+
+   La lista vive en react/data/categorias-motor.json, en una sola copia que
+   leen tambien los scripts de catalogo.
+   --------------------------------------------------------------------------- */
+export function categoriaUsaMotor(ruta) {
+  const limpia = String(ruta || '').split('?')[0].replace(/\/+$/, '')
+  if (!limpia) return false
+  return Object.keys(categoriasMotor.categorias || {}).indexOf(limpia) >= 0
+}
+
+/* ---------------------------------------------------------------------------
    EL VEHICULO QUE VIENE EN LA URL
 
    Cris navega poniendo el vehiculo como filtro en la ruta:
@@ -701,20 +725,20 @@ const LLAVES_VEH = { 'marca-vehiculo': 'marca', modelo: 'modelo', ano: 'ano', mo
    Carros, heredada hasta las hojas. Los 99 valores que motorCanonico()
    produce estan los 99 en VTEX: cero faltan, cero sobran.
 
-   SIGUE APAGADO POR UNA SEGUNDA RAZON, y es la que faltaba ver: la
-   especificacion existe pero NINGUN PRODUCTO LA TIENE LLENA. Encender con el
-   catalogo asi deja la pagina igual de vacia que encender sin la
-   especificacion — solo que ahora la culpa seria del dato, no del esquema.
+   ENCENDIDO el 2026-12-26, pero NO en toda la tienda: solo en las
+   categorias de react/data/categorias-motor.json, via categoriaUsaMotor().
+   Aplicarlo en todas seria destructivo, y esta medido — ver el comentario de
+   esa funcion.
 
-   Antes de poner true, comprobar la cobertura:
+   Los 7 productos de esas categorias declaran Motor. Comprobado contra el
+   buscador: en filtros-de-aceite, filtrar por el motor correcto deja el
+   producto y por el equivocado lo quita, que es justo lo que tiene que
+   pasar.
+
+   Antes de añadir una categoria a esa lista, comprobar que TODOS sus
+   productos tienen el campo lleno:
 
        python3 scripts/validar-aplicaciones.py --motor
-
-   Y encender cuando los productos que dependen del motor —filtros de aceite,
-   correas de reparticion, bujias, kits de embrague— lo lleven. Las pastillas
-   de freno y la carroceria pueden quedarse sin el: no cambian con el motor,
-   y un producto sin Motor sale para todas las motorizaciones, que ahi es lo
-   correcto.
 
    Para rehacerlo en otra cuenta:
 
@@ -728,7 +752,7 @@ const LLAVES_VEH = { 'marca-vehiculo': 'marca', modelo: 'modelo', ano: 'ano', mo
    ninguna de las 166 de motos. Alli el cilindraje va en el nombre del modelo
    (Pulsar 160, XTZ 150) y no hay nada que filtrar aparte.
    --------------------------------------------------------------------------- */
-export const MOTOR_FILTRA = false
+export const MOTOR_FILTRA = true
 
 const pares = (ruta, busca) => {
   const map = String(busca || '').replace(/^\?/, '').split('&')
@@ -800,9 +824,11 @@ export function rutaConVehiculo(ruta, busca, veh) {
       .forEach(ma => otros.push(['marca-vehiculo', slug(ma)]))
     if (veh.modelo) otros.push(['modelo', slug(veh.modelo)])
     if (veh.ano) otros.push(['ano', String(veh.ano)])
-    /* El motor va de ultimo porque es el mas fino: si el seller no lo lleno,
-       quitarlo de la URL es lo que devuelve resultados. */
-    if (MOTOR_FILTRA && veh.motor) {
+    /* El motor va de ultimo porque es el mas fino, y solo donde la pieza
+       cambia con el. La categoria se reconstruye con los segmentos de tipo
+       'c', que son los de la ruta de catalogo; los demas son filtros. */
+    const categoria = '/' + ps.filter(([t]) => t === 'c').map(x => x[1]).join('/')
+    if (MOTOR_FILTRA && veh.motor && categoriaUsaMotor(categoria)) {
       const canon = motorDeFiltro('carros', veh.marca, veh.modelo, veh.motor)
       if (canon) otros.push(['motor', slug(canon)])
     }

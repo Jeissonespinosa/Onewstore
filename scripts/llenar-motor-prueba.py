@@ -36,25 +36,12 @@ FUENTE = os.path.join(ROOT, 'catalogo', 'productos-prueba.json')
 MOTORIZ = os.path.join(ROOT, 'react', 'data', 'motorizaciones.json')
 VEHIC = os.path.join(ROOT, 'react', 'data', 'vehiculos-colombia.json')
 
-# Las categorias donde la pieza cambia con el motor. Por ruta y no por el
-# nombre del producto: "filtro" caza el de aceite y el de cabina, y el de
-# cabina es el del aire acondicionado — no tiene nada que ver con el motor.
-CATEGORIAS_MOTOR = {
-    '/carros/filtros/filtros-de-aceite':
-        'el elemento y la rosca cambian con el bloque',
-    '/carros/filtros/filtros-de-aire':
-        'la caja del filtro es del motor',
-    '/carros/electrico-y-electronico/encendido/bujias-de-encendido':
-        'grado termico y paso de rosca por motor',
-    '/carros/lubricantes-y-mantenimiento/aceite-de-motor':
-        'viscosidad y norma segun el motor',
-    '/carros/motor-y-transmision/reparticion-distribucion/kits-de-reparticion':
-        'correa, tensor y poleas son del motor',
-    '/carros/electrico-y-electronico/arranque-y-carga/alternadores':
-        'amperaje y anclaje cambian con el motor',
-    '/carros/electrico-y-electronico/arranque-y-carga/motores-de-arranque':
-        'potencia y numero de dientes del pinon',
-}
+# La lista de categorias que dependen del motor vive en UN solo sitio,
+# react/data/categorias-motor.json, porque la leen tambien react/vehiculo.js
+# (para decidir si mete 'motor' en la URL) y validar-aplicaciones.py. Tenerla
+# duplicada aqui era garantia de que un dia se separaran.
+CATEGORIAS = os.path.join(ROOT, 'react', 'data', 'categorias-motor.json')
+CATEGORIAS_MOTOR = json.load(open(CATEGORIAS, encoding='utf-8'))['categorias']
 
 MUESTRA = ('verificado', 'investigado')
 

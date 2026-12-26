@@ -24,6 +24,7 @@ const ok = (cond, que) => {
 /* --- cargar react/vehiculo.js como hacen los demas tests --- */
 const src = fs.readFileSync('react/vehiculo.js', 'utf8')
 const motorizaciones = JSON.parse(fs.readFileSync('react/data/motorizaciones.json', 'utf8'))
+const categoriasMotor = JSON.parse(fs.readFileSync('react/data/categorias-motor.json', 'utf8'))
 const almacen = {}
 global.window = {
   localStorage: {
@@ -59,6 +60,7 @@ const cargar = (como) => {
     caja.rutaConVehiculo = rutaConVehiculo
     caja.vehiculoDeRuta = vehiculoDeRuta
     caja.MOTOR_FILTRA = MOTOR_FILTRA
+    caja.categoriaUsaMotor = categoriaUsaMotor
   `)
   return caja
 }
@@ -95,8 +97,9 @@ ok(canon.has('1.4 Turbo gasolina') && canon.has('2.0 Diésel') && canon.has('El�
   'los canonicos tienen la forma esperada (cilindraje + aspiracion + combustible)')
 
 /* --- 2. el interruptor apagado no toca la URL --- */
-const RUTA = '/frenos/pastillas-de-freno'
-const BUSCA = '?map=c,c'
+const CATS0 = Object.keys(require('../../react/data/categorias-motor.json').categorias)[0]
+const RUTA = CATS0
+const BUSCA = '?map=' + CATS0.replace(/^\//, '').split('/').map(() => 'c').join(',')
 const VEH = { marca: 'Mazda', modelo: 'Mazda 3', ano: '2019', motor: '2.0' }
 
 const sinMotor = apagado.rutaConVehiculo(RUTA, BUSCA, VEH)
@@ -106,6 +109,7 @@ ok(sinMotor && sinMotor.indexOf('motor') < 0,
   'apagado: la URL NO lleva motor — ' + sinMotor)
 
 /* --- 3. encendido, lleva el canonico y no el rotulo --- */
+/* RUTA tiene que ser una categoria de motor, o la clave no se añade. */
 const conMotor = encendido.rutaConVehiculo(RUTA, BUSCA, VEH)
 const esperado = encendido.motorDeFiltro('carros', 'Mazda', 'Mazda 3', '2.0')
 ok(!!esperado, 'el Mazda 3 2.0 tiene canonico: ' + esperado)
@@ -119,6 +123,41 @@ if (esperado) {
 }
 ok(encendido.rutaConVehiculo(RUTA, BUSCA, { marca: 'Mazda', modelo: 'Mazda 3', ano: '2019' })
   .indexOf('motor') < 0, 'encendido pero sin motor escogido: la URL no lo inventa')
+
+/* --- 3bis. SOLO donde la pieza cambia con el motor ---------------------
+   Esta es la guardia que evita el desastre. En VTEX un producto sin valor en
+   una especificacion queda FUERA del filtro, no dentro: medido contra el
+   buscador, /carros sin filtrar da 35 productos y filtrando por
+   Motor=1.2 Gasolina da 1. Si el motor se aplicara en toda la tienda, quien
+   escogiera su motor dejaria de ver pastillas, carroceria y llantas. */
+const CATS = require('../../react/data/categorias-motor.json').categorias
+const UNA_DE_MOTOR = Object.keys(CATS)[0]
+ok(UNA_DE_MOTOR && UNA_DE_MOTOR.indexOf('/carros/') === 0,
+  'categorias-motor.json trae rutas de carros (' + Object.keys(CATS).length + ')')
+
+const comoRuta = r => r.replace(/^\//, '').split('/')
+const enCategoria = (ruta, veh) => {
+  const segs = comoRuta(ruta)
+  return encendido.rutaConVehiculo('/' + segs.join('/'),
+    '?map=' + segs.map(() => 'c').join(','), veh)
+}
+
+const enMotor = enCategoria(UNA_DE_MOTOR, VEH)
+ok(/[?&]map=[^&]*\bmotor\b/.test(enMotor || ''),
+  'en ' + UNA_DE_MOTOR + ' SI se filtra por motor')
+
+const NO_MOTOR = '/carros/frenos/pastillas-de-freno'
+ok(!CATS[NO_MOTOR], NO_MOTOR + ' no esta en la lista, como debe ser')
+const enFrenos = enCategoria(NO_MOTOR, VEH)
+ok(enFrenos && enFrenos.indexOf('motor') < 0,
+  'en pastillas de freno NO se filtra por motor — ' + enFrenos)
+ok(enFrenos && enFrenos.indexOf('mazda-3') >= 0,
+  'pero marca, modelo y año siguen filtrando ahi')
+
+ok(encendido.categoriaUsaMotor(UNA_DE_MOTOR) === true &&
+   encendido.categoriaUsaMotor(NO_MOTOR) === false &&
+   encendido.categoriaUsaMotor('') === false,
+  'categoriaUsaMotor distingue las tres situaciones')
 
 /* --- 4. ida y vuelta: lo que se escribe se vuelve a leer --- */
 const base = JSON.parse(fs.readFileSync('react/data/vehiculos-colombia.json', 'utf8')).carros

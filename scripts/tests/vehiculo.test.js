@@ -12,6 +12,7 @@ const src = fs.readFileSync('react/vehiculo.js', 'utf8')
 /* vehiculo.js importa la tabla de motorizaciones; el eval de abajo quita los
    imports, asi que se le entrega a mano. */
 const motorizaciones = JSON.parse(fs.readFileSync('react/data/motorizaciones.json', 'utf8'))
+const categoriasMotor = JSON.parse(fs.readFileSync('react/data/categorias-motor.json', 'utf8'))
 
 /* localStorage de mentira, y un window que solo sirve para no reventar. */
 const almacen = {}

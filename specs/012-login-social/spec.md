@@ -4,7 +4,7 @@
 - **Responsable:** William
 - **Origen:** tarea 10 de la lista de trabajo
 - **Rama:** `feat/012-login-social`. La investigación y los estilos ya se fusionaron en `release` desde `feat/sesion_apple_google` (merge `d0e2804`).
-- **Depende de:** respuesta de VTEX (ticket #1498298), dominio definitivo de la tienda (spec 000: hoy no hay), 001 (privacidad).
+- **Depende de:** respuesta de VTEX (ticket #1498298), dar de alta el dominio `www.repuestox-shop.com` en VTEX, 001 (privacidad).
 
 ## 1. Qué se pidió
 Permitir al usuario ingresar con Apple y Google.
@@ -48,14 +48,16 @@ Plan B si la beta de Apple se alarga: el **Custom OAuth** de VTEX ID (uno por cu
 - [x] ~~¿VTEX ofrece login con Google y con Apple? ¿Configuración o desarrollo?~~ → Google sí, por configuración. Apple sí, en beta cerrada, por configuración tras habilitarla. (2026-12-18)
 - [ ] **Ticket #1498298 (VTEX):** habilitar la beta de Apple; por qué Google no sale con el `scope` de la tienda; URI de redirección y dominios exactos para Google Cloud Console; si el dominio definitivo debe registrarse antes en *Store Settings → Stores*; fecha de disponibilidad general de Apple; si el Custom OAuth sirve para Apple.
 - [ ] **Orden de activación (negocio):** ¿se enciende Google ya, o se espera a Apple para lanzarlos juntos? La investigación recomienda saber primero la respuesta sobre Apple, porque sin él la ausencia se nota en iPhone.
-- [ ] **Dominio definitivo:** Apple lo exige y hoy la tienda no tiene dominio propio (spec 000 §7). ¿Cuál será y cuándo?
+- [x] ~~**Dominio definitivo:** Apple lo exige.~~ → **`repuestox-shop.com`**, registrado en Hostinger el 2026-09-15; caduca el 2027-09-15 (certificado del registrador, 2026-12-10).
+- [ ] **Dar de alta el dominio en VTEX:** comprobado el 2026-12-26: `www.repuestox-shop.com` ya apunta por CNAME a `www.repuestox-shop.com.cdn.vtex.com`, pero VTEX responde `400` porque el host no está registrado en la cuenta (`licensemanager … hosts/try/www.repuestox-shop.com`). Falta añadirlo en *Store Settings → Stores* (host de la tienda). El dominio sin `www` apunta a Hostinger (`2.57.91.91`); falta decidir si redirige a `www`. Con el host dado de alta, este es el dominio que se declara en Google Cloud Console y en la *Return URL* de Apple.
+- [ ] **Titular del dominio:** está registrado a nombre de William como persona, no de la empresa (Empresa: N/A). Conviene pasarlo a la razón social cuando exista (Q1 de la spec 000).
 - [ ] **Cuenta de Apple Developer:** ¿la empresa tiene una o hay que crearla (tiene costo anual)? ¿A nombre de quién? Relacionado con Q1 de la spec 000.
 - [ ] **Credenciales de Google:** ¿en qué proyecto de Google Cloud y quién las pega en VTEX? El `client secret` no pasa por el repositorio ni por conversaciones.
 - [ ] ¿Se mantienen correo/contraseña y código por correo además de los sociales? (Hoy la suposición es que sí, RF-1.)
 - [ ] ¿Qué pasa con compradores que ya compraron como invitados con ese correo?
 
 ## 5. Relaciones
-- 000 (dominio definitivo, Q1), 001 (privacidad), 002 (correo del usuario autenticado en el feedback), 009 (login en móvil).
+- 000 (dominio `repuestox-shop.com`, Q1), 001 (privacidad), 002 (correo del usuario autenticado en el feedback), 009 (login en móvil).
 
 ## 6. Referencias
 - `docs/login-google-apple.md` — investigación completa y pasos del admin.

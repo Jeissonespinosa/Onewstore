@@ -57,7 +57,7 @@ aceptación (`AC-n`) que cubre.
 | 009 | Optimizar el uso por móvil | Diego | backlog | 002, 003 |
 | 010 | Mejorar el tiempo de carga | Diego | done (con excepciones R1 y R2 a revisar) | 003 (línea base); coordina con 011 |
 | 011 | Diseños, iconos y banners | William | backlog | — |
-| 012 | Ingreso con Apple y Google (Google por configuración; Apple en beta cerrada de VTEX) | William | draft (theme listo; espera ticket VTEX #1498298 y admin) | respuesta de VTEX, dominio definitivo, 001 |
+| 012 | Ingreso con Apple y Google (Google por configuración; Apple en beta cerrada de VTEX) | William | draft (theme listo; espera ticket VTEX #1498298 y admin) | respuesta de VTEX, alta de `www.repuestox-shop.com` en VTEX, 001 |
 | 013 | Mejorar el aspecto de la página de producto | William | backlog | 014 |
 | 014 | Crear productos base desde el seller de pruebas | William | backlog | Q8 de la 000 |
 | 015 | Botón de WhatsApp con chatbot de IA para comprar | William | backlog | respuesta de VTEX, 001 |

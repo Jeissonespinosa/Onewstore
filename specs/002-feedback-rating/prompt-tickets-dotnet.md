@@ -114,7 +114,40 @@ GET .../purchasefeedback/search?_schema=v1&_fields=...&_where=orderId=<grupo>
   justificarlo (Ley 1581).
 - **Credenciales:** la App Key necesita un rol con permiso de **lectura** sobre Master Data, y de
   escritura solo si el diseño lo exige. Comprueba qué rol tiene la clave actual y pide el permiso
-  mínimo. Las credenciales nunca van al repositorio.
+  mínimo. Las credenciales nunca van al repositorio. Ver §2.1.
+
+### 2.1 Base URL y rol de la App Key (sin verificar: lo resuelve el spike)
+
+- **Base URL de la API:** `https://onewstore.vtexcommercestable.com.br`. Lo más seguro es usar la
+  misma que ya usa esta aplicación para los pedidos, que está en su configuración y funciona.
+  Otras formas del mismo host:
+  - `https://onewstore.myvtex.com`, el dominio de la tienda;
+  - `https://api.vtex.com/onewstore`.
+- **Rol mínimo para leer el feedback.** No se confirmó en la documentación de VTEX: la tabla de
+  recursos del administrador de licencias no se pudo leer. Hay que comprobarlo en el admin.
+  - Del producto **Dynamic Storage** (Master Data), el recurso **«Read only documents»** permite
+    consultar documentos por la API (`/search` y `/documents/{id}`), incluidos los campos
+    privados: estos solo bloquean el acceso anónimo.
+  - **«Insert or update document (not remove)»:** solo si el diseño escribe en Master Data
+    (opción b de §5).
+  - **No hacen falta** «Full access to all documents» (permite borrar) ni «Master Data
+    administrator» (`ADMIN_DS`, cambia esquemas).
+- **Riesgo:** esos recursos **no se pueden limitar a una entidad**. «Read only documents» deja leer
+  todas las entidades de la cuenta, incluida `CL` (clientes, con datos personales). Por eso se
+  recomienda un **rol aparte**, por ejemplo «Lectura de feedback», en vez de ampliar el rol de
+  pedidos.
+- **Cómo darlo**, lo hace un administrador:
+  1. En *Configuración de la cuenta → Roles*, crear el rol y marcar solo «Read only documents».
+  2. En *Configuración de la cuenta → Claves de aplicación*, asignarlo a la App Key de esta
+     aplicación, o a una clave nueva si se prefiere separar permisos.
+- **Cómo comprobarlo:**
+  ```
+  GET https://onewstore.vtexcommercestable.com.br/api/dataentities/sitefeedback/search?_schema=v1&_fields=id,type,createdIn
+  X-VTEX-API-AppKey: …
+  X-VTEX-API-AppToken: …
+  ```
+  - `200` con una lista: el permiso basta.
+  - `403`: falta el recurso, o el cambio aún no se aplicó (puede tardar unos minutos).
 
 ## 3. Qué se pide construir (alcance a refinar en la spec)
 
@@ -193,9 +226,10 @@ al usuario**. No las des por resueltas:
    - grupos numerados, cada tarea como `- [ ] N.M` y con su **verificación** (test, comando o
      comportamiento observable);
    - las pruebas y la documentación van en el mismo grupo que el trabajo que las exige;
-   - **el grupo 1 es un spike** que resuelve lo incierto antes de construir:
-     - leer ambas entidades con las credenciales actuales;
-     - rol y permiso mínimo de la App Key;
+   - **el grupo 1 es un spike** que resuelve lo incierto antes de construir. Su **primera
+     tarea** es la de §2.1: confirmar la base URL y el rol mínimo de la App Key con el `GET` de
+     prueba, y anotar el nombre exacto del recurso tal como aparece en el admin. Después:
+     - leer ambas entidades con esas credenciales;
      - paginación y filtro por `createdIn`;
      - leer los pedidos de un `orderGroup`.
 4. Lleva las preguntas de §4 a la spec como **abiertas**, y **para y pide aprobación** de la spec,

@@ -1,0 +1,123 @@
+/*
+ * El motor como filtro: que el valor que pone la tienda en la URL sea el
+ * mismo que el script crea en VTEX.
+ *
+ * ESTE ES EL FALLO QUE VIGILA. motorCanonico() en react/vehiculo.js y
+ * canonico() en scripts/crear-motor-vtex.py tienen que dar exactamente lo
+ * mismo. Si una se toca y la otra no, la URL apunta a un valor que no existe
+ * en el catalogo y la pagina sale VACIA — peor que no filtrar, porque el
+ * cliente concluye que no tenemos la pieza.
+ *
+ * No se compara a ojo ni con una muestra: se corren las dos sobre todas las
+ * motorizaciones del archivo y se exige cero diferencias.
+ *
+ *   node scripts/tests/motor-filtro.test.js
+ */
+const fs = require('fs')
+const { execFileSync } = require('child_process')
+
+let fallos = 0
+const ok = (cond, que) => {
+  if (!cond) { console.log('  ROJO  ' + que); fallos++ } else { console.log('  verde ' + que) }
+}
+
+/* --- cargar react/vehiculo.js como hacen los demas tests --- */
+const src = fs.readFileSync('react/vehiculo.js', 'utf8')
+const motorizaciones = JSON.parse(fs.readFileSync('react/data/motorizaciones.json', 'utf8'))
+const almacen = {}
+global.window = {
+  localStorage: {
+    getItem: k => (k in almacen ? almacen[k] : null),
+    setItem: (k, v) => { almacen[k] = String(v) },
+    removeItem: k => { delete almacen[k] },
+  },
+  addEventListener() {}, removeEventListener() {}, dispatchEvent() {},
+}
+global.CustomEvent = function CustomEvent(tipo, init) { return { type: tipo, ...(init || {}) } }
+
+const cargar = (encendido) => {
+  let codigo = src
+    .split('\n').filter(l => !l.startsWith('import')).join('\n')
+    .replace(/^export (const|function|default) /gm, '$1 ')
+    .replace(/^export /gm, '')
+  if (encendido) {
+    const antes = codigo
+    codigo = codigo.replace('const MOTOR_FILTRA = false', 'const MOTOR_FILTRA = true')
+    if (codigo === antes) throw new Error('no encontre el interruptor MOTOR_FILTRA')
+  }
+  const caja = {}
+  eval(codigo + `
+    caja.motorCanonico = motorCanonico
+    caja.motorDeFiltro = motorDeFiltro
+    caja.rutaConVehiculo = rutaConVehiculo
+    caja.vehiculoDeRuta = vehiculoDeRuta
+    caja.MOTOR_FILTRA = MOTOR_FILTRA
+  `)
+  return caja
+}
+
+const apagado = cargar(false)
+const encendido = cargar(true)
+
+/* --- 1. paridad con el script de Python, motorizacion por motorizacion --- */
+const ref = JSON.parse(execFileSync('python3', ['-c', `
+import importlib.util, json, sys
+spec = importlib.util.spec_from_file_location('m', 'scripts/crear-motor-vtex.py')
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+datos = json.load(open('react/data/motorizaciones.json', encoding='utf-8'))
+out = {}
+for sec in datos:
+    for marca, modelos in datos[sec].items():
+        for modelo, ficha in modelos.items():
+            for mo in ficha.get('motores', []):
+                out[mo['nombre']] = m.canonico(mo['nombre'])
+json.dump(out, sys.stdout, ensure_ascii=False)
+`], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 }))
+
+const nombres = Object.keys(ref)
+const distintos = nombres.filter(n => (apagado.motorCanonico(n) || null) !== (ref[n] || null))
+ok(nombres.length > 400, `hay motorizaciones distintas que comparar (${nombres.length})`)
+ok(distintos.length === 0,
+  `motorCanonico() == canonico() en las ${nombres.length} motorizaciones` +
+  (distintos.length ? ` — difieren ${distintos.length}: ` +
+    distintos.slice(0, 3).map(n => `"${n}" js=${apagado.motorCanonico(n)} py=${ref[n]}`).join(' | ') : ''))
+
+const canon = new Set(Object.values(ref).filter(Boolean))
+ok(canon.has('1.4 Turbo gasolina') && canon.has('2.0 Diésel') && canon.has('Eléctrico'),
+  'los canonicos tienen la forma esperada (cilindraje + aspiracion + combustible)')
+
+/* --- 2. el interruptor apagado no toca la URL --- */
+const RUTA = '/frenos/pastillas-de-freno'
+const BUSCA = '?map=c,c'
+const VEH = { marca: 'Mazda', modelo: 'Mazda 3', ano: '2019', motor: '2.0' }
+
+const sinMotor = apagado.rutaConVehiculo(RUTA, BUSCA, VEH)
+ok(apagado.MOTOR_FILTRA === false, 'MOTOR_FILTRA viene apagado (la especificacion no existe aun en VTEX)')
+ok(sinMotor && sinMotor.indexOf('motor') < 0,
+  'apagado: la URL NO lleva motor — ' + sinMotor)
+
+/* --- 3. encendido, lleva el canonico y no el rotulo --- */
+const conMotor = encendido.rutaConVehiculo(RUTA, BUSCA, VEH)
+const esperado = encendido.motorDeFiltro('carros', 'Mazda', 'Mazda 3', '2.0')
+ok(!!esperado, 'el Mazda 3 2.0 tiene canonico: ' + esperado)
+ok(conMotor && /[?&]map=[^&]*\bmotor\b/.test(conMotor),
+  'encendido: la URL lleva la clave motor en el map — ' + conMotor)
+if (esperado) {
+  const slug = esperado.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  ok(conMotor.indexOf('/' + slug) >= 0,
+    `encendido: el segmento es el canonico en slug ("${slug}"), no el rotulo del selector`)
+}
+ok(encendido.rutaConVehiculo(RUTA, BUSCA, { marca: 'Mazda', modelo: 'Mazda 3', ano: '2019' })
+  .indexOf('motor') < 0, 'encendido pero sin motor escogido: la URL no lo inventa')
+
+/* --- 4. ida y vuelta: lo que se escribe se vuelve a leer --- */
+const base = JSON.parse(fs.readFileSync('react/data/vehiculos-colombia.json', 'utf8')).carros
+const [camino, cola] = conMotor.split('?')
+const leido = encendido.vehiculoDeRuta(camino, '?' + cola, base)
+ok(leido && leido.marca === 'Mazda' && leido.modelo === 'Mazda 3' && leido.ano === '2019',
+  'vehiculoDeRuta vuelve a leer marca, modelo y año de la URL que acabamos de armar')
+ok(leido && !!leido.motor, 'vehiculoDeRuta tambien lee el motor — ' + (leido && leido.motor))
+
+console.log(fallos ? `\n${fallos} ROJO` : '\nTODO VERDE')
+process.exit(fallos ? 1 : 0)

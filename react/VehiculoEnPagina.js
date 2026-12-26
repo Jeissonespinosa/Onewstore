@@ -68,6 +68,22 @@ export default function VehiculoEnPagina({ prefijo = 'Para tu' }) {
      El conflicto aparece cuando alguien busca "pastillas corolla" teniendo
      un Aveo guardado: ve resultados de un carro que no es el suyo y hoy
      nada se lo dice. */
+  /* LA COMBINACION QUE NO EXISTE.
+
+     La URL puede traer /logan/chevrolet: una marca de verdad y un modelo de
+     verdad que nunca fueron el mismo carro. No lo escribe nadie a mano,
+     llega sola — VTEX guarda la compatibilidad como tres listas sueltas, asi
+     que un repuesto etiquetado Chevrolet+Renault / Aveo+Logan responde
+     tambien a "Chevrolet Logan", y la pagina trae productos.
+
+     Hasta ahora esto se tragaba en silencio: el modelo salia null y arriba
+     decia "Para tu Chevrolet". El cliente se llevaba una pieza de otro
+     carro. Se avisa antes que nada, incluso antes del conflicto, porque si
+     el carro no existe lo demas sobra.
+
+     scripts/validar-aplicaciones.py caza los productos que lo provocan. */
+  const noExiste = !!(enLaUrl && enLaUrl.modeloImposible)
+
   const hayConflicto = !!(enLaUrl && enLaUrl.marca && !mismoVehiculo(enLaUrl, vehiculo))
   /* Tener un carro guardado NO filtra la pagina: VTEX filtra por lo que
      esta en la URL y nada mas. Decir "Para tu Aveo" en una categoria que
@@ -92,7 +108,7 @@ export default function VehiculoEnPagina({ prefijo = 'Para tu' }) {
     navigate({ to, query })
   }
 
-  if (!hayConflicto && (!vehiculo || !vehiculo.marca)) return null
+  if (!noExiste && !hayConflicto && (!vehiculo || !vehiculo.marca)) return null
 
   /* Esta categoria no existe en un 100% electrico: filtro de aceite, bujias,
      correa de reparticion. Cris ya no se la ofrece, pero aqui se puede llegar
@@ -148,7 +164,48 @@ export default function VehiculoEnPagina({ prefijo = 'Para tu' }) {
     @media (min-width: 40rem) {
       .rx-vp__texto { font-size: .875rem }
     }
+
+    /* Este SI va en rojo. Los demas avisos explican lo que el cliente esta
+       viendo; este dice que lo que esta viendo no deberia existir. */
+    .rx-vp--malo { background: rgba(255,55,30,.06); border-left-color: ${RED} }
+    .rx-vp--malo .rx-vp__salida:hover { border-color: ${RED}; color: ${RED} }
+    .rx-vp--malo .rx-vp__salida--si { background: ${RED}; border-color: ${RED}; color: #fff }
+    .rx-vp--malo .rx-vp__salida--si:hover { background: #D92B14; border-color: #D92B14 }
   `
+
+  if (noExiste) {
+    const comoVino = String(enLaUrl.modeloCrudo || '').replace(/-/g, ' ')
+    return (
+      <div className={`rx-vp rx-vp--ojo rx-vp--malo ${handles.vehiculoEnPagina || ''}`}
+        role="alert">
+        <style>{css}</style>
+        <svg width="16" height="16" viewBox="0 0 22 22" fill="none" stroke={RED}
+          strokeWidth="2" strokeLinecap="round" aria-hidden="true"
+          style={{ flexShrink: 0, marginTop: '.125rem' }}>
+          <circle cx="11" cy="11" r="9" />
+          <path d="M11 6.5v5.5M11 15.2v.1" />
+        </svg>
+        <div className="rx-vp__texto">
+          <b className="rx-vp__fuerte">
+            {enLaUrl.marca} no hizo ningún {comoVino}
+          </b>
+          <span className="rx-vp__sub">
+            Esa combinación no existe, así que lo que aparezca aquí abajo puede
+            no servirte. No lo montes sin comprobarlo.
+          </span>
+          <span className="rx-vp__salidas">
+            <button type="button" className="rx-vp__salida rx-vp__salida--si"
+              onClick={() => pedirAbrir(seccion)}>
+              Escoger mi vehículo
+            </button>
+            <button type="button" className="rx-vp__salida" onClick={() => irA(null)}>
+              Ver sin filtrar por vehículo
+            </button>
+          </span>
+        </div>
+      </div>
+    )
+  }
 
   /* El conflicto: la pagina filtra por un carro que no es el guardado.
      Va en ambar, no en rojo: no es un error del cliente, es un dato de

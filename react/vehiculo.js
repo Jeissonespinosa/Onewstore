@@ -637,6 +637,44 @@ export const nombreMotor = (seccion, marca, modelo, id) => {
 }
 
 /* ---------------------------------------------------------------------------
+   EL ROTULO BONITO Y EL VALOR DEL FILTRO SON DISTINTOS
+
+   "1.4 TFSI · 1395 cc" es lo que el dueño reconoce de su carro y es lo que va
+   en el selector. Como valor de un filtro no sirve: el mismo motor aparece
+   con cinco nombres segun la marca (TSI, TFSI, T-GDi, EcoBoost, Kompressor
+   son todos turbo de gasolina) y serian 99 valores donde deberia haber
+   muchos menos.
+
+   El filtro usa el canonico: cilindraje + aspiracion + combustible.
+
+   ESTA FUNCION ES UN CALCO DE canonico() EN scripts/crear-motor-vtex.py, que
+   es quien crea los valores en VTEX. Si las dos se separan, el filtro apunta
+   a un valor que no existe y la pagina sale vacia — que es peor que no
+   filtrar. scripts/tests/motor-canonico.test.js compara las dos sobre las
+   1.000 y pico motorizaciones del archivo y falla si difieren en una.
+   --------------------------------------------------------------------------- */
+export function motorCanonico(nombre) {
+  const t = String(nombre || '').toLowerCase()
+  if (t.indexOf('eléctrico') >= 0 && t.indexOf('híbrido') < 0) return 'Eléctrico'
+  const d = t.match(/(\d\.\d{1,2})/)
+  if (!d) return null
+  const disp = d[1]
+  if (t.indexOf('enchufable') >= 0 || t.indexOf('phev') >= 0) return disp + ' Híbrido enchufable'
+  if (t.indexOf('híbrido') >= 0 || t.indexOf('hev') >= 0 || t.indexOf('mhev') >= 0) return disp + ' Híbrido'
+  const DIESEL = ['diésel', 'diesel', 'tdi', 'cdi', 'crdi', 'dci', 'd-4d']
+  if (DIESEL.some(k => t.indexOf(k) >= 0)) return disp + ' Diésel'
+  const TURBO = ['turbo', 'tsi', 'tfsi', 'ecoboost', 'kompressor', 'biturbo', 't-gdi']
+  return disp + ' ' + (TURBO.some(k => t.indexOf(k) >= 0) ? 'Turbo gasolina' : 'Gasolina')
+}
+
+/* El canonico del motor guardado, listo para la URL. null si no hay motor, si
+   el modelo no tiene ficha, o si el rotulo no trae cilindraje. */
+export function motorDeFiltro(seccion, marca, modelo, id) {
+  if (!id) return null
+  return motorCanonico(nombreMotor(seccion, marca, modelo, id))
+}
+
+/* ---------------------------------------------------------------------------
    EL VEHICULO QUE VIENE EN LA URL
 
    Cris navega poniendo el vehiculo como filtro en la ruta:
@@ -648,7 +686,28 @@ export const nombreMotor = (seccion, marca, modelo, id) => {
    depender de lo que haya en el almacenamiento, que es lo que permite darse
    cuenta de que el cliente esta viendo un carro distinto al suyo.
    --------------------------------------------------------------------------- */
-const LLAVES_VEH = { 'marca-vehiculo': 'marca', modelo: 'modelo', ano: 'ano' }
+const LLAVES_VEH = { 'marca-vehiculo': 'marca', modelo: 'modelo', ano: 'ano', motor: 'motor' }
+
+/* ---------------------------------------------------------------------------
+   EL INTERRUPTOR DEL MOTOR
+
+   Meter `motor` en la URL antes de que la especificacion exista en VTEX no
+   deja el filtro "casi listo": lo rompe. VTEX no ignora una clave de map que
+   no conoce, devuelve cero resultados — asi que cada cliente que escoja motor
+   veria una pagina vacia donde hoy ve piezas.
+
+   Por eso el codigo esta completo y apagado. Se enciende el mismo dia que se
+   corra, y despues de comprobar que no fallo:
+
+       vtex login onewstore
+       python3 scripts/crear-motor-vtex.py            # el plan
+       python3 scripts/crear-motor-vtex.py --ejecutar
+
+   Solo carros: crear-motor-vtex.py trabaja sobre el departamento 1. En motos
+   el cilindraje va en el nombre del modelo (Pulsar 160, XTZ 150) y no hay
+   nada que filtrar aparte.
+   --------------------------------------------------------------------------- */
+export const MOTOR_FILTRA = false
 
 const pares = (ruta, busca) => {
   const map = String(busca || '').replace(/^\?/, '').split('&')
@@ -679,7 +738,30 @@ export function vehiculoDeRuta(ruta, busca, base) {
   const marca = nombreReal(marcas, crudo.marca)
   if (!marca) return null
   const modelo = crudo.modelo ? nombreReal(Object.keys(base[marca] || {}), crudo.modelo) : null
-  return { marca, modelo, ano: crudo.ano || null }
+  /* NO ES LO MISMO "sin modelo" QUE "un modelo que esa marca nunca hizo".
+
+     La URL /logan/chevrolet?map=modelo,marca-vehiculo es un carro que no
+     existe, y llega sola: VTEX guarda la compatibilidad como tres listas
+     sueltas, no como combinaciones, asi que un repuesto etiquetado
+     Chevrolet+Renault / Aveo+Logan tambien responde a "Chevrolet Logan". En
+     los 45 productos de prueba hay 5 asi, con 31 pares fantasma entre todos.
+
+     Hasta ahora esto se tragaba en silencio —el modelo salia null y la
+     pagina decia "Para tu Chevrolet"— y el cliente se llevaba una pieza de
+     otro carro. Marcarlo es lo unico que se puede hacer desde el
+     storefront; arreglarlo de raiz es del catalogo, y lo audita
+     scripts/validar-aplicaciones.py. */
+  const modeloImposible = !!(crudo.modelo && !modelo)
+  return {
+    marca,
+    modelo,
+    ano: crudo.ano || null,
+    motor: crudo.motor || null,
+    modeloImposible,
+    /* El segmento tal cual venia, para poder nombrar el carro que no existe:
+       sin esto el aviso diria "ese modelo" y nadie sabria cual. */
+    modeloCrudo: crudo.modelo || null,
+  }
 }
 
 /* La misma pagina con otro vehiculo, o sin ninguno. Conserva la categoria y
@@ -697,6 +779,12 @@ export function rutaConVehiculo(ruta, busca, veh) {
       .forEach(ma => otros.push(['marca-vehiculo', slug(ma)]))
     if (veh.modelo) otros.push(['modelo', slug(veh.modelo)])
     if (veh.ano) otros.push(['ano', String(veh.ano)])
+    /* El motor va de ultimo porque es el mas fino: si el seller no lo lleno,
+       quitarlo de la URL es lo que devuelve resultados. */
+    if (MOTOR_FILTRA && veh.motor) {
+      const canon = motorDeFiltro('carros', veh.marca, veh.modelo, veh.motor)
+      if (canon) otros.push(['motor', slug(canon)])
+    }
   }
   if (!otros.length) return null
   return '/' + otros.map(p => p[1]).join('/') + '?map=' + otros.map(p => p[0]).join(',')

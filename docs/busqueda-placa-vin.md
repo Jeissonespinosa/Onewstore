@@ -132,14 +132,47 @@ mismo.
 ## El orden en que yo lo haría
 
 **1. Ejecutar `crear-motor-vtex.py` y meter el motor en la URL.**
-   Sin coste externo y es el salto de precisión más grande disponible. Son
-   tres cosas: correr el script con `--ejecutar`, añadir la clave `motor` en
-   `rutaConVehiculo()`, y regenerar `plantilla-seller.csv` para que los
-   sellers vean el campo nuevo. `catalogo/guia-seller.md` hay que actualizarlo
-   a la vez o el campo entra vacío y no sirve de nada.
+   *El lado de la tienda ya está hecho y apagado.* `rutaConVehiculo()` arma la
+   clave `motor`, `motorCanonico()` traduce el rótulo del selector al valor
+   del filtro, y `scripts/tests/motor-filtro.test.js` compara esa función con
+   la del script de Python sobre las 488 motorizaciones del archivo: si
+   alguien toca una y no la otra, se pone roja.
+
+   Falta lo que necesita sesión de VTEX:
+
+   ```
+   vtex login onewstore
+   python3 scripts/crear-motor-vtex.py            # el plan, no toca nada
+   python3 scripts/crear-motor-vtex.py --ejecutar
+   python3 scripts/plantilla-seller.py            # regenerar la plantilla
+   ```
+
+   Y después, **solo después**, poner `MOTOR_FILTRA = true` en
+   `react/vehiculo.js`. En ese orden y no al revés: VTEX no ignora una clave
+   de `map` que no conoce, devuelve cero resultados, así que encenderlo antes
+   dejaría la página vacía para todo el que escoja motor.
+
+   `catalogo/guia-seller.md` hay que actualizarlo a la vez o el campo entra
+   vacío y no sirve de nada.
 
 **2. Decidir qué hacer con el producto cartesiano.**
-   Dos caminos, y hay que escoger:
+   Ya no es invisible. `scripts/validar-aplicaciones.py` lo caza:
+
+   ```
+   python3 scripts/validar-aplicaciones.py          # productos-prueba.json
+   python3 scripts/validar-aplicaciones.py --vtex   # el catálogo real
+   python3 scripts/validar-aplicaciones.py --anos   # y los años fuera de producción
+   ```
+
+   Sobre los 45 productos de prueba encuentra **5 productos con 31 pares
+   fantasma**: «Chevrolet Logan», «BMW Mazda 3», «Bajaj Boxer CT 100». No
+   marca los gemelos reales —el Vitara existe bajo Chevrolet y bajo Suzuki— y
+   eso está probado, porque un validador que grita de más enseña a ignorarlo.
+
+   Y la tienda dejó de tragárselo callado: `vehiculoDeRuta()` distingue «no
+   venía modelo» de «venía uno que esa marca nunca hizo», y la página lo dice
+   en rojo en vez de fingir que filtró. Eso avisa al cliente; no arregla el
+   dato. Para arreglarlo hay dos caminos, y hay que escoger:
    - *Aguantarlo.* Pedirle al seller que publique un producto por marca
      cuando sirva para varias. Cero desarrollo, más trabajo de carga, y se
      rompe en cuanto alguien publica «rápido».
@@ -160,7 +193,7 @@ mismo.
    producto y un sinónimo más en Intelligent Search, pero el trabajo está en
    conseguir las referencias y mantenerlas.
 
-Los pasos 1 y 3 se pueden hacer ya. El 2 es una decisión de negocio sobre
+El paso 1 está a un `--ejecutar` de distancia y el 3 se puede hacer ya. El 2 es una decisión de negocio sobre
 cuánto trabajo se le carga al seller. El 4 es un proyecto.
 
 ## Lo que NO hay que hacer

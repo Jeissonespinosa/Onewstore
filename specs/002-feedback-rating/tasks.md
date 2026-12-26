@@ -77,6 +77,7 @@ La spec sigue en `implementing`: no se marca `done` hasta cerrar esto.
 - [ ] **5.1 Privacidad (RF-11):** falta la URL del aviso de privacidad, la retención de los datos y resolver 001 D5. Después, enlazar el aviso y la finalidad del correo en ambos formularios.
 - [x] **6.1 README y Q11:** cerrada el 2026-11-24 (ver el grupo 6). El admin de Master Data no lista las entidades; la lectura es por la API y Q11 está resuelta (tickets para asesores en un sistema aparte en .NET).
 - [ ] **Sistema de tickets (fuera de esta spec):** la página para sellers, administradores y asesores en .NET aún no tiene spec. Al abrirla: autenticación contra Master Data, detección de registros nuevos (`createdIn`; el servicio no marca «leído») y qué feedback genera ticket.
+  - 2026-12-26: prompt listo para abrir esa spec desde una sesión sobre el repositorio .NET: `specs/002-feedback-rating/prompt-tickets-dotnet.md` (entidades, campos, lectura por la API, restricciones y preguntas abiertas). La app .NET ya se conecta a la API de VTEX por la gestión de pedidos.
 - [ ] **Spec 004:** actualizarla para reutilizar el servicio `onewstore.feedback-service`.
 - [ ] **Responsable del servicio:** definir quién lo mantiene.
 - [ ] **Tests de `VehicleSelector`:** 6 en rojo desde antes de la 002 (no son de esta spec).

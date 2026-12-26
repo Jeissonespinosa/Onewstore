@@ -696,9 +696,25 @@ const LLAVES_VEH = { 'marca-vehiculo': 'marca', modelo: 'modelo', ano: 'ano', mo
    no conoce, devuelve cero resultados — asi que cada cliente que escoja motor
    veria una pagina vacia donde hoy ve piezas.
 
-   ENCENDIDO el 2026-12-26, despues de crear la especificacion: Motor id=194,
-   multi-valor, filtrable, 99 valores, en el grupo Compatibilidad (id 6) del
-   departamento Carros. Comprobado que se hereda hasta las hojas.
+   LA ESPECIFICACION YA EXISTE (2026-12-26): Motor id=194, multi-valor,
+   filtrable, 99 valores, grupo Compatibilidad (id 6) del departamento
+   Carros, heredada hasta las hojas. Los 99 valores que motorCanonico()
+   produce estan los 99 en VTEX: cero faltan, cero sobran.
+
+   SIGUE APAGADO POR UNA SEGUNDA RAZON, y es la que faltaba ver: la
+   especificacion existe pero NINGUN PRODUCTO LA TIENE LLENA. Encender con el
+   catalogo asi deja la pagina igual de vacia que encender sin la
+   especificacion — solo que ahora la culpa seria del dato, no del esquema.
+
+   Antes de poner true, comprobar la cobertura:
+
+       python3 scripts/validar-aplicaciones.py --motor
+
+   Y encender cuando los productos que dependen del motor —filtros de aceite,
+   correas de reparticion, bujias, kits de embrague— lo lleven. Las pastillas
+   de freno y la carroceria pueden quedarse sin el: no cambian con el motor,
+   y un producto sin Motor sale para todas las motorizaciones, que ahi es lo
+   correcto.
 
    Para rehacerlo en otra cuenta:
 
@@ -712,7 +728,7 @@ const LLAVES_VEH = { 'marca-vehiculo': 'marca', modelo: 'modelo', ano: 'ano', mo
    ninguna de las 166 de motos. Alli el cilindraje va en el nombre del modelo
    (Pulsar 160, XTZ 150) y no hay nada que filtrar aparte.
    --------------------------------------------------------------------------- */
-export const MOTOR_FILTRA = true
+export const MOTOR_FILTRA = false
 
 const pares = (ruta, busca) => {
   const map = String(busca || '').replace(/^\?/, '').split('&')

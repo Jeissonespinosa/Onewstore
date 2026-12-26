@@ -112,6 +112,25 @@ def token():
     sys.exit('ERROR: no hay sesion de VTEX. Corre: vtex login onewstore')
 
 
+def call(tk, method, path, body=None):
+    """GET/POST a la API de catalogo. Rompe el cache en los GET: VTEX sirve
+    los endpoints pub cacheados y justo despues de crear algo contestan con
+    lo de antes."""
+    if method == 'GET':
+        path += ('&' if '?' in path else '?') + '_=%d' % int(time.time() * 1000)
+    req = urllib.request.Request(
+        BASE + path, method=method,
+        data=json.dumps(body).encode() if body is not None else None,
+        headers={'VtexIdclientAutCookie': tk, 'Content-Type': 'application/json',
+                 'Accept': 'application/json', 'Cache-Control': 'no-cache'})
+    try:
+        with urllib.request.urlopen(req, timeout=90) as r:
+            t = r.read().decode()
+            return r.status, (json.loads(t) if t.strip() else None)
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode()[:250]
+
+
 def de_vtex():
     """Recorre el catalogo real. Pagina de 50 en 50 hasta que se acabe."""
     tk = token()
@@ -142,13 +161,76 @@ def de_vtex():
         desde += paso
 
 
+def cobertura_motor():
+    """Cuantos productos llevan Motor lleno.
+
+    Es la condicion que falta para poner MOTOR_FILTRA = true en
+    react/vehiculo.js. La especificacion existir no basta: si ningun producto
+    la lleva, encender el filtro deja la pagina vacia para todo el que escoja
+    motor — el mismo fallo que no tenerla, con otra causa.
+    """
+    tk = token()
+    paso, desde = 50, 1
+    total = con = 0
+    sin_motor_sensibles = []
+    # Categorias donde la pieza SI cambia con el motor: ahi un producto sin
+    # Motor no es "generico", es un producto que se va a ofrecer mal.
+    SENSIBLES = ('aceite', 'bujia', 'bujía', 'correa', 'embrague', 'filtro',
+                 'inyector', 'radiador', 'bomba')
+    while True:
+        st, ids = call(tk, 'GET',
+                       '/api/catalog_system/pvt/products/GetProductAndSkuIds'
+                       '?_from=%d&_to=%d' % (desde, desde + paso - 1))
+        pids = list((ids.get('data') or {}).keys()) if isinstance(ids, dict) else []
+        if not pids:
+            break
+        for pid in pids:
+            st, sp = call(tk, 'GET',
+                          '/api/catalog_system/pvt/products/%s/specification' % pid)
+            if st != 200 or not isinstance(sp, list):
+                continue
+            total += 1
+            d = {x.get('Name'): (x.get('Value') or []) for x in sp}
+            if d.get('Motor'):
+                con += 1
+            else:
+                st2, prod = call(tk, 'GET', '/api/catalog/pvt/product/%s' % pid)
+                nombre = (prod or {}).get('Name', '') if isinstance(prod, dict) else ''
+                if any(k in nombre.lower() for k in SENSIBLES):
+                    sin_motor_sensibles.append((pid, nombre[:58]))
+        desde += paso
+
+    print('  %d productos, %d con Motor lleno (%.0f%%)'
+          % (total, con, (100.0 * con / total) if total else 0))
+    if sin_motor_sensibles:
+        print('\n  %d productos que SI dependen del motor y lo tienen vacio:'
+              % len(sin_motor_sensibles))
+        for pid, nombre in sin_motor_sensibles[:15]:
+            print('      %-8s %s' % (pid, nombre))
+        if len(sin_motor_sensibles) > 15:
+            print('      ... y %d mas' % (len(sin_motor_sensibles) - 15))
+    print()
+    if con == 0:
+        print('  NO enciendas MOTOR_FILTRA todavia: ningun producto lleva el campo,')
+        print('  asi que filtrar por motor devolveria cero resultados siempre.')
+        return 1
+    print('  Hay cobertura. Revisa que los sensibles esten cubiertos antes de')
+    print('  poner MOTOR_FILTRA = true en react/vehiculo.js.')
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--vtex', action='store_true',
                     help='audita el catalogo real en vez de productos-prueba.json')
     ap.add_argument('--anos', action='store_true',
                     help='revisa tambien que los años caigan dentro de la produccion del modelo')
+    ap.add_argument('--motor', action='store_true',
+                    help='cuantos productos llevan lleno el campo Motor (necesita VTEX)')
     args = ap.parse_args()
+
+    if args.motor:
+        return cobertura_motor()
 
     base = base_vehiculos()
     fuente = de_vtex() if args.vtex else de_prueba()

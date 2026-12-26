@@ -44,6 +44,9 @@ CAT = os.path.join(ROOT, 'catalogo')
 BLOCKS = os.path.join(ROOT, 'store', 'blocks', 'home')
 ROUTES = os.path.join(ROOT, 'store', 'routes.json')
 MENU_DATA = os.path.join(ROOT, 'react', 'category-menu.json')
+# Registro de lo creado en VTEX. Su campo "url" es la ruta que VTEX publica
+# para cada categoria (la llena scripts/sincronizar-urls-vtex.py).
+REGISTRO = os.path.join(CAT, 'categorias-vtex.json')
 
 SECTIONS = OrderedDict([('carros', 'Carros'), ('motos', 'Motos'), ('herramientas', 'Herramientas')])
 # secciones con vehiculo (selector + filtros por marca/modelo/ano en las hojas)
@@ -58,6 +61,10 @@ VEHICLE_FACETS = ('Marca vehículo', 'Año', 'Modelo')
 # Se llenan en load_inputs(); importar el modulo no lee ni escribe nada.
 tree = None
 SYN = {}
+# {ruta calculada: ruta publicada por VTEX}, del registro.
+URLS_VTEX = {}
+# {ruta calculada: ruta publica} de todos los nodos, tras build_tree().
+RUTA_PUBLICA = {}
 REAL_QUERIES = False
 DRY_RUN = False
 FORCE = False
@@ -98,6 +105,12 @@ def load_inputs():
             raise SystemExit('ERROR: la ruta %r no tiene "path" en store/routes.json' % key)
 
     SYN = tree.get('_sinonimos', {})
+    URLS_VTEX.clear()
+    if os.path.exists(REGISTRO):
+        registro = _read_json(REGISTRO, 'registro de categorias creadas en VTEX')
+        for ruta, entrada in (registro.get('categorias') or {}).items():
+            if isinstance(entrada, dict) and entrada.get('url'):
+                URLS_VTEX[ruta] = entrada['url']
     return tree, routes
 
 
@@ -187,7 +200,41 @@ def build_tree():
     dup = {k for k, c in Counter(n['key'] for n in nodes).items() if c > 1}
     if dup:
         sys.exit('claves duplicadas: %s' % sorted(dup))
+    publicar_rutas(nodes)
     return nodes, rails
+
+
+def publicar_rutas(nodes):
+    """Cambia el 'path' de cada nodo que sirve VTEX por la ruta que VTEX
+    publica, y guarda la calculada en 'ruta' (clave interna: la usan 'key',
+    _filtros y compatibilidad-por-categoria.json).
+
+    VTEX no arma la ruta como slugify(): "Mordazas (calipers)" queda en
+    /carros/frenos/mordazas--calipers-, y la calculada da NotFound. Por eso no
+    se imita su regla: se lee la ruta real del registro. Si falta, se aborta:
+    un enlace adivinado es un enlace roto."""
+    RUTA_PUBLICA.clear()
+    faltan = []
+    for n in nodes:
+        n['ruta'] = n['path']
+        if n.get('catalogo'):
+            url = URLS_VTEX.get(n['path'])
+            if url is None:
+                faltan.append(n['path'])
+            else:
+                n['path'] = url
+        RUTA_PUBLICA[n['ruta']] = n['path']
+    if faltan:
+        muestra = ', '.join(faltan[:5]) + (' ...' if len(faltan) > 5 else '')
+        raise ValueError('%d categoria(s) marcadas "catalogo" no tienen la ruta de VTEX en '
+                         'catalogo/categorias-vtex.json (%s). Crea la categoria en VTEX y '
+                         'corre: python scripts/sincronizar-urls-vtex.py --escribir'
+                         % (len(faltan), muestra))
+
+
+def ruta_publica(ruta):
+    """Ruta publica de un nodo a partir de la calculada (ver publicar_rutas)."""
+    return RUTA_PUBLICA.get(ruta, ruta)
 
 
 def csv_safe(value):
@@ -655,7 +702,8 @@ def export_filtros(tree):
         for spec in specs:
             campo = 'Multiple' if spec.get('tipo') == 'multi' else 'Unico'
             for valor in (spec.get('valores') or ['(abierto)']):
-                filas.append((ruta, rutas.get(ruta, ''), spec.get('nombre'), campo, valor))
+                filas.append((ruta_publica(ruta), rutas.get(ruta, ''), spec.get('nombre'),
+                              campo, valor))
     texto = '\n'.join(','.join(csv_safe(c) for c in f) for f in filas) + '\n'
     if DRY_RUN:
         print('  [dry-run] %-36s %5d filas' % (os.path.relpath(path, ROOT), len(filas) - 1))
@@ -742,7 +790,7 @@ def export_cris(tree):
         for macro in tree[seccion]:
             base = '/%s/%s' % (slugify(seccion), macro.get('slug') or slugify(macro['nombre']))
             info = _nivel_de(base, macros_nivel, hojas_nivel)
-            nodos.append({'nombre': macro['nombre'], 'path': base, 'seccion': seccion,
+            nodos.append({'nombre': macro['nombre'], 'path': ruta_publica(base), 'seccion': seccion,
                           'nivel': 'macro', 'compatibilidad': info['nivel'],
                           'atributo': info.get('atributo'),
                           'soloCombustion': _es_combustion(base, combustion),
@@ -752,7 +800,7 @@ def export_cris(tree):
                 if sub.get('nombre'):
                     pre = '%s/%s' % (base, sub.get('slug') or slugify(sub['nombre']))
                     info = _nivel_de(pre, macros_nivel, hojas_nivel)
-                    nodos.append({'nombre': sub['nombre'], 'path': pre, 'seccion': seccion,
+                    nodos.append({'nombre': sub['nombre'], 'path': ruta_publica(pre), 'seccion': seccion,
                                   'nivel': 'sub', 'compatibilidad': info['nivel'],
                                   'atributo': info.get('atributo'),
                                   'soloCombustion': _es_combustion(pre, combustion),
@@ -763,7 +811,7 @@ def export_cris(tree):
                     nombre = t.get('nombre') if isinstance(t, dict) else t
                     ruta_hoja = '%s/%s' % (pre, slugify(nombre))
                     info = _nivel_de(ruta_hoja, macros_nivel, hojas_nivel)
-                    nodos.append({'nombre': nombre, 'path': ruta_hoja,
+                    nodos.append({'nombre': nombre, 'path': ruta_publica(ruta_hoja),
                                   'seccion': seccion, 'nivel': 'hoja',
                                   'compatibilidad': info['nivel'],
                                   'atributo': info.get('atributo'),

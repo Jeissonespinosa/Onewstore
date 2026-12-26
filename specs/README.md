@@ -47,7 +47,7 @@ aceptación (`AC-n`) que cubre.
 | 000 | Contexto global de Repuestox (negocio, actores, dominio, casos de uso, estado) | Diego | draft | — |
 | 001 | TyC para marketplace (Colombia, referencia UE) | Diego | draft | 000, 004, 005 (requiere revisión legal) |
 | 002 | Feedback de la experiencia de compra y del sitio (rating + botón flotante; servicio propio en VTEX IO) | Diego | implementing | 000, 001 D5 (privacidad) |
-| 003 | Acceso rápido a categorías desde cualquier página | Diego | done | 000 |
+| 003 | Acceso rápido a categorías desde cualquier página | Diego | done (fix de rutas de VTEX en `fix/003-rutas-categorias-vtex`) | 000 |
 | 004 | Formulario de contacto roto (`/contact-us`) | Por asignar | draft | 000 |
 | 005 | Página "Quiénes somos" (`/about-us`) | Por asignar | draft | 000 (contenido de negocio) |
 | 006 | Ajustes de calidad de la tienda | Por asignar | draft | 000 |

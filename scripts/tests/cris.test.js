@@ -98,7 +98,7 @@ prueba('portaequipajes     -> ajuste', nivelDe('/carros/accesorios/accesorios-ex
 prueba('estribos           -> estricta', nivelDe('/carros/accesorios/accesorios-exteriores/estribos'), 'estricta')
 prueba('cascos             -> universal', nivelDe('/motos/cascos/cascos-integrales'), 'universal')
 prueba('herramientas       -> universal', nivelDe('/herramientas/herramientas-manuales/llaves-y-copas'), 'universal')
-prueba('TPMS               -> estricta', nivelDe('/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/sensores-de-presion-de-llantas-tpms'), 'estricta')
+prueba('TPMS               -> estricta', nivelDe('/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/sensores-de-presion-de-llantas--tpms-'), 'estricta')
 prueba('alarmas            -> universal', nivelDe('/carros/tecnologia-y-seguridad/seguridad/alarmas'), 'universal')
 
 console.log('\n=== buscar con un vehiculo no es guardarlo ===')
@@ -176,10 +176,10 @@ const soloComb = ruta => { const n = nodo(ruta); return n ? !!n.soloCombustion :
   '/carros/lubricantes-y-mantenimiento/aceite-de-motor',
   '/carros/electrico-y-electronico/encendido/bujias-de-encendido',
   '/carros/electrico-y-electronico/arranque-y-carga/alternadores',
-  '/carros/motor-y-transmision/reparticion-distribucion/correas-de-reparticion',
+  '/carros/motor-y-transmision/reparticion--distribucion-/correas-de-reparticion',
   '/carros/motor-y-transmision/combustible-e-inyeccion/inyectores',
-  '/carros/motor-y-transmision/admision-y-escape/mofles-silenciadores',
-  '/carros/motor-y-transmision/clutch-embrague',
+  '/carros/motor-y-transmision/admision-y-escape/mofles--silenciadores-',
+  '/carros/motor-y-transmision/clutch--embrague-',
 ].forEach(r => prueba('no aplica: ' + r.split('/').pop(), soloComb(r), true))
 
 /* Lo que SI lleva: equivocarse hacia este lado le esconde al cliente algo
@@ -205,7 +205,7 @@ prueba('en motos tambien hay categorias de solo combustion',
   '/motos/filtros/filtros-de-aceite',
   '/motos/motor-y-transmision/combustible/carburadores',
   '/motos/electrico-y-electronico/bujias',
-  '/motos/electrico-y-electronico/cdi-modulos-de-encendido',
+  '/motos/electrico-y-electronico/cdi--modulos-de-encendido-',
 ].forEach(r => prueba('moto, no aplica: ' + r.split('/').pop(), soloComb(r), true))
 ;[
   '/motos/frenos', '/motos/llantas-y-rines', '/motos/baterias',

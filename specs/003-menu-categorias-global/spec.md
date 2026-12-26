@@ -1,6 +1,6 @@
 # 003 — Acceso rápido a menú y categorías desde cualquier página
 
-- **Estado:** done
+- **Estado:** done, con fix (2026-12-26): las rutas del menú y de Cris pasan a ser las que publica VTEX; ver la sección «Fix» de `plan.md` y el grupo 6 de `tasks.md`. Rama `fix/003-rutas-categorias-vtex`.
 - **Responsable:** Diego
 - **Rama:** `feat/003-menu-categorias-global`
 - **Depende de:** 000 (contexto) — (usa `catalogo/estructura-categorias-v2.json` como fuente de categorías)

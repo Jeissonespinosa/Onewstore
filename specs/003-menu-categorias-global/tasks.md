@@ -53,3 +53,86 @@ Del lado del equipo / aceptado:
 - Header transparente de la home: el botón negro se confunde con la foto oscura; aceptado por Diego.
 - Revisión del equipo antes de fusionar a `release`; sin push ni PR.
 - Verificación en producción tras publicar.
+
+## 6. Fix: rutas reales de VTEX (2026-12-26, ver plan «Fix»)
+
+- [x] 6.1 Crear `scripts/sincronizar-urls-vtex.py`:
+  - Lee el árbol público, empareja por ID y añade `url` a cada entrada de
+    `catalogo/categorias-vtex.json`.
+  - Por defecto solo muestra los cambios; con `--escribir` los guarda.
+  - Avisa de los IDs del registro que no están en el árbol.
+
+  Tests en `scripts/tests/` con un árbol falso, sin red.
+  Verificación: tests en verde; en modo de solo mostrar reporta 597 entradas y 87 rutas
+  distintas; con `--escribir`, el JSON sigue siendo válido y conserva sus claves.
+- [x] 6.2 Cambiar `gen-categorias.py` para que publique la `url` en el menú, el índice de Cris,
+  los enlaces de tarjetas y rieles y las columnas de ruta de los CSV.
+  - Que aborte si a un nodo de catálogo le falta la `url`.
+  - Que `valid_paths` use la `url`.
+
+  Tests nuevos en `test_gen_categorias.py`: menú con la `url`, error si falta, ruta interna
+  intacta para la compatibilidad.
+  Verificación: suites de Python en verde, sin fallos nuevos frente a la línea base.
+- [x] 6.3 Regenerar con `python scripts/gen-categorias.py` (primero `--dry-run`) y revisar el
+  diff: solo cambian las rutas de las 87 categorías.
+  - Actualizar las rutas fijas de `scripts/tests/cris.test.js`.
+
+  Verificación: `cris`, `tambien` y `visto` pasan; `--dry-run` sin enlaces rotos; ninguna
+  ruta del menú ni del índice de Cris queda fuera de las `url` del registro.
+- [x] 6.4 Comprobar contra VTEX que todas las rutas únicas del menú y del índice de Cris
+  responden distinto de `NotFound` en `/api/catalog_system/pub/portal/pagetype/`, con
+  llamadas en serie. Verificación: 0 `NotFound`.
+- [x] 6.5 Prueba en el navegador, **a cargo de Diego** porque pide sesión: en `pruebatema`,
+  menú → Carros → Motor y transmisión → Clutch (embrague) abre la categoría con productos o
+  vacía, pero no la página de «no encontrado»; lo mismo con Motos → Frenos → Mordazas.
+  Verificación: lo confirma Diego.
+- [x] 6.6 Documentar:
+  - En la spec 003, el estado «done, con fix».
+  - En `catalogo/categorias-vtex.json`, que su `_nota` explique el campo `url` y cuándo
+    sincronizar.
+  - En el resumen, anotar la tarea del admin: desactivar `Repuestos mecanicos carro` (id 2).
+
+  Verificación: los textos están presentes.
+
+### Resultado del grupo 6 (2026-12-26)
+
+Verificado por Claude:
+- **6.1:** `sincronizar-urls-vtex.py` con 5 tests en verde.
+  - Escribió `url` en las 597 entradas del registro; 87 son distintas de su clave.
+  - Las claves y los demás datos no cambiaron.
+  - Una segunda corrida da 0 cambios.
+- **6.2:** `test_gen_categorias` tiene 57 tests (5 nuevos) y todos pasan tras regenerar.
+  `test_sinonimos`, `test_store_blocks`, `test_motorizaciones` y `test_sincronizar_urls`
+  también pasan.
+- **6.3:** `--dry-run` sin enlaces rotos, y regeneración hecha.
+  - Se comprobó que el diff de `category-menu.json`, `cris-index.json` y los dos CSV
+    consiste solo en cambiar las rutas de las 87 categorías.
+  - En `cris.test.js` se actualizaron 5 rutas fijas, y todas las pruebas de Node pasan.
+- **6.4:** se consultaron a VTEX las 596 rutas únicas del menú y del índice de Cris con
+  `pagetype`: 3 `Department`, 33 `Category`, 560 `SubCategory` y **0 `NotFound`**.
+
+- **6.5:** Claude lo probó en el navegador sobre `pruebatema`, con `vtex link` de esta rama
+  y la sesión iniciada por Diego, en escritorio (~1536 px):
+  - El menú enlaza a `…/mordazas--calipers-`, `…/servofreno--booster-`,
+    `…/clutch--embrague-`, `…/reparticion--distribucion-` y `…/gnv--gas-vehicular-`.
+  - Con clic desde el menú, Carros › Frenos › Mordazas (calipers), Carros › Motor y
+    transmisión › Clutch (embrague) y Motos › Frenos › Mordazas (calipers) abren la
+    categoría nativa de VTEX (`store.search#category` o `#subcategory`, que tienen los
+    mismos bloques). Salen sin productos, igual que una categoría vacía sin paréntesis
+    (`campanas-de-freno`), y nunca con la página de «no encontrado».
+  - Al estar en Clutch, el menú la marca como la página actual.
+  - Antes del link, la versión vieja de `pruebatema` llevaba a `clutch-embrague`.
+
+Observado y fuera de este fix:
+- El título de las páginas termina en «- undefined»: falta el nombre de la tienda en la
+  configuración.
+- En la consola salen avisos de React en desarrollo: `enterKeyHint` en Cris y
+  «rules of hooks» en `SearchResultFlexible`, que es de VTEX. No vienen de este cambio.
+
+Pendiente:
+- **Admin, fuera de este fix:** desactivar la raíz sobrante `Repuestos mecanicos carro`
+  (id 2).
+- **Fallos que ya existían antes del fix (en `release` fallan igual):**
+  - `vehiculo-header.test.js`: «la guarda está antes del render».
+  - `CategoryMenu.test.js`: 2 casos de «categoría actual (RF-5)». Buscan un botón «Motos»
+    que el menú ya no pinta con ese rol.

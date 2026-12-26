@@ -82,7 +82,7 @@ Del lado del equipo / aceptado:
 - [x] 6.4 Comprobar contra VTEX que todas las rutas únicas del menú y del índice de Cris
   responden distinto de `NotFound` en `/api/catalog_system/pub/portal/pagetype/`, con
   llamadas en serie. Verificación: 0 `NotFound`.
-- [ ] 6.5 Prueba en el navegador, **a cargo de Diego** porque pide sesión: en `pruebatema`,
+- [x] 6.5 Prueba en el navegador, **a cargo de Diego** porque pide sesión: en `pruebatema`,
   menú → Carros → Motor y transmisión → Clutch (embrague) abre la categoría con productos o
   vacía, pero no la página de «no encontrado»; lo mismo con Motos → Frenos → Mordazas.
   Verificación: lo confirma Diego.
@@ -111,9 +111,25 @@ Verificado por Claude:
 - **6.4:** se consultaron a VTEX las 596 rutas únicas del menú y del índice de Cris con
   `pagetype`: 3 `Department`, 33 `Category`, 560 `SubCategory` y **0 `NotFound`**.
 
+- **6.5:** Claude lo probó en el navegador sobre `pruebatema`, con `vtex link` de esta rama
+  y la sesión iniciada por Diego, en escritorio (~1536 px):
+  - El menú enlaza a `…/mordazas--calipers-`, `…/servofreno--booster-`,
+    `…/clutch--embrague-`, `…/reparticion--distribucion-` y `…/gnv--gas-vehicular-`.
+  - Con clic desde el menú, Carros › Frenos › Mordazas (calipers), Carros › Motor y
+    transmisión › Clutch (embrague) y Motos › Frenos › Mordazas (calipers) abren la
+    categoría nativa de VTEX (`store.search#category` o `#subcategory`, que tienen los
+    mismos bloques). Salen sin productos, igual que una categoría vacía sin paréntesis
+    (`campanas-de-freno`), y nunca con la página de «no encontrado».
+  - Al estar en Clutch, el menú la marca como la página actual.
+  - Antes del link, la versión vieja de `pruebatema` llevaba a `clutch-embrague`.
+
+Observado y fuera de este fix:
+- El título de las páginas termina en «- undefined»: falta el nombre de la tienda en la
+  configuración.
+- En la consola salen avisos de React en desarrollo: `enterKeyHint` en Cris y
+  «rules of hooks» en `SearchResultFlexible`, que es de VTEX. No vienen de este cambio.
+
 Pendiente:
-- **6.5:** prueba en el navegador a cargo de Diego, porque la tienda y `pruebatema` piden
-  sesión.
 - **Admin, fuera de este fix:** desactivar la raíz sobrante `Repuestos mecanicos carro`
   (id 2).
 - **Fallos que ya existían antes del fix (en `release` fallan igual):**

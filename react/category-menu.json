@@ -131,7 +131,7 @@
             },
             {
               "nombre": "Mordazas (calipers)",
-              "path": "/carros/frenos/mordazas-calipers"
+              "path": "/carros/frenos/mordazas--calipers-"
             },
             {
               "nombre": "Pistones y kits de caliper",
@@ -147,7 +147,7 @@
             },
             {
               "nombre": "Servofreno (booster)",
-              "path": "/carros/frenos/servofreno-booster"
+              "path": "/carros/frenos/servofreno--booster-"
             },
             {
               "nombre": "Bombas de vacío",
@@ -197,7 +197,7 @@
             },
             {
               "nombre": "Resortes (espirales)",
-              "path": "/carros/suspension-y-direccion/resortes-espirales"
+              "path": "/carros/suspension-y-direccion/resortes--espirales-"
             },
             {
               "nombre": "Rótulas",
@@ -205,7 +205,7 @@
             },
             {
               "nombre": "Axiales (brazos axiales)",
-              "path": "/carros/suspension-y-direccion/axiales-brazos-axiales"
+              "path": "/carros/suspension-y-direccion/axiales--brazos-axiales-"
             },
             {
               "nombre": "Bujes",
@@ -229,15 +229,15 @@
             },
             {
               "nombre": "Manzanas de rueda (cubos)",
-              "path": "/carros/suspension-y-direccion/manzanas-de-rueda-cubos"
+              "path": "/carros/suspension-y-direccion/manzanas-de-rueda--cubos-"
             },
             {
               "nombre": "Puntas de eje (manguetas)",
-              "path": "/carros/suspension-y-direccion/puntas-de-eje-manguetas"
+              "path": "/carros/suspension-y-direccion/puntas-de-eje--manguetas-"
             },
             {
               "nombre": "Cajas de dirección (cremalleras)",
-              "path": "/carros/suspension-y-direccion/cajas-de-direccion-cremalleras"
+              "path": "/carros/suspension-y-direccion/cajas-de-direccion--cremalleras-"
             },
             {
               "nombre": "Bombas de dirección hidráulica",
@@ -257,7 +257,7 @@
             },
             {
               "nombre": "Copas (bases) de amortiguador",
-              "path": "/carros/suspension-y-direccion/copas-bases-de-amortiguador"
+              "path": "/carros/suspension-y-direccion/copas--bases--de-amortiguador"
             },
             {
               "nombre": "Guardapolvos y fuelles",
@@ -273,7 +273,7 @@
             },
             {
               "nombre": "Suspensión neumática (bolsas de aire)",
-              "path": "/carros/suspension-y-direccion/suspension-neumatica-bolsas-de-aire"
+              "path": "/carros/suspension-y-direccion/suspension-neumatica--bolsas-de-aire-"
             },
             {
               "nombre": "Coilovers y suspensión deportiva",
@@ -281,7 +281,7 @@
             },
             {
               "nombre": "Ballestas (muelles de hoja)",
-              "path": "/carros/suspension-y-direccion/ballestas-muelles-de-hoja"
+              "path": "/carros/suspension-y-direccion/ballestas--muelles-de-hoja-"
             }
           ]
         },
@@ -337,7 +337,7 @@
             },
             {
               "nombre": "Xenón (HID)",
-              "path": "/carros/iluminacion/xenon-hid"
+              "path": "/carros/iluminacion/xenon--hid-"
             },
             {
               "nombre": "Barras LED",
@@ -349,7 +349,7 @@
             },
             {
               "nombre": "Luces DRL (diurnas)",
-              "path": "/carros/iluminacion/luces-drl-diurnas"
+              "path": "/carros/iluminacion/luces-drl--diurnas-"
             },
             {
               "nombre": "Luces de placa y cortesía",
@@ -371,7 +371,7 @@
             },
             {
               "nombre": "Repartición (distribución)",
-              "path": "/carros/motor-y-transmision/reparticion-distribucion"
+              "path": "/carros/motor-y-transmision/reparticion--distribucion-"
             },
             {
               "nombre": "Refrigeración",
@@ -387,7 +387,7 @@
             },
             {
               "nombre": "Clutch (embrague)",
-              "path": "/carros/motor-y-transmision/clutch-embrague"
+              "path": "/carros/motor-y-transmision/clutch--embrague-"
             },
             {
               "nombre": "Admisión y escape",
@@ -403,7 +403,7 @@
             },
             {
               "nombre": "GNV (gas vehicular)",
-              "path": "/carros/motor-y-transmision/gnv-gas-vehicular"
+              "path": "/carros/motor-y-transmision/gnv--gas-vehicular-"
             }
           ]
         },
@@ -435,7 +435,7 @@
             },
             {
               "nombre": "Interior (repuestos)",
-              "path": "/carros/carroceria-y-climatizacion/interior-repuestos"
+              "path": "/carros/carroceria-y-climatizacion/interior--repuestos-"
             },
             {
               "nombre": "Aire acondicionado y climatización",
@@ -495,7 +495,7 @@
             },
             {
               "nombre": "Aceite de transmisión (caja)",
-              "path": "/motos/lubricantes-y-mantenimiento/aceite-de-transmision-caja"
+              "path": "/motos/lubricantes-y-mantenimiento/aceite-de-transmision--caja-"
             },
             {
               "nombre": "Aceite de suspensión",
@@ -547,7 +547,7 @@
             },
             {
               "nombre": "Repartición (distribución)",
-              "path": "/motos/motor-y-transmision/reparticion-distribucion"
+              "path": "/motos/motor-y-transmision/reparticion--distribucion-"
             },
             {
               "nombre": "Refrigeración",
@@ -611,7 +611,7 @@
             },
             {
               "nombre": "Mordazas (calipers)",
-              "path": "/motos/frenos/mordazas-calipers"
+              "path": "/motos/frenos/mordazas--calipers-"
             },
             {
               "nombre": "Bombas de freno",
@@ -671,11 +671,11 @@
           "children": [
             {
               "nombre": "Reguladores (rectificadores)",
-              "path": "/motos/electrico-y-electronico/reguladores-rectificadores"
+              "path": "/motos/electrico-y-electronico/reguladores--rectificadores-"
             },
             {
               "nombre": "CDI (módulos de encendido)",
-              "path": "/motos/electrico-y-electronico/cdi-modulos-de-encendido"
+              "path": "/motos/electrico-y-electronico/cdi--modulos-de-encendido-"
             },
             {
               "nombre": "Bobinas de alta",
@@ -683,7 +683,7 @@
             },
             {
               "nombre": "Estatores (platos de bobinas)",
-              "path": "/motos/electrico-y-electronico/estatores-platos-de-bobinas"
+              "path": "/motos/electrico-y-electronico/estatores--platos-de-bobinas-"
             },
             {
               "nombre": "Bujías",
@@ -771,7 +771,7 @@
             },
             {
               "nombre": "Defensas (mataperros)",
-              "path": "/motos/accesorios/defensas-mataperros"
+              "path": "/motos/accesorios/defensas--mataperros-"
             },
             {
               "nombre": "Sliders y cubrecárter",
@@ -779,11 +779,11 @@
             },
             {
               "nombre": "Pijamas (cubremotos)",
-              "path": "/motos/accesorios/pijamas-cubremotos"
+              "path": "/motos/accesorios/pijamas--cubremotos-"
             },
             {
               "nombre": "Cúpulas (parabrisas) y soportes",
-              "path": "/motos/accesorios/cupulas-parabrisas-y-soportes"
+              "path": "/motos/accesorios/cupulas--parabrisas--y-soportes"
             },
             {
               "nombre": "Espejos",
@@ -853,7 +853,7 @@
             },
             {
               "nombre": "Protecciones (rodilleras, coderas)",
-              "path": "/motos/ropa/protecciones-rodilleras-coderas"
+              "path": "/motos/ropa/protecciones--rodilleras-coderas-"
             },
             {
               "nombre": "Chalecos reflectivos",
@@ -929,11 +929,11 @@
             },
             {
               "nombre": "Barras telescópicas (botellas)",
-              "path": "/motos/suspension-y-direccion/barras-telescopicas-botellas"
+              "path": "/motos/suspension-y-direccion/barras-telescopicas--botellas-"
             },
             {
               "nombre": "Kits de barras (retenedores y guardapolvos)",
-              "path": "/motos/suspension-y-direccion/kits-de-barras-retenedores-y-guardapolvos"
+              "path": "/motos/suspension-y-direccion/kits-de-barras--retenedores-y-guardapolvos-"
             },
             {
               "nombre": "Resortes",
@@ -941,7 +941,7 @@
             },
             {
               "nombre": "Tijeras (basculantes)",
-              "path": "/motos/suspension-y-direccion/tijeras-basculantes"
+              "path": "/motos/suspension-y-direccion/tijeras--basculantes-"
             },
             {
               "nombre": "Rodamientos de tijera",
@@ -1207,7 +1207,7 @@
             },
             {
               "nombre": "Pulimentos y compuestos (rubbing)",
-              "path": "/herramientas/cuidado-y-limpieza/pulimentos-y-compuestos-rubbing"
+              "path": "/herramientas/cuidado-y-limpieza/pulimentos-y-compuestos--rubbing-"
             },
             {
               "nombre": "Pads",

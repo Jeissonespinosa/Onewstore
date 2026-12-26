@@ -154,7 +154,7 @@
     },
     {
       "nombre": "Copas (tapacubos)",
-      "path": "/carros/llantas-y-rines/accesorios-de-rueda/copas-tapacubos",
+      "path": "/carros/llantas-y-rines/accesorios-de-rueda/copas--tapacubos-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "ajuste",
@@ -559,7 +559,7 @@
     },
     {
       "nombre": "Mordazas (calipers)",
-      "path": "/carros/frenos/mordazas-calipers",
+      "path": "/carros/frenos/mordazas--calipers-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -616,7 +616,7 @@
     },
     {
       "nombre": "Servofreno (booster)",
-      "path": "/carros/frenos/servofreno-booster",
+      "path": "/carros/frenos/servofreno--booster-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -782,7 +782,7 @@
     },
     {
       "nombre": "Resortes (espirales)",
-      "path": "/carros/suspension-y-direccion/resortes-espirales",
+      "path": "/carros/suspension-y-direccion/resortes--espirales-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -812,7 +812,7 @@
     },
     {
       "nombre": "Axiales (brazos axiales)",
-      "path": "/carros/suspension-y-direccion/axiales-brazos-axiales",
+      "path": "/carros/suspension-y-direccion/axiales--brazos-axiales-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -910,7 +910,7 @@
     },
     {
       "nombre": "Manzanas de rueda (cubos)",
-      "path": "/carros/suspension-y-direccion/manzanas-de-rueda-cubos",
+      "path": "/carros/suspension-y-direccion/manzanas-de-rueda--cubos-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -927,7 +927,7 @@
     },
     {
       "nombre": "Puntas de eje (manguetas)",
-      "path": "/carros/suspension-y-direccion/puntas-de-eje-manguetas",
+      "path": "/carros/suspension-y-direccion/puntas-de-eje--manguetas-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -941,7 +941,7 @@
     },
     {
       "nombre": "Cajas de dirección (cremalleras)",
-      "path": "/carros/suspension-y-direccion/cajas-de-direccion-cremalleras",
+      "path": "/carros/suspension-y-direccion/cajas-de-direccion--cremalleras-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -1011,7 +1011,7 @@
     },
     {
       "nombre": "Copas (bases) de amortiguador",
-      "path": "/carros/suspension-y-direccion/copas-bases-de-amortiguador",
+      "path": "/carros/suspension-y-direccion/copas--bases--de-amortiguador",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -1072,7 +1072,7 @@
     },
     {
       "nombre": "Suspensión neumática (bolsas de aire)",
-      "path": "/carros/suspension-y-direccion/suspension-neumatica-bolsas-de-aire",
+      "path": "/carros/suspension-y-direccion/suspension-neumatica--bolsas-de-aire-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -1099,7 +1099,7 @@
     },
     {
       "nombre": "Ballestas (muelles de hoja)",
-      "path": "/carros/suspension-y-direccion/ballestas-muelles-de-hoja",
+      "path": "/carros/suspension-y-direccion/ballestas--muelles-de-hoja-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -1210,7 +1210,7 @@
     },
     {
       "nombre": "Kits de sincronización (afinación)",
-      "path": "/carros/electrico-y-electronico/encendido/kits-de-sincronizacion-afinacion",
+      "path": "/carros/electrico-y-electronico/encendido/kits-de-sincronizacion--afinacion-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -1348,7 +1348,7 @@
     },
     {
       "nombre": "Sensores de motor (CKP, CMP, temperatura)",
-      "path": "/carros/electrico-y-electronico/gestion-electronica/sensores-de-motor-ckp-cmp-temperatura",
+      "path": "/carros/electrico-y-electronico/gestion-electronica/sensores-de-motor--ckp-cmp-temperatura-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -1437,7 +1437,7 @@
     },
     {
       "nombre": "Llaves y controles (carcasas, chips)",
-      "path": "/carros/electrico-y-electronico/electrico-general/llaves-y-controles-carcasas-chips",
+      "path": "/carros/electrico-y-electronico/electrico-general/llaves-y-controles--carcasas-chips-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -1616,7 +1616,7 @@
     },
     {
       "nombre": "Xenón (HID)",
-      "path": "/carros/iluminacion/xenon-hid",
+      "path": "/carros/iluminacion/xenon--hid-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "ajuste",
@@ -1662,7 +1662,7 @@
     },
     {
       "nombre": "Luces DRL (diurnas)",
-      "path": "/carros/iluminacion/luces-drl-diurnas",
+      "path": "/carros/iluminacion/luces-drl--diurnas-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "ajuste",
@@ -1936,7 +1936,7 @@
     },
     {
       "nombre": "Repartición (distribución)",
-      "path": "/carros/motor-y-transmision/reparticion-distribucion",
+      "path": "/carros/motor-y-transmision/reparticion--distribucion-",
       "seccion": "Carros",
       "nivel": "sub",
       "compatibilidad": "estricta",
@@ -1949,7 +1949,7 @@
     },
     {
       "nombre": "Correas de repartición",
-      "path": "/carros/motor-y-transmision/reparticion-distribucion/correas-de-reparticion",
+      "path": "/carros/motor-y-transmision/reparticion--distribucion-/correas-de-reparticion",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -1963,7 +1963,7 @@
     },
     {
       "nombre": "Cadenas de repartición",
-      "path": "/carros/motor-y-transmision/reparticion-distribucion/cadenas-de-reparticion",
+      "path": "/carros/motor-y-transmision/reparticion--distribucion-/cadenas-de-reparticion",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -1977,7 +1977,7 @@
     },
     {
       "nombre": "Kits de repartición",
-      "path": "/carros/motor-y-transmision/reparticion-distribucion/kits-de-reparticion",
+      "path": "/carros/motor-y-transmision/reparticion--distribucion-/kits-de-reparticion",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -1991,7 +1991,7 @@
     },
     {
       "nombre": "Tensores y guías de repartición",
-      "path": "/carros/motor-y-transmision/reparticion-distribucion/tensores-y-guias-de-reparticion",
+      "path": "/carros/motor-y-transmision/reparticion--distribucion-/tensores-y-guias-de-reparticion",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -2177,7 +2177,7 @@
     },
     {
       "nombre": "Válvulas de alivio (blow-off)",
-      "path": "/carros/motor-y-transmision/turbo-e-intercooler/valvulas-de-alivio-blow-off",
+      "path": "/carros/motor-y-transmision/turbo-e-intercooler/valvulas-de-alivio--blow-off-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -2390,7 +2390,7 @@
     },
     {
       "nombre": "Clutch (embrague)",
-      "path": "/carros/motor-y-transmision/clutch-embrague",
+      "path": "/carros/motor-y-transmision/clutch--embrague-",
       "seccion": "Carros",
       "nivel": "sub",
       "compatibilidad": "estricta",
@@ -2400,7 +2400,7 @@
     },
     {
       "nombre": "Kits de clutch",
-      "path": "/carros/motor-y-transmision/clutch-embrague/kits-de-clutch",
+      "path": "/carros/motor-y-transmision/clutch--embrague-/kits-de-clutch",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -2415,7 +2415,7 @@
     },
     {
       "nombre": "Discos de clutch",
-      "path": "/carros/motor-y-transmision/clutch-embrague/discos-de-clutch",
+      "path": "/carros/motor-y-transmision/clutch--embrague-/discos-de-clutch",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -2427,7 +2427,7 @@
     },
     {
       "nombre": "Prensas de clutch",
-      "path": "/carros/motor-y-transmision/clutch-embrague/prensas-de-clutch",
+      "path": "/carros/motor-y-transmision/clutch--embrague-/prensas-de-clutch",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -2440,7 +2440,7 @@
     },
     {
       "nombre": "Balineras de clutch (collarín)",
-      "path": "/carros/motor-y-transmision/clutch-embrague/balineras-de-clutch-collarin",
+      "path": "/carros/motor-y-transmision/clutch--embrague-/balineras-de-clutch--collarin-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -2454,7 +2454,7 @@
     },
     {
       "nombre": "Bombas y balibombas de clutch",
-      "path": "/carros/motor-y-transmision/clutch-embrague/bombas-y-balibombas-de-clutch",
+      "path": "/carros/motor-y-transmision/clutch--embrague-/bombas-y-balibombas-de-clutch",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -2471,7 +2471,7 @@
     },
     {
       "nombre": "Guayas de clutch",
-      "path": "/carros/motor-y-transmision/clutch-embrague/guayas-de-clutch",
+      "path": "/carros/motor-y-transmision/clutch--embrague-/guayas-de-clutch",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -2536,7 +2536,7 @@
     },
     {
       "nombre": "Mofles (silenciadores)",
-      "path": "/carros/motor-y-transmision/admision-y-escape/mofles-silenciadores",
+      "path": "/carros/motor-y-transmision/admision-y-escape/mofles--silenciadores-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -2816,7 +2816,7 @@
     },
     {
       "nombre": "GNV (gas vehicular)",
-      "path": "/carros/motor-y-transmision/gnv-gas-vehicular",
+      "path": "/carros/motor-y-transmision/gnv--gas-vehicular-",
       "seccion": "Carros",
       "nivel": "sub",
       "compatibilidad": "estricta",
@@ -2826,7 +2826,7 @@
     },
     {
       "nombre": "Kits de conversión a GNV",
-      "path": "/carros/motor-y-transmision/gnv-gas-vehicular/kits-de-conversion-a-gnv",
+      "path": "/carros/motor-y-transmision/gnv--gas-vehicular-/kits-de-conversion-a-gnv",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -2841,7 +2841,7 @@
     },
     {
       "nombre": "Reguladores GNV",
-      "path": "/carros/motor-y-transmision/gnv-gas-vehicular/reguladores-gnv",
+      "path": "/carros/motor-y-transmision/gnv--gas-vehicular-/reguladores-gnv",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -2854,7 +2854,7 @@
     },
     {
       "nombre": "Inyectores y rieles GNV",
-      "path": "/carros/motor-y-transmision/gnv-gas-vehicular/inyectores-y-rieles-gnv",
+      "path": "/carros/motor-y-transmision/gnv--gas-vehicular-/inyectores-y-rieles-gnv",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -2868,7 +2868,7 @@
     },
     {
       "nombre": "Cilindros GNV",
-      "path": "/carros/motor-y-transmision/gnv-gas-vehicular/cilindros-gnv",
+      "path": "/carros/motor-y-transmision/gnv--gas-vehicular-/cilindros-gnv",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -2882,7 +2882,7 @@
     },
     {
       "nombre": "Mangueras y válvulas GNV",
-      "path": "/carros/motor-y-transmision/gnv-gas-vehicular/mangueras-y-valvulas-gnv",
+      "path": "/carros/motor-y-transmision/gnv--gas-vehicular-/mangueras-y-valvulas-gnv",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -2987,7 +2987,7 @@
     },
     {
       "nombre": "Enganches de remolque (tiros)",
-      "path": "/carros/accesorios/accesorios-exteriores/enganches-de-remolque-tiros",
+      "path": "/carros/accesorios/accesorios-exteriores/enganches-de-remolque--tiros-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -3100,7 +3100,7 @@
     },
     {
       "nombre": "Cubrecarros (forros)",
-      "path": "/carros/accesorios/accesorios-exteriores/cubrecarros-forros",
+      "path": "/carros/accesorios/accesorios-exteriores/cubrecarros--forros-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "ajuste",
@@ -3326,7 +3326,7 @@
     },
     {
       "nombre": "Pedales deportivos (cubrepedales)",
-      "path": "/carros/accesorios/accesorios-interiores/pedales-deportivos-cubrepedales",
+      "path": "/carros/accesorios/accesorios-interiores/pedales-deportivos--cubrepedales-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "universal",
@@ -3613,7 +3613,7 @@
     },
     {
       "nombre": "Bómperes (bumper)",
-      "path": "/carros/carroceria-y-climatizacion/carroceria/bomperes-bumper",
+      "path": "/carros/carroceria-y-climatizacion/carroceria/bomperes--bumper-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -3713,7 +3713,7 @@
     },
     {
       "nombre": "Persianas (parrillas)",
-      "path": "/carros/carroceria-y-climatizacion/carroceria/persianas-parrillas",
+      "path": "/carros/carroceria-y-climatizacion/carroceria/persianas--parrillas-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -3801,7 +3801,7 @@
     },
     {
       "nombre": "Amortiguadores de capó y baúl (resortes a gas)",
-      "path": "/carros/carroceria-y-climatizacion/carroceria/amortiguadores-de-capo-y-baul-resortes-a-gas",
+      "path": "/carros/carroceria-y-climatizacion/carroceria/amortiguadores-de-capo-y-baul--resortes-a-gas-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -3853,7 +3853,7 @@
     },
     {
       "nombre": "Empaques de puertas y molduras (burletes)",
-      "path": "/carros/carroceria-y-climatizacion/carroceria/empaques-de-puertas-y-molduras-burletes",
+      "path": "/carros/carroceria-y-climatizacion/carroceria/empaques-de-puertas-y-molduras--burletes-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -3868,7 +3868,7 @@
     },
     {
       "nombre": "Plumillas (limpiaparabrisas)",
-      "path": "/carros/carroceria-y-climatizacion/carroceria/plumillas-limpiaparabrisas",
+      "path": "/carros/carroceria-y-climatizacion/carroceria/plumillas--limpiaparabrisas-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -3900,7 +3900,7 @@
     },
     {
       "nombre": "Lavaparabrisas (bombas y depósitos)",
-      "path": "/carros/carroceria-y-climatizacion/carroceria/lavaparabrisas-bombas-y-depositos",
+      "path": "/carros/carroceria-y-climatizacion/carroceria/lavaparabrisas--bombas-y-depositos-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -3968,7 +3968,7 @@
     },
     {
       "nombre": "Interior (repuestos)",
-      "path": "/carros/carroceria-y-climatizacion/interior-repuestos",
+      "path": "/carros/carroceria-y-climatizacion/interior--repuestos-",
       "seccion": "Carros",
       "nivel": "sub",
       "compatibilidad": "estricta",
@@ -3981,7 +3981,7 @@
     },
     {
       "nombre": "Manijas y chapas interiores",
-      "path": "/carros/carroceria-y-climatizacion/interior-repuestos/manijas-y-chapas-interiores",
+      "path": "/carros/carroceria-y-climatizacion/interior--repuestos-/manijas-y-chapas-interiores",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -3995,7 +3995,7 @@
     },
     {
       "nombre": "Paneles de puerta",
-      "path": "/carros/carroceria-y-climatizacion/interior-repuestos/paneles-de-puerta",
+      "path": "/carros/carroceria-y-climatizacion/interior--repuestos-/paneles-de-puerta",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -4009,7 +4009,7 @@
     },
     {
       "nombre": "Tableros y consolas",
-      "path": "/carros/carroceria-y-climatizacion/interior-repuestos/tableros-y-consolas",
+      "path": "/carros/carroceria-y-climatizacion/interior--repuestos-/tableros-y-consolas",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -4024,7 +4024,7 @@
     },
     {
       "nombre": "Guanteras",
-      "path": "/carros/carroceria-y-climatizacion/interior-repuestos/guanteras",
+      "path": "/carros/carroceria-y-climatizacion/interior--repuestos-/guanteras",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -4037,7 +4037,7 @@
     },
     {
       "nombre": "Palancas de cambios y pomos",
-      "path": "/carros/carroceria-y-climatizacion/interior-repuestos/palancas-de-cambios-y-pomos",
+      "path": "/carros/carroceria-y-climatizacion/interior--repuestos-/palancas-de-cambios-y-pomos",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -4052,7 +4052,7 @@
     },
     {
       "nombre": "Palancas de freno de mano",
-      "path": "/carros/carroceria-y-climatizacion/interior-repuestos/palancas-de-freno-de-mano",
+      "path": "/carros/carroceria-y-climatizacion/interior--repuestos-/palancas-de-freno-de-mano",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -4066,7 +4066,7 @@
     },
     {
       "nombre": "Pedales",
-      "path": "/carros/carroceria-y-climatizacion/interior-repuestos/pedales",
+      "path": "/carros/carroceria-y-climatizacion/interior--repuestos-/pedales",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -4081,7 +4081,7 @@
     },
     {
       "nombre": "Sillas y tapizados",
-      "path": "/carros/carroceria-y-climatizacion/interior-repuestos/sillas-y-tapizados",
+      "path": "/carros/carroceria-y-climatizacion/interior--repuestos-/sillas-y-tapizados",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -4095,7 +4095,7 @@
     },
     {
       "nombre": "Cinturones de seguridad",
-      "path": "/carros/carroceria-y-climatizacion/interior-repuestos/cinturones-de-seguridad",
+      "path": "/carros/carroceria-y-climatizacion/interior--repuestos-/cinturones-de-seguridad",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -4109,7 +4109,7 @@
     },
     {
       "nombre": "Airbags y módulos",
-      "path": "/carros/carroceria-y-climatizacion/interior-repuestos/airbags-y-modulos",
+      "path": "/carros/carroceria-y-climatizacion/interior--repuestos-/airbags-y-modulos",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -4125,7 +4125,7 @@
     },
     {
       "nombre": "Espejos retrovisores interiores",
-      "path": "/carros/carroceria-y-climatizacion/interior-repuestos/espejos-retrovisores-interiores",
+      "path": "/carros/carroceria-y-climatizacion/interior--repuestos-/espejos-retrovisores-interiores",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -4139,7 +4139,7 @@
     },
     {
       "nombre": "Parasoles",
-      "path": "/carros/carroceria-y-climatizacion/interior-repuestos/parasoles",
+      "path": "/carros/carroceria-y-climatizacion/interior--repuestos-/parasoles",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -4153,7 +4153,7 @@
     },
     {
       "nombre": "Cielorrasos",
-      "path": "/carros/carroceria-y-climatizacion/interior-repuestos/cielorrasos",
+      "path": "/carros/carroceria-y-climatizacion/interior--repuestos-/cielorrasos",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -4167,7 +4167,7 @@
     },
     {
       "nombre": "Tomas 12V y encendedores",
-      "path": "/carros/carroceria-y-climatizacion/interior-repuestos/tomas-12v-y-encendedores",
+      "path": "/carros/carroceria-y-climatizacion/interior--repuestos-/tomas-12v-y-encendedores",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -4181,7 +4181,7 @@
     },
     {
       "nombre": "Manivelas de ventana",
-      "path": "/carros/carroceria-y-climatizacion/interior-repuestos/manivelas-de-ventana",
+      "path": "/carros/carroceria-y-climatizacion/interior--repuestos-/manivelas-de-ventana",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -4246,7 +4246,7 @@
     },
     {
       "nombre": "Blowers (ventiladores de AC)",
-      "path": "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/blowers-ventiladores-de-ac",
+      "path": "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/blowers--ventiladores-de-ac-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -4456,7 +4456,7 @@
     },
     {
       "nombre": "Sensores de presión de llantas (TPMS)",
-      "path": "/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/sensores-de-presion-de-llantas-tpms",
+      "path": "/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/sensores-de-presion-de-llantas--tpms-",
       "seccion": "Carros",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -4828,7 +4828,7 @@
     },
     {
       "nombre": "Neumáticos (tripas)",
-      "path": "/motos/llantas-y-rines/accesorios-de-rueda/neumaticos-tripas",
+      "path": "/motos/llantas-y-rines/accesorios-de-rueda/neumaticos--tripas-",
       "seccion": "Motos",
       "nivel": "hoja",
       "compatibilidad": "ajuste",
@@ -4926,7 +4926,7 @@
     },
     {
       "nombre": "Aceite de transmisión (caja)",
-      "path": "/motos/lubricantes-y-mantenimiento/aceite-de-transmision-caja",
+      "path": "/motos/lubricantes-y-mantenimiento/aceite-de-transmision--caja-",
       "seccion": "Motos",
       "nivel": "hoja",
       "compatibilidad": "ajuste",
@@ -5277,7 +5277,7 @@
     },
     {
       "nombre": "Repartición (distribución)",
-      "path": "/motos/motor-y-transmision/reparticion-distribucion",
+      "path": "/motos/motor-y-transmision/reparticion--distribucion-",
       "seccion": "Motos",
       "nivel": "sub",
       "compatibilidad": "estricta",
@@ -5290,7 +5290,7 @@
     },
     {
       "nombre": "Cadenillas (cadenas de repartición)",
-      "path": "/motos/motor-y-transmision/reparticion-distribucion/cadenillas-cadenas-de-reparticion",
+      "path": "/motos/motor-y-transmision/reparticion--distribucion-/cadenillas--cadenas-de-reparticion-",
       "seccion": "Motos",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -5305,7 +5305,7 @@
     },
     {
       "nombre": "Tensores y guías de cadenilla",
-      "path": "/motos/motor-y-transmision/reparticion-distribucion/tensores-y-guias-de-cadenilla",
+      "path": "/motos/motor-y-transmision/reparticion--distribucion-/tensores-y-guias-de-cadenilla",
       "seccion": "Motos",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -5319,7 +5319,7 @@
     },
     {
       "nombre": "Kits de cadenilla",
-      "path": "/motos/motor-y-transmision/reparticion-distribucion/kits-de-cadenilla",
+      "path": "/motos/motor-y-transmision/reparticion--distribucion-/kits-de-cadenilla",
       "seccion": "Motos",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -5560,7 +5560,7 @@
     },
     {
       "nombre": "Catalinas (sprocket trasero)",
-      "path": "/motos/motor-y-transmision/clutch-y-transmision/catalinas-sprocket-trasero",
+      "path": "/motos/motor-y-transmision/clutch-y-transmision/catalinas--sprocket-trasero-",
       "seccion": "Motos",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -5605,7 +5605,7 @@
     },
     {
       "nombre": "Correas de transmisión (scooter)",
-      "path": "/motos/motor-y-transmision/clutch-y-transmision/correas-de-transmision-scooter",
+      "path": "/motos/motor-y-transmision/clutch-y-transmision/correas-de-transmision--scooter-",
       "seccion": "Motos",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -5712,7 +5712,7 @@
     },
     {
       "nombre": "Pedales de arranque (crank)",
-      "path": "/motos/motor-y-transmision/arranque/pedales-de-arranque-crank",
+      "path": "/motos/motor-y-transmision/arranque/pedales-de-arranque--crank-",
       "seccion": "Motos",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -5729,7 +5729,7 @@
     },
     {
       "nombre": "Automáticos (relés) de arranque",
-      "path": "/motos/motor-y-transmision/arranque/automaticos-reles-de-arranque",
+      "path": "/motos/motor-y-transmision/arranque/automaticos--reles--de-arranque",
       "seccion": "Motos",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -5770,7 +5770,7 @@
     },
     {
       "nombre": "Mofles (silenciadores)",
-      "path": "/motos/motor-y-transmision/escape/mofles-silenciadores",
+      "path": "/motos/motor-y-transmision/escape/mofles--silenciadores-",
       "seccion": "Motos",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -5873,7 +5873,7 @@
     },
     {
       "nombre": "Guayas de choke (ahogador)",
-      "path": "/motos/motor-y-transmision/guayas-y-cables/guayas-de-choke-ahogador",
+      "path": "/motos/motor-y-transmision/guayas-y-cables/guayas-de-choke--ahogador-",
       "seccion": "Motos",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -6016,7 +6016,7 @@
     },
     {
       "nombre": "Mordazas (calipers)",
-      "path": "/motos/frenos/mordazas-calipers",
+      "path": "/motos/frenos/mordazas--calipers-",
       "seccion": "Motos",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -6208,7 +6208,7 @@
     },
     {
       "nombre": "Reguladores (rectificadores)",
-      "path": "/motos/electrico-y-electronico/reguladores-rectificadores",
+      "path": "/motos/electrico-y-electronico/reguladores--rectificadores-",
       "seccion": "Motos",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -6222,7 +6222,7 @@
     },
     {
       "nombre": "CDI (módulos de encendido)",
-      "path": "/motos/electrico-y-electronico/cdi-modulos-de-encendido",
+      "path": "/motos/electrico-y-electronico/cdi--modulos-de-encendido-",
       "seccion": "Motos",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -6252,7 +6252,7 @@
     },
     {
       "nombre": "Estatores (platos de bobinas)",
-      "path": "/motos/electrico-y-electronico/estatores-platos-de-bobinas",
+      "path": "/motos/electrico-y-electronico/estatores--platos-de-bobinas-",
       "seccion": "Motos",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -6576,7 +6576,7 @@
     },
     {
       "nombre": "Defensas (mataperros)",
-      "path": "/motos/accesorios/defensas-mataperros",
+      "path": "/motos/accesorios/defensas--mataperros-",
       "seccion": "Motos",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -6611,7 +6611,7 @@
     },
     {
       "nombre": "Pijamas (cubremotos)",
-      "path": "/motos/accesorios/pijamas-cubremotos",
+      "path": "/motos/accesorios/pijamas--cubremotos-",
       "seccion": "Motos",
       "nivel": "hoja",
       "compatibilidad": "ajuste",
@@ -6627,7 +6627,7 @@
     },
     {
       "nombre": "Cúpulas (parabrisas) y soportes",
-      "path": "/motos/accesorios/cupulas-parabrisas-y-soportes",
+      "path": "/motos/accesorios/cupulas--parabrisas--y-soportes",
       "seccion": "Motos",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -6872,7 +6872,7 @@
     },
     {
       "nombre": "Protecciones (rodilleras, coderas)",
-      "path": "/motos/ropa/protecciones-rodilleras-coderas",
+      "path": "/motos/ropa/protecciones--rodilleras-coderas-",
       "seccion": "Motos",
       "nivel": "hoja",
       "compatibilidad": "universal",
@@ -7134,7 +7134,7 @@
     },
     {
       "nombre": "Barras telescópicas (botellas)",
-      "path": "/motos/suspension-y-direccion/barras-telescopicas-botellas",
+      "path": "/motos/suspension-y-direccion/barras-telescopicas--botellas-",
       "seccion": "Motos",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -7149,7 +7149,7 @@
     },
     {
       "nombre": "Kits de barras (retenedores y guardapolvos)",
-      "path": "/motos/suspension-y-direccion/kits-de-barras-retenedores-y-guardapolvos",
+      "path": "/motos/suspension-y-direccion/kits-de-barras--retenedores-y-guardapolvos-",
       "seccion": "Motos",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -7182,7 +7182,7 @@
     },
     {
       "nombre": "Tijeras (basculantes)",
-      "path": "/motos/suspension-y-direccion/tijeras-basculantes",
+      "path": "/motos/suspension-y-direccion/tijeras--basculantes-",
       "seccion": "Motos",
       "nivel": "hoja",
       "compatibilidad": "estricta",
@@ -8056,7 +8056,7 @@
     },
     {
       "nombre": "Pulimentos y compuestos (rubbing)",
-      "path": "/herramientas/cuidado-y-limpieza/pulimentos-y-compuestos-rubbing",
+      "path": "/herramientas/cuidado-y-limpieza/pulimentos-y-compuestos--rubbing-",
       "seccion": "Herramientas",
       "nivel": "hoja",
       "compatibilidad": "universal",

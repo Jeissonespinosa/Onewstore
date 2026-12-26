@@ -696,18 +696,23 @@ const LLAVES_VEH = { 'marca-vehiculo': 'marca', modelo: 'modelo', ano: 'ano', mo
    no conoce, devuelve cero resultados — asi que cada cliente que escoja motor
    veria una pagina vacia donde hoy ve piezas.
 
-   Por eso el codigo esta completo y apagado. Se enciende el mismo dia que se
-   corra, y despues de comprobar que no fallo:
+   ENCENDIDO el 2026-12-26, despues de crear la especificacion: Motor id=194,
+   multi-valor, filtrable, 99 valores, en el grupo Compatibilidad (id 6) del
+   departamento Carros. Comprobado que se hereda hasta las hojas.
+
+   Para rehacerlo en otra cuenta:
 
        vtex login onewstore
        python3 scripts/crear-motor-vtex.py            # el plan
        python3 scripts/crear-motor-vtex.py --ejecutar
+       python3 scripts/plantilla-seller.py            # la plantilla del seller
 
-   Solo carros: crear-motor-vtex.py trabaja sobre el departamento 1. En motos
-   el cilindraje va en el nombre del modelo (Pulsar 160, XTZ 150) y no hay
-   nada que filtrar aparte.
+   Solo carros: crear-motor-vtex.py trabaja sobre el departamento 1, y la
+   plantilla lo confirma — Motor sale en las 289 categorias de carros y en
+   ninguna de las 166 de motos. Alli el cilindraje va en el nombre del modelo
+   (Pulsar 160, XTZ 150) y no hay nada que filtrar aparte.
    --------------------------------------------------------------------------- */
-export const MOTOR_FILTRA = false
+export const MOTOR_FILTRA = true
 
 const pares = (ruta, busca) => {
   const map = String(busca || '').replace(/^\?/, '').split('&')

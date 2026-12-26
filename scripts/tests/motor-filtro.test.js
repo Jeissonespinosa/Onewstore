@@ -35,15 +35,22 @@ global.window = {
 }
 global.CustomEvent = function CustomEvent(tipo, init) { return { type: tipo, ...(init || {}) } }
 
-const cargar = (encendido) => {
+/* `como` null = el archivo tal cual esta hoy; true/false = forzado, para
+   poder probar los dos comportamientos sin depender de en que posicion este
+   el interruptor en este momento. */
+const cargar = (como) => {
   let codigo = src
     .split('\n').filter(l => !l.startsWith('import')).join('\n')
     .replace(/^export (const|function|default) /gm, '$1 ')
     .replace(/^export /gm, '')
-  if (encendido) {
-    const antes = codigo
-    codigo = codigo.replace('const MOTOR_FILTRA = false', 'const MOTOR_FILTRA = true')
-    if (codigo === antes) throw new Error('no encontre el interruptor MOTOR_FILTRA')
+  if (!/const MOTOR_FILTRA = (true|false)/.test(codigo)) {
+    throw new Error('no encontre el interruptor MOTOR_FILTRA en react/vehiculo.js')
+  }
+  if (como !== null) {
+    /* Forzar al valor pedido. Puede quedar igual que estaba, y esta bien:
+       lo que importa es el valor final, no que haya cambiado. */
+    codigo = codigo.replace(/const MOTOR_FILTRA = (true|false)/,
+      'const MOTOR_FILTRA = ' + String(como))
   }
   const caja = {}
   eval(codigo + `
@@ -56,6 +63,7 @@ const cargar = (encendido) => {
   return caja
 }
 
+const real = cargar(null)
 const apagado = cargar(false)
 const encendido = cargar(true)
 
@@ -92,7 +100,8 @@ const BUSCA = '?map=c,c'
 const VEH = { marca: 'Mazda', modelo: 'Mazda 3', ano: '2019', motor: '2.0' }
 
 const sinMotor = apagado.rutaConVehiculo(RUTA, BUSCA, VEH)
-ok(apagado.MOTOR_FILTRA === false, 'MOTOR_FILTRA viene apagado (la especificacion no existe aun en VTEX)')
+ok(typeof real.MOTOR_FILTRA === 'boolean',
+  'el interruptor existe y hoy esta ' + (real.MOTOR_FILTRA ? 'ENCENDIDO' : 'apagado'))
 ok(sinMotor && sinMotor.indexOf('motor') < 0,
   'apagado: la URL NO lleva motor — ' + sinMotor)
 

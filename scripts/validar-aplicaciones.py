@@ -31,7 +31,7 @@ es lo que hace este script, y decidir con el dato delante:
 El storefront, por su lado, ya no se lo traga callado: vehiculoDeRuta()
 devuelve modeloImposible y la pagina lo dice en vez de fingir que filtro.
 """
-import argparse, json, os, subprocess, sys, time, urllib.request
+import argparse, importlib.util, json, os, subprocess, sys, time, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VEHICULOS = os.path.join(ROOT, 'react', 'data', 'vehiculos-colombia.json')
@@ -173,10 +173,25 @@ def cobertura_motor():
     paso, desde = 50, 1
     total = con = 0
     sin_motor_sensibles = []
-    # Categorias donde la pieza SI cambia con el motor: ahi un producto sin
-    # Motor no es "generico", es un producto que se va a ofrecer mal.
-    SENSIBLES = ('aceite', 'bujia', 'bujía', 'correa', 'embrague', 'filtro',
-                 'inyector', 'radiador', 'bomba')
+
+    # QUE PIEZA DEPENDE DEL MOTOR SE DECIDE POR CATEGORIA, NO POR EL NOMBRE.
+    #
+    # La primera version de esto buscaba palabras en el nombre del producto y
+    # se equivocaba en los tres casos que encontro: "Aceite Motul 3000 4T" es
+    # de moto (y motos no tiene el campo), "Bomba de freno" es del sistema de
+    # frenos, y "Filtro de cabina" es el del aire acondicionado. Ninguno
+    # cambia con el motor.
+    #
+    # La lista buena vive en llenar-motor-prueba.py, con el porque de cada
+    # categoria al lado, y se lee de ahi para que no haya dos.
+    spec_ll = importlib.util.spec_from_file_location(
+        'llenar', os.path.join(ROOT, 'scripts', 'llenar-motor-prueba.py'))
+    ll = importlib.util.module_from_spec(spec_ll)
+    spec_ll.loader.exec_module(ll)
+    registro = json.load(open(os.path.join(ROOT, 'catalogo', 'categorias-vtex.json'),
+                              encoding='utf-8'))['categorias']
+    ruta_de_id = {c['id']: ruta for ruta, c in registro.items()}
+    ids_motor = {cid for cid, ruta in ruta_de_id.items() if ruta in ll.CATEGORIAS_MOTOR}
     while True:
         st, ids = call(tk, 'GET',
                        '/api/catalog_system/pvt/products/GetProductAndSkuIds'
@@ -195,9 +210,9 @@ def cobertura_motor():
                 con += 1
             else:
                 st2, prod = call(tk, 'GET', '/api/catalog/pvt/product/%s' % pid)
-                nombre = (prod or {}).get('Name', '') if isinstance(prod, dict) else ''
-                if any(k in nombre.lower() for k in SENSIBLES):
-                    sin_motor_sensibles.append((pid, nombre[:58]))
+                prod = prod if isinstance(prod, dict) else {}
+                if prod.get('CategoryId') in ids_motor:
+                    sin_motor_sensibles.append((pid, prod.get('Name', '')[:58]))
         desde += paso
 
     print('  %d productos, %d con Motor lleno (%.0f%%)'

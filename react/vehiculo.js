@@ -589,6 +589,7 @@ export function rutaDe(route) {
    existio: preferimos no preguntar a preguntar mal.
    ------------------------------------------------------------------ */
 import motorizaciones from './data/motorizaciones.json'
+import categoriasMotor from './data/categorias-motor.json'
 
 /* QUE SE LE MUESTRA AL CLIENTE. Tres niveles de respaldo, y los dos
    primeros se muestran:
@@ -637,6 +638,85 @@ export const nombreMotor = (seccion, marca, modelo, id) => {
 }
 
 /* ---------------------------------------------------------------------------
+   EL ROTULO BONITO Y EL VALOR DEL FILTRO SON DISTINTOS
+
+   "1.4 TFSI · 1395 cc" es lo que el dueño reconoce de su carro y es lo que va
+   en el selector. Como valor de un filtro no sirve: el mismo motor aparece
+   con cinco nombres segun la marca (TSI, TFSI, T-GDi, EcoBoost, Kompressor
+   son todos turbo de gasolina) y serian 99 valores donde deberia haber
+   muchos menos.
+
+   El filtro usa el canonico: cilindraje + aspiracion + combustible.
+
+   ESTA FUNCION ES UN CALCO DE canonico() EN scripts/crear-motor-vtex.py, que
+   es quien crea los valores en VTEX. Si las dos se separan, el filtro apunta
+   a un valor que no existe y la pagina sale vacia — que es peor que no
+   filtrar. scripts/tests/motor-canonico.test.js compara las dos sobre las
+   1.000 y pico motorizaciones del archivo y falla si difieren en una.
+   --------------------------------------------------------------------------- */
+export function motorCanonico(nombre) {
+  const t = String(nombre || '').toLowerCase()
+  if (t.indexOf('eléctrico') >= 0 && t.indexOf('híbrido') < 0) return 'Eléctrico'
+  const d = t.match(/(\d\.\d{1,2})/)
+  if (!d) return null
+  const disp = d[1]
+  if (t.indexOf('enchufable') >= 0 || t.indexOf('phev') >= 0) return disp + ' Híbrido enchufable'
+  if (t.indexOf('híbrido') >= 0 || t.indexOf('hev') >= 0 || t.indexOf('mhev') >= 0) return disp + ' Híbrido'
+  const DIESEL = ['diésel', 'diesel', 'tdi', 'cdi', 'crdi', 'dci', 'd-4d']
+  if (DIESEL.some(k => t.indexOf(k) >= 0)) return disp + ' Diésel'
+  const TURBO = ['turbo', 'tsi', 'tfsi', 'ecoboost', 'kompressor', 'biturbo', 't-gdi']
+  return disp + ' ' + (TURBO.some(k => t.indexOf(k) >= 0) ? 'Turbo gasolina' : 'Gasolina')
+}
+
+/* El canonico del motor guardado, listo para la URL. null si no hay motor, si
+   el modelo no tiene ficha, o si el rotulo no trae cilindraje. */
+export function motorDeFiltro(seccion, marca, modelo, id) {
+  if (!id) return null
+  return motorCanonico(nombreMotor(seccion, marca, modelo, id))
+}
+
+/* ---------------------------------------------------------------------------
+   DONDE SE PUEDE FILTRAR POR MOTOR, QUE NO ES EN TODAS PARTES
+
+   En VTEX un producto SIN valor en una especificacion no es "sirve para
+   todos": queda FUERA del filtro. Medido en /carros con el catalogo de
+   prueba: sin filtrar salen 35 productos, filtrando por Motor=1.2 Gasolina
+   sale 1.
+
+   Asi que aplicar el motor en toda la tienda le esconderia al cliente las
+   pastillas, la carroceria y las llantas en cuanto escogiera su motor —
+   piezas que no declaran motor porque no dependen de el. El filtro se aplica
+   solo donde la pieza cambia con el motor y, por tanto, donde todos los
+   productos lo declaran.
+
+   La lista vive en react/data/categorias-motor.json, en una sola copia que
+   leen tambien los scripts de catalogo.
+   --------------------------------------------------------------------------- */
+export function categoriaUsaMotor(ruta) {
+  const limpia = String(ruta || '').split('?')[0].replace(/\/+$/, '')
+  if (!limpia) return false
+  const cats = categoriasMotor.categorias || {}
+  /* Contra las DOS, y no es por si acaso.
+
+     La clave es la ruta que calcula gen-categorias.py; `url` es la que VTEX
+     publica, y en 87 de 597 categorias no son la misma: VTEX convierte cada
+     parentesis en un guion y no los junta, asi que "Reparticion
+     (distribucion)" sale como reparticion--distribucion-. El navegador ve la
+     url.
+
+     Esto estuvo a punto de colarse: kits-de-reparticion es de las dos
+     categorias mas dependientes del motor que hay, y comparando solo contra
+     la ruta calculada el filtro no se habria aplicado nunca ahi — sin error,
+     sin aviso, simplemente no pasando nada. */
+  const claves = Object.keys(cats)
+  if (claves.indexOf(limpia) >= 0) return true
+  for (let i = 0; i < claves.length; i++) {
+    if ((cats[claves[i]] || {}).url === limpia) return true
+  }
+  return false
+}
+
+/* ---------------------------------------------------------------------------
    EL VEHICULO QUE VIENE EN LA URL
 
    Cris navega poniendo el vehiculo como filtro en la ruta:
@@ -648,7 +728,49 @@ export const nombreMotor = (seccion, marca, modelo, id) => {
    depender de lo que haya en el almacenamiento, que es lo que permite darse
    cuenta de que el cliente esta viendo un carro distinto al suyo.
    --------------------------------------------------------------------------- */
-const LLAVES_VEH = { 'marca-vehiculo': 'marca', modelo: 'modelo', ano: 'ano' }
+const LLAVES_VEH = { 'marca-vehiculo': 'marca', modelo: 'modelo', ano: 'ano', motor: 'motor' }
+
+/* ---------------------------------------------------------------------------
+   EL INTERRUPTOR DEL MOTOR
+
+   Meter `motor` en la URL antes de que la especificacion exista en VTEX no
+   deja el filtro "casi listo": lo rompe. VTEX no ignora una clave de map que
+   no conoce, devuelve cero resultados — asi que cada cliente que escoja motor
+   veria una pagina vacia donde hoy ve piezas.
+
+   LA ESPECIFICACION YA EXISTE (2026-12-26): Motor id=194, multi-valor,
+   filtrable, 99 valores, grupo Compatibilidad (id 6) del departamento
+   Carros, heredada hasta las hojas. Los 99 valores que motorCanonico()
+   produce estan los 99 en VTEX: cero faltan, cero sobran.
+
+   ENCENDIDO el 2026-12-26, pero NO en toda la tienda: solo en las
+   categorias de react/data/categorias-motor.json, via categoriaUsaMotor().
+   Aplicarlo en todas seria destructivo, y esta medido — ver el comentario de
+   esa funcion.
+
+   Los 7 productos de esas categorias declaran Motor. Comprobado contra el
+   buscador: en filtros-de-aceite, filtrar por el motor correcto deja el
+   producto y por el equivocado lo quita, que es justo lo que tiene que
+   pasar.
+
+   Antes de añadir una categoria a esa lista, comprobar que TODOS sus
+   productos tienen el campo lleno:
+
+       python3 scripts/validar-aplicaciones.py --motor
+
+   Para rehacerlo en otra cuenta:
+
+       vtex login onewstore
+       python3 scripts/crear-motor-vtex.py            # el plan
+       python3 scripts/crear-motor-vtex.py --ejecutar
+       python3 scripts/plantilla-seller.py            # la plantilla del seller
+
+   Solo carros: crear-motor-vtex.py trabaja sobre el departamento 1, y la
+   plantilla lo confirma — Motor sale en las 289 categorias de carros y en
+   ninguna de las 166 de motos. Alli el cilindraje va en el nombre del modelo
+   (Pulsar 160, XTZ 150) y no hay nada que filtrar aparte.
+   --------------------------------------------------------------------------- */
+export const MOTOR_FILTRA = true
 
 const pares = (ruta, busca) => {
   const map = String(busca || '').replace(/^\?/, '').split('&')
@@ -679,7 +801,30 @@ export function vehiculoDeRuta(ruta, busca, base) {
   const marca = nombreReal(marcas, crudo.marca)
   if (!marca) return null
   const modelo = crudo.modelo ? nombreReal(Object.keys(base[marca] || {}), crudo.modelo) : null
-  return { marca, modelo, ano: crudo.ano || null }
+  /* NO ES LO MISMO "sin modelo" QUE "un modelo que esa marca nunca hizo".
+
+     La URL /logan/chevrolet?map=modelo,marca-vehiculo es un carro que no
+     existe, y llega sola: VTEX guarda la compatibilidad como tres listas
+     sueltas, no como combinaciones, asi que un repuesto etiquetado
+     Chevrolet+Renault / Aveo+Logan tambien responde a "Chevrolet Logan". En
+     los 45 productos de prueba hay 5 asi, con 31 pares fantasma entre todos.
+
+     Hasta ahora esto se tragaba en silencio —el modelo salia null y la
+     pagina decia "Para tu Chevrolet"— y el cliente se llevaba una pieza de
+     otro carro. Marcarlo es lo unico que se puede hacer desde el
+     storefront; arreglarlo de raiz es del catalogo, y lo audita
+     scripts/validar-aplicaciones.py. */
+  const modeloImposible = !!(crudo.modelo && !modelo)
+  return {
+    marca,
+    modelo,
+    ano: crudo.ano || null,
+    motor: crudo.motor || null,
+    modeloImposible,
+    /* El segmento tal cual venia, para poder nombrar el carro que no existe:
+       sin esto el aviso diria "ese modelo" y nadie sabria cual. */
+    modeloCrudo: crudo.modelo || null,
+  }
 }
 
 /* La misma pagina con otro vehiculo, o sin ninguno. Conserva la categoria y
@@ -697,6 +842,14 @@ export function rutaConVehiculo(ruta, busca, veh) {
       .forEach(ma => otros.push(['marca-vehiculo', slug(ma)]))
     if (veh.modelo) otros.push(['modelo', slug(veh.modelo)])
     if (veh.ano) otros.push(['ano', String(veh.ano)])
+    /* El motor va de ultimo porque es el mas fino, y solo donde la pieza
+       cambia con el. La categoria se reconstruye con los segmentos de tipo
+       'c', que son los de la ruta de catalogo; los demas son filtros. */
+    const categoria = '/' + ps.filter(([t]) => t === 'c').map(x => x[1]).join('/')
+    if (MOTOR_FILTRA && veh.motor && categoriaUsaMotor(categoria)) {
+      const canon = motorDeFiltro('carros', veh.marca, veh.modelo, veh.motor)
+      if (canon) otros.push(['motor', slug(canon)])
+    }
   }
   if (!otros.length) return null
   return '/' + otros.map(p => p[1]).join('/') + '?map=' + otros.map(p => p[0]).join(',')

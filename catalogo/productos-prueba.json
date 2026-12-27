@@ -146,6 +146,11 @@
           "2016",
           "2017",
           "2018"
+        ],
+        "Motor": [
+          "1.4 Gasolina",
+          "1.5 Gasolina",
+          "1.6 Gasolina"
         ]
       }
     },
@@ -489,6 +494,11 @@
           "2016",
           "2017",
           "2018"
+        ],
+        "Motor": [
+          "1.4 Gasolina",
+          "1.5 Gasolina",
+          "1.6 Gasolina"
         ]
       }
     },
@@ -524,6 +534,10 @@
           "2020",
           "2021",
           "2022"
+        ],
+        "Motor": [
+          "1.6 Gasolina",
+          "2.0 Gasolina"
         ]
       }
     },
@@ -555,6 +569,12 @@
           "2020",
           "2021",
           "2022"
+        ],
+        "Motor": [
+          "1.6 Gasolina",
+          "2.0 Gasolina",
+          "2.0 Híbrido",
+          "2.5 Gasolina"
         ]
       }
     },
@@ -592,6 +612,9 @@
           "2019",
           "2020",
           "2021"
+        ],
+        "Motor": [
+          "1.2 Gasolina"
         ]
       }
     },
@@ -808,6 +831,9 @@
           "2018",
           "2019",
           "2020"
+        ],
+        "Motor": [
+          "1.6 Gasolina"
         ]
       }
     },
@@ -856,6 +882,16 @@
           "2020",
           "2021",
           "2022"
+        ],
+        "Motor": [
+          "1.5 Turbo gasolina",
+          "1.6 Gasolina",
+          "1.6 Turbo gasolina",
+          "2.0 Gasolina",
+          "2.0 Híbrido",
+          "2.0 Turbo gasolina",
+          "2.5 Gasolina",
+          "3.0 Turbo gasolina"
         ]
       }
     },

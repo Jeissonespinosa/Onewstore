@@ -122,6 +122,7 @@ def main():
     tk = token()
 
     creados = reusados = 0
+    actualizados = set()
     cache_specs, avisos_todos = {}, []
     for p in fuente:
         cat = categorias.get(p['ruta'])
@@ -143,7 +144,36 @@ def main():
                 break
         if pid:
             reusados += 1
-            print('   existe  %-14s %s' % (p['ref'], p['nombre'][:52]))
+            # IDEMPOTENTE TAMBIEN EN LOS DATOS, NO SOLO EN LA EXISTENCIA.
+            #
+            # Antes aqui se hacia `continue` y ya. Eso convertia el JSON en
+            # papel mojado: editabas una especificacion, volvias a correr el
+            # script, decia "existe" y en VTEX seguia lo de antes. Se noto al
+            # añadir Motor a siete productos y ver que no llegaba ninguno.
+            #
+            # Ahora se compara con lo que hay y se mandan solo las que
+            # cambiaron, que son pocas y asi no se castiga a la API con 270
+            # escrituras cada vez.
+            todas = dict(p.get('specs') or {})
+            todas.update(p.get('compat') or {})
+            todas, avisos = depurar(todas, specs_de_categoria(tk, cat['id'], cache_specs), p['ref'])
+            avisos_todos.extend(avisos)
+            st2, actuales = call(tk, 'GET',
+                                 '/api/catalog_system/pvt/products/%d/specification' % pid)
+            hoy = {}
+            if st2 == 200 and isinstance(actuales, list):
+                hoy = {x.get('Name'): sorted(x.get('Value') or []) for x in actuales}
+            cambian = {n: v for n, v in todas.items() if hoy.get(n) != sorted(v)}
+            for nombre, valores in cambian.items():
+                if args.ejecutar:
+                    call(tk, 'POST', '/api/catalog_system/pvt/products/%d/specification' % pid,
+                         [{'Value': valores, 'Name': nombre}])
+                    time.sleep(0.15)
+                actualizados.add(p['ref'])
+            print('   existe  %-14s %s%s'
+                  % (p['ref'], p['nombre'][:52],
+                     ('   -> %s%s' % ('' if args.ejecutar else '[plan] ',
+                                      ', '.join(sorted(cambian)))) if cambian else ''))
             continue
         if not args.ejecutar:
             todas = dict(p.get('specs') or {})
@@ -209,8 +239,11 @@ def main():
         print('   creado  %-14s id=%-4s %-46s %d specs'
               % (p['ref'], pid, p['nombre'][:46], len(todas)))
 
-    print('\n  %s: %d productos, %d ya existian'
-          % ('EJECUTADO' if args.ejecutar else 'PLAN (no se creo nada)', creados, reusados))
+    print('\n  %s: %d productos, %d ya existian%s'
+          % ('EJECUTADO' if args.ejecutar else 'PLAN (no se creo nada)', creados, reusados,
+             (', %d con especificaciones %s' %
+              (len(actualizados), 'actualizadas' if args.ejecutar else 'por actualizar'))
+             if actualizados else ''))
     if avisos_todos:
         print('\n  ESPECIFICACIONES DESCARTADAS (el producto quedaria invisible en ese filtro):')
         for a in avisos_todos:

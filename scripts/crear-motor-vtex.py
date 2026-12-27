@@ -127,11 +127,22 @@ def main():
         fid = ya[NOMBRE]
         print('   existe  %s id=%s' % (NOMBRE, fid))
     else:
+        # EL GRUPO SE PREGUNTA EN SU PROPIO ENDPOINT.
+        #
+        # Este script no funciono nunca por esto. Buscaba FieldGroupName
+        # dentro de listTreeByCategoryId, y ese endpoint NO devuelve el
+        # grupo: cada entrada trae Name, CategoryId, FieldId, IsActive y
+        # IsStockKeepingUnit, nada mas. Asi que el grupo salia None siempre,
+        # intentaba crear "Compatibilidad" —que ya existia, id 6— y VTEX lo
+        # rechazaba: "You cannot create more than one group with the same
+        # Name on category tree".
         grupo = None
-        for f in (ex or []):
-            if f.get('FieldGroupName') == 'Compatibilidad':
-                grupo = f.get('FieldGroupId')
-                break
+        st, gs = call(tk, 'GET', '/api/catalog_system/pvt/specification/groupbycategory/%d' % CARROS)
+        if st == 200:
+            for g in (gs or []):
+                if g.get('Name') == 'Compatibilidad':
+                    grupo = g.get('Id')
+                    break
         if grupo is None:
             st, g = call(tk, 'POST', '/api/catalog/pvt/specificationgroup',
                          {'CategoryId': CARROS, 'Name': 'Compatibilidad', 'Position': 1})

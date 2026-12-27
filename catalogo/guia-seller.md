@@ -22,6 +22,7 @@ No da error al publicar. Nadie se entera hasta que un cliente no lo encuentra.
 | **Nombre** | Con la medida o el dato clave adentro: *"Llanta Michelin Energy XM2+ 185/65R15"* |
 | **Referencia** | El código del fabricante |
 | **Marca vehículo · Modelo · Año** | La compatibilidad. Sin esto el buscador por vehículo no lo encuentra nunca |
+| **Motor** | Solo carros, y solo si la pieza depende del motor. Opcional, pero ver abajo |
 | **Las especificaciones de su categoría** | Ver `plantilla-seller.csv` |
 
 ## Cómo llenar la compatibilidad
@@ -38,6 +39,31 @@ Año:             2010 … 2024
 **El nombre del modelo tiene que ser exacto al de la lista.** No vale escribir
 "Frontier" si en la lista dice "Frontier NP300": el producto terminaría
 asociado a otro vehículo. En la plantilla van todos los valores admitidos.
+
+### El cuarto campo: Motor
+
+Desde diciembre de 2026 hay un cuarto campo de compatibilidad, **Motor**, en
+las 289 categorías de carros (en motos no: ahí el cilindraje ya va en el
+nombre del modelo). Es de selección múltiple como los otros tres.
+
+Los valores son cilindraje + aspiración + combustible, no el nombre comercial
+del fabricante:
+
+```
+2.0 Gasolina          2.0 Turbo gasolina     2.0 Diésel
+1.5 Híbrido           1.5 Híbrido enchufable  Eléctrico
+```
+
+El "1.4 TSI" de Volkswagen, el "1.4 TFSI" de Audi y el "1.4 T-GDi" de Hyundai
+son todos **1.4 Turbo gasolina**. Así el cliente que escoge su motor en la
+tienda cae en el mismo valor sin importar cómo lo llame su marca.
+
+**Es opcional, pero ojo con lo que significa dejarlo vacío.** Un producto sin
+Motor aparece para cualquier motorización de ese modelo. Para unas pastillas
+de freno suele estar bien. Para un filtro de aceite, una correa de repartición
+o unas bujías **no**: el mismo Mazda 3 monta piezas distintas según sea 2.0 o
+2.5, y un producto sin Motor se le ofrece a los dos. Si tu pieza cambia con el
+motor, llénalo.
 
 ### El mismo carro con dos insignias
 

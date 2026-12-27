@@ -12,6 +12,7 @@ const src = fs.readFileSync('react/vehiculo.js', 'utf8')
 /* vehiculo.js importa la tabla de motorizaciones; el eval de abajo quita los
    imports, asi que se le entrega a mano. */
 const motorizaciones = JSON.parse(fs.readFileSync('react/data/motorizaciones.json', 'utf8'))
+const categoriasMotor = JSON.parse(fs.readFileSync('react/data/categorias-motor.json', 'utf8'))
 
 /* localStorage de mentira, y un window que solo sirve para no reventar. */
 const almacen = {}
@@ -348,8 +349,16 @@ console.log('\n=== el carro que viene en la URL ===')
    carro distinto al guardado. Sale de la ruta, no del almacenamiento. */
 const U = '/carros/frenos/2021/corolla/toyota'
 const Q = '?map=c,c,ano,modelo,marca-vehiculo'
+/* Desde que el motor entra en la URL y el carro imposible se marca, la forma
+   trae tres campos mas. Se dejan en la comparacion a proposito, para que
+   cualquiera que vuelva a cambiarla tenga que pasar por aqui:
+     motor           el canonico que filtra, null si no venia
+     modeloImposible marca + modelo que nunca fueron el mismo carro
+     modeloCrudo     el segmento tal cual, para poder nombrarlo en el aviso */
 prueba('lee marca, modelo y año de la ruta',
-  vehiculoDeRuta(U, Q, base.carros), { marca: 'Toyota', modelo: 'Corolla', ano: '2021' })
+  vehiculoDeRuta(U, Q, base.carros),
+  { marca: 'Toyota', modelo: 'Corolla', ano: '2021',
+    motor: null, modeloImposible: false, modeloCrudo: 'corolla' })
 prueba('devuelve el nombre de la base, no el slug',
   vehiculoDeRuta('/carros/frenos/mazda-3/mazda', '?map=c,c,modelo,marca-vehiculo',
     base.carros).modelo, 'Mazda 3')

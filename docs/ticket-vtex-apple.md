@@ -1,21 +1,44 @@
-# Ticket a soporte de VTEX — Sign in with Apple
+# Tickets a soporte de VTEX — login con Google y Apple
 
-> **Ticket #1498298 — CERRADO. Soporte contestó el 21/12/2026 y el ticket se
-> autocerró el 23/12 por falta de interacción.** El plazo de 72 h para
-> reabrirlo ya venció: lo que quede pendiente necesita ticket nuevo citando
-> el 1498298.
->
-> Enviado el 18/12/2026 desde el Copilot del Admin.
-> `https://support.vtex.com/hc/es-mx/requests/1498298`
->
-> **La respuesta está recogida en `login-google-apple.md`.** Resumen: Apple
-> existe en beta cerrada y soporte la habilita si aceptamos las condiciones.
->
-> **Lo que quedó sin responder:** las dos preguntas de Google —si basta con
-> configurarlo en el Admin para el ámbito de la tienda, y qué URI de
-> redirección declarar en Google Cloud Console—. El mensaje de soporte
-> seguía con el tema del proveedor OAuth y ahí se cortó. Eso es lo que hay
-> que volver a preguntar.
+## #1499806 — ABIERTO (27/12/2026)
+
+`https://support.vtex.com/hc/es-mx/requests/1499806`
+Desde el Admin: `https://onewstore.myvtex.com/admin/app/support-center/1499806`
+
+Cita el 1498298 y pide **solo cuatro confirmaciones por escrito. NO pide la
+habilitación de Apple**, a propósito: antes hay que decidir dos cosas de
+negocio que planteó soporte —el cliente partido por «Ocultar mi correo» y
+los correos transaccionales que pueden no llegar a las direcciones de
+reenvío—.
+
+1. Por qué el endpoint de proveedores devuelve `["Google"]` sin parámetros y
+   `[]` con `?scope=onewstore&accountName=onewstore`, y qué falta exactamente
+   para que Google salga en el ámbito de la tienda.
+2. Que confirmen **por escrito** que la URI de redirección de Google es
+   `vtexid.vtex.com.br/VtexIdAuthSiteKnockout/ReceiveAuthorizationCode.ashx`
+   y que `/api/vtexid/pub/authentication/oauth/authorizationcode` es solo de
+   Apple. Se declara una vez en Google Cloud Console y si está mal el login
+   no funciona.
+3. Si hay que dar de alta `repuestox-shop.com` en VTEX **antes** de crear las
+   credenciales, o si da igual el orden. La documentación no lo dice.
+4. Cuál es el procedimiento formal para aceptar las condiciones de la beta de
+   Apple, para cuando se decida. Solo el procedimiento.
+
+Sin adjuntos: el Client ID y el secreto de Google todavía no están guardados,
+justamente para no declarar la URI equivocada antes de que la confirmen.
+
+## #1498298 — CERRADO
+
+Soporte contestó el 21/12/2026 y el ticket se autocerró el 23/12 por falta de
+interacción; el plazo de 72 h para reabrirlo venció. **La respuesta está
+recogida en `login-google-apple.md`**: Apple existe en beta cerrada y soporte
+la habilita si aceptamos las condiciones, la Return URL va en nuestro dominio,
+y «Ocultar mi correo» parte el historial del cliente.
+
+Enviado el 18/12/2026 desde el Copilot del Admin.
+`https://support.vtex.com/hc/es-mx/requests/1498298`
+
+---
 
 Producto/módulo sugerido: **VTEX ID / Autenticación**.
 

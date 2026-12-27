@@ -47,17 +47,21 @@ Es trabajo de admin, no de repositorio.
 1. **Credenciales en Google.** En Google Cloud Console, crear un proyecto
    (o usar el de la empresa) y dentro unas credenciales de tipo *OAuth
    client ID* para aplicación web. Lo que hay que declarar, **pendiente de
-   que soporte lo confirme en el ticket #1498298**:
+   confirmación escrita de soporte**:
 
    - URI de redirección autorizada:
      `https://vtexid.vtex.com.br/VtexIdAuthSiteKnockout/ReceiveAuthorizationCode.ashx`
-     — es una URL de VTEX, **no un dominio nuestro**. Era la duda que
-     teníamos y la respuesta cambia el planteamiento: la redirección no
-     pasa por la tienda.
-   - Orígenes JavaScript autorizados: el dominio de la tienda y
-     `https://onewstore.myvtex.com`.
-   - Dominios autorizados: el dominio de la tienda sin `www`, y
-     `vtex.com.br`.
+     — es una URL de VTEX, **no un dominio nuestro**. La redirección de
+     Google no pasa por la tienda; la de Apple sí, y por eso son distintas.
+   - Orígenes JavaScript autorizados: las direcciones exactas del sitio.
+   - Dominios autorizados (pantalla de consentimiento): el dominio de la
+     tienda sin `www`, y `vtex.com.br`.
+
+   **Sobre el orden con el dominio, la documentación no dice nada.** No fija
+   un orden obligatorio ni aclara si hay que rehacer las credenciales si el
+   dominio cambia después. Lo prudente —y es una inferencia, no una
+   indicación documentada— es dar de alta `repuestox-shop.com` en VTEX
+   antes de declararlo en Google o en Apple. Preguntado en el ticket.
 2. **Pegarlas en VTEX.** La ruta buena es **avatar → Configuración de la
    cuenta → Autenticación → pestaña Tienda virtual**: ahí van el Client ID,
    el secreto y el toggle de activación. (Antes este documento decía
@@ -118,13 +122,17 @@ pero todavía no dado de alta en VTEX (ver `specs/012-login-social`), así que
 **el orden es: dominio en producción primero, credenciales de Apple
 después.** Hacerlo al revés obliga a rehacer el Service ID.
 
-> **Ojo, esto no cuadra con lo otro.** Para Google, el Copilot dijo antes que
-> la URI de redirección era `https://vtexid.vtex.com.br/
-> VtexIdAuthSiteKnockout/ReceiveAuthorizationCode.ashx`, una URL de VTEX. Para
-> Apple, soporte dice que va en nuestro dominio y con otra ruta. Pueden ser
-> dos flujos distintos y ser las dos ciertas, pero **ninguna está confirmada
-> por un humano de VTEX para Google**, así que no se declara nada en Google
-> Cloud Console hasta preguntarlo otra vez.
+> **La contradicción aparente, resuelta: son dos flujos distintos.**
+> Preguntado de nuevo el 27/12, el Copilot revisó las dos guías y separó las
+> rutas: la de `vtexid.vtex.com.br/VtexIdAuthSiteKnockout/
+> ReceiveAuthorizationCode.ashx` es la de **Google**, y
+> `/api/vtexid/pub/authentication/oauth/authorizationcode` aparece en la
+> documentación **solo para Apple**. Encaja con que Google pase por la
+> página de VTEX y Apple exija dominio propio.
+>
+> Aun así sigue siendo lectura de documentación, no confirmación de un
+> humano de VTEX, y es un dato que se declara una vez y rompe el login si
+> está mal. Está preguntado por escrito en el ticket nuevo.
 
 ### «Ocultar mi correo» parte el historial del cliente
 

@@ -1,31 +1,21 @@
 # Ticket a soporte de VTEX — Sign in with Apple
 
-> **Enviado el 2026-12-18. Ticket #1498298.**
+> **Ticket #1498298 — CERRADO. Soporte contestó el 21/12/2026 y el ticket se
+> autocerró el 23/12 por falta de interacción.** El plazo de 72 h para
+> reabrirlo ya venció: lo que quede pendiente necesita ticket nuevo citando
+> el 1498298.
+>
+> Enviado el 18/12/2026 desde el Copilot del Admin.
 > `https://support.vtex.com/hc/es-mx/requests/1498298`
-> También desde el Admin: `https://onewstore.myvtex.com/admin/app/support-center/1498298`
-> Sin adjuntos. Si soporte pide capturas o un HAR de un intento de login,
-> se añaden directamente en el ticket.
 >
-> Lo pedido, en cuatro puntos: habilitar la beta de Sign in with Apple en
-> `onewstore`; explicar por qué el endpoint de proveedores responde
-> distinto con y sin `scope` y qué falta para que Google salga en el
-> ámbito de la tienda; confirmar qué URI de redirección y qué dominios
-> declarar en Google Cloud Console (y si el dominio definitivo debe
-> registrarse antes en Store Settings → Stores); e informar de si hay
-> roadmap o fecha de disponibilidad general para Apple.
+> **La respuesta está recogida en `login-google-apple.md`.** Resumen: Apple
+> existe en beta cerrada y soporte la habilita si aceptamos las condiciones.
 >
-> Lo que el Copilot ya respondió antes de abrirlo está recogido en
-> `login-google-apple.md`. El texto de abajo es el que se preparó a mano y
-> se usó como base.
-
-Dónde: **ya no es el portal.** La cuenta `onewstore` entró en la beta del
-*AI Co-Pilot* y `supporticket.vtex.com/support` lo bloquea: al elegir
-categoría salta un aviso de VTEX que dice que, para esta cuenta, las
-solicitudes de soporte se crean desde el Admin.
-
-El canal ahora es: **Admin → botón «Copilot» (arriba a la derecha)**. Se
-escribe la consulta en el chat y, si no la resuelve, se escala a un agente
-de soporte desde ahí mismo.
+> **Lo que quedó sin responder:** las dos preguntas de Google —si basta con
+> configurarlo en el Admin para el ámbito de la tienda, y qué URI de
+> redirección declarar en Google Cloud Console—. El mensaje de soporte
+> seguía con el tema del proveedor OAuth y ahí se cortó. Eso es lo que hay
+> que volver a preguntar.
 
 Producto/módulo sugerido: **VTEX ID / Autenticación**.
 

@@ -695,7 +695,25 @@ export function motorDeFiltro(seccion, marca, modelo, id) {
 export function categoriaUsaMotor(ruta) {
   const limpia = String(ruta || '').split('?')[0].replace(/\/+$/, '')
   if (!limpia) return false
-  return Object.keys(categoriasMotor.categorias || {}).indexOf(limpia) >= 0
+  const cats = categoriasMotor.categorias || {}
+  /* Contra las DOS, y no es por si acaso.
+
+     La clave es la ruta que calcula gen-categorias.py; `url` es la que VTEX
+     publica, y en 87 de 597 categorias no son la misma: VTEX convierte cada
+     parentesis en un guion y no los junta, asi que "Reparticion
+     (distribucion)" sale como reparticion--distribucion-. El navegador ve la
+     url.
+
+     Esto estuvo a punto de colarse: kits-de-reparticion es de las dos
+     categorias mas dependientes del motor que hay, y comparando solo contra
+     la ruta calculada el filtro no se habria aplicado nunca ahi — sin error,
+     sin aviso, simplemente no pasando nada. */
+  const claves = Object.keys(cats)
+  if (claves.indexOf(limpia) >= 0) return true
+  for (let i = 0; i < claves.length; i++) {
+    if ((cats[claves[i]] || {}).url === limpia) return true
+  }
+  return false
 }
 
 /* ---------------------------------------------------------------------------

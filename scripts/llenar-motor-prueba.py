@@ -41,7 +41,10 @@ VEHIC = os.path.join(ROOT, 'react', 'data', 'vehiculos-colombia.json')
 # (para decidir si mete 'motor' en la URL) y validar-aplicaciones.py. Tenerla
 # duplicada aqui era garantia de que un dia se separaran.
 CATEGORIAS = os.path.join(ROOT, 'react', 'data', 'categorias-motor.json')
-CATEGORIAS_MOTOR = json.load(open(CATEGORIAS, encoding='utf-8'))['categorias']
+_CM = json.load(open(CATEGORIAS, encoding='utf-8'))['categorias']
+# Las claves son la ruta calculada, que es la que traen los productos. El
+# valor es {url, porque}: la url es cosa del storefront, aqui no se usa.
+CATEGORIAS_MOTOR = {ruta: v['porque'] for ruta, v in _CM.items()}
 
 MUESTRA = ('verificado', 'investigado')
 

@@ -135,6 +135,28 @@ const UNA_DE_MOTOR = Object.keys(CATS)[0]
 ok(UNA_DE_MOTOR && UNA_DE_MOTOR.indexOf('/carros/') === 0,
   'categorias-motor.json trae rutas de carros (' + Object.keys(CATS).length + ')')
 
+/* LA URL PUBLICADA NO ES LA RUTA CALCULADA, y por poco nos cuesta el filtro.
+   VTEX convierte cada parentesis en un guion y no los junta, asi que
+   "Reparticion (distribucion)" se publica como reparticion--distribucion-.
+   Son 87 de 597 categorias, y una de ellas es kits-de-reparticion. El
+   navegador ve la url, asi que si estas dos se separan el filtro deja de
+   aplicarse ahi en silencio. */
+const REGISTRO = require('../../catalogo/categorias-vtex.json').categorias
+const desincronizadas = Object.keys(CATS).filter(
+  r => !REGISTRO[r] || REGISTRO[r].url !== CATS[r].url)
+ok(desincronizadas.length === 0,
+  'la url de cada categoria coincide con catalogo/categorias-vtex.json' +
+  (desincronizadas.length
+    ? ' — desincronizadas: ' + desincronizadas.join(', ') +
+      ' (corre scripts/sincronizar-urls-vtex.py)'
+    : ''))
+
+const conParentesis = Object.keys(CATS).filter(r => CATS[r].url !== r)
+ok(conParentesis.every(r => encendido.categoriaUsaMotor(CATS[r].url)),
+  'las categorias cuya url difiere de la ruta se reconocen POR LA URL' +
+  (conParentesis.length ? ' (' + conParentesis.length + ': ' +
+    conParentesis.map(r => CATS[r].url).join(', ') + ')' : ' (hoy ninguna difiere)'))
+
 const comoRuta = r => r.replace(/^\//, '').split('/')
 const enCategoria = (ruta, veh) => {
   const segs = comoRuta(ruta)

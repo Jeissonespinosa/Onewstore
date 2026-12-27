@@ -3,12 +3,34 @@
   "_por_que_una_lista_y_no_todas": "VTEX no trata un producto sin valor como 'sirve para todos': lo EXCLUYE del filtro. Medido en /carros: sin filtro 35 productos, filtrando por Motor=1.2 Gasolina quedan 1. Si el filtro se aplicara en toda la tienda, quien escogiera su motor dejaria de ver las pastillas, la carroceria y las llantas, que no declaran motor porque no dependen de el. Por eso el filtro se aplica solo aqui, donde todos los productos lo declaran.",
   "_como_se_amplia": "Añadir la ruta y el motivo. Antes de hacerlo, comprobar que TODOS los productos de esa categoria tienen el campo lleno: python3 scripts/validar-aplicaciones.py --motor",
   "categorias": {
-    "/carros/filtros/filtros-de-aceite": "el elemento y la rosca cambian con el bloque",
-    "/carros/filtros/filtros-de-aire": "la caja del filtro es del motor",
-    "/carros/electrico-y-electronico/encendido/bujias-de-encendido": "grado termico y paso de rosca por motor",
-    "/carros/lubricantes-y-mantenimiento/aceite-de-motor": "viscosidad y norma segun el motor",
-    "/carros/motor-y-transmision/reparticion-distribucion/kits-de-reparticion": "correa, tensor y poleas son del motor",
-    "/carros/electrico-y-electronico/arranque-y-carga/alternadores": "amperaje y anclaje cambian con el motor",
-    "/carros/electrico-y-electronico/arranque-y-carga/motores-de-arranque": "potencia y numero de dientes del pinon"
-  }
+    "/carros/filtros/filtros-de-aceite": {
+      "url": "/carros/filtros/filtros-de-aceite",
+      "porque": "el elemento y la rosca cambian con el bloque"
+    },
+    "/carros/filtros/filtros-de-aire": {
+      "url": "/carros/filtros/filtros-de-aire",
+      "porque": "la caja del filtro es del motor"
+    },
+    "/carros/electrico-y-electronico/encendido/bujias-de-encendido": {
+      "url": "/carros/electrico-y-electronico/encendido/bujias-de-encendido",
+      "porque": "grado termico y paso de rosca por motor"
+    },
+    "/carros/lubricantes-y-mantenimiento/aceite-de-motor": {
+      "url": "/carros/lubricantes-y-mantenimiento/aceite-de-motor",
+      "porque": "viscosidad y norma segun el motor"
+    },
+    "/carros/motor-y-transmision/reparticion-distribucion/kits-de-reparticion": {
+      "url": "/carros/motor-y-transmision/reparticion--distribucion-/kits-de-reparticion",
+      "porque": "correa, tensor y poleas son del motor"
+    },
+    "/carros/electrico-y-electronico/arranque-y-carga/alternadores": {
+      "url": "/carros/electrico-y-electronico/arranque-y-carga/alternadores",
+      "porque": "amperaje y anclaje cambian con el motor"
+    },
+    "/carros/electrico-y-electronico/arranque-y-carga/motores-de-arranque": {
+      "url": "/carros/electrico-y-electronico/arranque-y-carga/motores-de-arranque",
+      "porque": "potencia y numero de dientes del pinon"
+    }
+  },
+  "_la_url_no_es_la_ruta": "La clave es la ruta calculada por gen-categorias.py, que es la que usan los scripts de catalogo y productos-prueba.json. 'url' es la que VTEX publica de verdad, y NO siempre coinciden: VTEX convierte cada parentesis en un guion y no los junta, asi que 'Reparticion (distribucion)' sale como reparticion--distribucion-. Son 87 de 597 categorias. El navegador ve la url, asi que categoriaUsaMotor() compara contra las dos. Se sincroniza con scripts/sincronizar-urls-vtex.py y lo vigila scripts/tests/motor-filtro.test.js."
 }

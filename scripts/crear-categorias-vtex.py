@@ -117,7 +117,11 @@ def guardar_registro(reg):
     nota = ('Registro local de lo YA creado en VTEX. El arbol de categorias tarda '
             'minutos en reflejar lo recien creado, y una segunda corrida que lea de '
             'ahi DUPLICA todo (nos paso: 88 categorias muertas). Este archivo es la '
-            'fuente para la idempotencia; VTEX solo se usa para verificar.')
+            'fuente para la idempotencia; VTEX solo se usa para verificar. '
+            'La clave es la ruta calculada por gen-categorias.py (clave interna); el campo '
+            '"url" es la ruta que VTEX publica, que difiere cuando el nombre lleva '
+            'parentesis. Tras crear o renombrar categorias en VTEX, correr '
+            'scripts/sincronizar-urls-vtex.py --escribir y luego gen-categorias.py.')
     tmp = REGISTRO + '.tmp'
     with open(tmp, 'w', encoding='utf-8') as fh:
         json.dump({'_nota': nota, 'categorias': dict(sorted(reg.items()))}, fh,

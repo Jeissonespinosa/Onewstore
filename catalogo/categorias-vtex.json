@@ -1,2393 +1,2990 @@
 {
-  "_nota": "Registro local de lo YA creado en VTEX. El arbol de categorias tarda minutos en reflejar lo recien creado, y una segunda corrida que lea de ahi DUPLICA todo (nos paso: 88 categorias muertas). Este archivo es la fuente para la idempotencia; VTEX solo se usa para verificar.",
+  "_nota": "Registro local de lo YA creado en VTEX. El arbol de categorias tarda minutos en reflejar lo recien creado, y una segunda corrida que lea de ahi DUPLICA todo (nos paso: 88 categorias muertas). Este archivo es la fuente para la idempotencia; VTEX solo se usa para verificar. La clave es la ruta calculada por gen-categorias.py (clave interna); el campo \"url\" es la ruta que VTEX publica, que difiere cuando el nombre lleva parentesis. Tras crear o renombrar categorias en VTEX, correr scripts/sincronizar-urls-vtex.py --escribir y luego gen-categorias.py.",
   "categorias": {
     "/carros": {
       "id": 1,
-      "nombre": "Carros"
+      "nombre": "Carros",
+      "url": "/carros"
     },
     "/carros/accesorios": {
       "id": 328,
-      "nombre": "Accesorios"
+      "nombre": "Accesorios",
+      "url": "/carros/accesorios"
     },
     "/carros/accesorios/accesorios-exteriores": {
       "id": 329,
-      "nombre": "Accesorios exteriores"
+      "nombre": "Accesorios exteriores",
+      "url": "/carros/accesorios/accesorios-exteriores"
     },
     "/carros/accesorios/accesorios-exteriores/barras-de-techo": {
       "id": 331,
-      "nombre": "Barras de techo"
+      "nombre": "Barras de techo",
+      "url": "/carros/accesorios/accesorios-exteriores/barras-de-techo"
     },
     "/carros/accesorios/accesorios-exteriores/cubrecarros-forros": {
       "id": 343,
-      "nombre": "Cubrecarros (forros)"
+      "nombre": "Cubrecarros (forros)",
+      "url": "/carros/accesorios/accesorios-exteriores/cubrecarros--forros-"
     },
     "/carros/accesorios/accesorios-exteriores/deflectores": {
       "id": 336,
-      "nombre": "Deflectores"
+      "nombre": "Deflectores",
+      "url": "/carros/accesorios/accesorios-exteriores/deflectores"
     },
     "/carros/accesorios/accesorios-exteriores/enganches-de-remolque-tiros": {
       "id": 335,
-      "nombre": "Enganches de remolque (tiros)"
+      "nombre": "Enganches de remolque (tiros)",
+      "url": "/carros/accesorios/accesorios-exteriores/enganches-de-remolque--tiros-"
     },
     "/carros/accesorios/accesorios-exteriores/estribos": {
       "id": 330,
-      "nombre": "Estribos"
+      "nombre": "Estribos",
+      "url": "/carros/accesorios/accesorios-exteriores/estribos"
     },
     "/carros/accesorios/accesorios-exteriores/marcos-y-portaplacas": {
       "id": 342,
-      "nombre": "Marcos y portaplacas"
+      "nombre": "Marcos y portaplacas",
+      "url": "/carros/accesorios/accesorios-exteriores/marcos-y-portaplacas"
     },
     "/carros/accesorios/accesorios-exteriores/molduras": {
       "id": 338,
-      "nombre": "Molduras"
+      "nombre": "Molduras",
+      "url": "/carros/accesorios/accesorios-exteriores/molduras"
     },
     "/carros/accesorios/accesorios-exteriores/parrillas-decorativas": {
       "id": 340,
-      "nombre": "Parrillas decorativas"
+      "nombre": "Parrillas decorativas",
+      "url": "/carros/accesorios/accesorios-exteriores/parrillas-decorativas"
     },
     "/carros/accesorios/accesorios-exteriores/polarizado-y-peliculas": {
       "id": 345,
-      "nombre": "Polarizado y películas"
+      "nombre": "Polarizado y películas",
+      "url": "/carros/accesorios/accesorios-exteriores/polarizado-y-peliculas"
     },
     "/carros/accesorios/accesorios-exteriores/portabicicletas": {
       "id": 333,
-      "nombre": "Portabicicletas"
+      "nombre": "Portabicicletas",
+      "url": "/carros/accesorios/accesorios-exteriores/portabicicletas"
     },
     "/carros/accesorios/accesorios-exteriores/portaequipajes": {
       "id": 332,
-      "nombre": "Portaequipajes"
+      "nombre": "Portaequipajes",
+      "url": "/carros/accesorios/accesorios-exteriores/portaequipajes"
     },
     "/carros/accesorios/accesorios-exteriores/portallantas": {
       "id": 334,
-      "nombre": "Portallantas"
+      "nombre": "Portallantas",
+      "url": "/carros/accesorios/accesorios-exteriores/portallantas"
     },
     "/carros/accesorios/accesorios-exteriores/protectores-de-puertas": {
       "id": 341,
-      "nombre": "Protectores de puertas"
+      "nombre": "Protectores de puertas",
+      "url": "/carros/accesorios/accesorios-exteriores/protectores-de-puertas"
     },
     "/carros/accesorios/accesorios-exteriores/protectores-exteriores": {
       "id": 337,
-      "nombre": "Protectores exteriores"
+      "nombre": "Protectores exteriores",
+      "url": "/carros/accesorios/accesorios-exteriores/protectores-exteriores"
     },
     "/carros/accesorios/accesorios-exteriores/snorkels": {
       "id": 344,
-      "nombre": "Snorkels"
+      "nombre": "Snorkels",
+      "url": "/carros/accesorios/accesorios-exteriores/snorkels"
     },
     "/carros/accesorios/accesorios-exteriores/spoilers-y-alerones": {
       "id": 339,
-      "nombre": "Spoilers y alerones"
+      "nombre": "Spoilers y alerones",
+      "url": "/carros/accesorios/accesorios-exteriores/spoilers-y-alerones"
     },
     "/carros/accesorios/accesorios-interiores": {
       "id": 346,
-      "nombre": "Accesorios interiores"
+      "nombre": "Accesorios interiores",
+      "url": "/carros/accesorios/accesorios-interiores"
     },
     "/carros/accesorios/accesorios-interiores/apoyabrazos": {
       "id": 357,
-      "nombre": "Apoyabrazos"
+      "nombre": "Apoyabrazos",
+      "url": "/carros/accesorios/accesorios-interiores/apoyabrazos"
     },
     "/carros/accesorios/accesorios-interiores/cargadores-e-inversores-12v": {
       "id": 363,
-      "nombre": "Cargadores e inversores 12V"
+      "nombre": "Cargadores e inversores 12V",
+      "url": "/carros/accesorios/accesorios-interiores/cargadores-e-inversores-12v"
     },
     "/carros/accesorios/accesorios-interiores/cojines": {
       "id": 350,
-      "nombre": "Cojines"
+      "nombre": "Cojines",
+      "url": "/carros/accesorios/accesorios-interiores/cojines"
     },
     "/carros/accesorios/accesorios-interiores/cortasoles-de-parabrisas": {
       "id": 352,
-      "nombre": "Cortasoles de parabrisas"
+      "nombre": "Cortasoles de parabrisas",
+      "url": "/carros/accesorios/accesorios-interiores/cortasoles-de-parabrisas"
     },
     "/carros/accesorios/accesorios-interiores/cortinas": {
       "id": 353,
-      "nombre": "Cortinas"
+      "nombre": "Cortinas",
+      "url": "/carros/accesorios/accesorios-interiores/cortinas"
     },
     "/carros/accesorios/accesorios-interiores/forros-de-sillas": {
       "id": 348,
-      "nombre": "Forros de sillas"
+      "nombre": "Forros de sillas",
+      "url": "/carros/accesorios/accesorios-interiores/forros-de-sillas"
     },
     "/carros/accesorios/accesorios-interiores/forros-de-timon": {
       "id": 349,
-      "nombre": "Forros de timón"
+      "nombre": "Forros de timón",
+      "url": "/carros/accesorios/accesorios-interiores/forros-de-timon"
     },
     "/carros/accesorios/accesorios-interiores/neveras-portatiles": {
       "id": 362,
-      "nombre": "Neveras portátiles"
+      "nombre": "Neveras portátiles",
+      "url": "/carros/accesorios/accesorios-interiores/neveras-portatiles"
     },
     "/carros/accesorios/accesorios-interiores/organizadores": {
       "id": 351,
-      "nombre": "Organizadores"
+      "nombre": "Organizadores",
+      "url": "/carros/accesorios/accesorios-interiores/organizadores"
     },
     "/carros/accesorios/accesorios-interiores/pedales-deportivos-cubrepedales": {
       "id": 359,
-      "nombre": "Pedales deportivos (cubrepedales)"
+      "nombre": "Pedales deportivos (cubrepedales)",
+      "url": "/carros/accesorios/accesorios-interiores/pedales-deportivos--cubrepedales-"
     },
     "/carros/accesorios/accesorios-interiores/percheros": {
       "id": 354,
-      "nombre": "Percheros"
+      "nombre": "Percheros",
+      "url": "/carros/accesorios/accesorios-interiores/percheros"
     },
     "/carros/accesorios/accesorios-interiores/portaobjetos": {
       "id": 355,
-      "nombre": "Portaobjetos"
+      "nombre": "Portaobjetos",
+      "url": "/carros/accesorios/accesorios-interiores/portaobjetos"
     },
     "/carros/accesorios/accesorios-interiores/portavasos": {
       "id": 356,
-      "nombre": "Portavasos"
+      "nombre": "Portavasos",
+      "url": "/carros/accesorios/accesorios-interiores/portavasos"
     },
     "/carros/accesorios/accesorios-interiores/protectores-interiores": {
       "id": 360,
-      "nombre": "Protectores interiores"
+      "nombre": "Protectores interiores",
+      "url": "/carros/accesorios/accesorios-interiores/protectores-interiores"
     },
     "/carros/accesorios/accesorios-interiores/sillas-para-bebe": {
       "id": 361,
-      "nombre": "Sillas para bebé"
+      "nombre": "Sillas para bebé",
+      "url": "/carros/accesorios/accesorios-interiores/sillas-para-bebe"
     },
     "/carros/accesorios/accesorios-interiores/soportes-de-celular": {
       "id": 364,
-      "nombre": "Soportes de celular"
+      "nombre": "Soportes de celular",
+      "url": "/carros/accesorios/accesorios-interiores/soportes-de-celular"
     },
     "/carros/accesorios/accesorios-interiores/tapetes": {
       "id": 347,
-      "nombre": "Tapetes"
+      "nombre": "Tapetes",
+      "url": "/carros/accesorios/accesorios-interiores/tapetes"
     },
     "/carros/accesorios/accesorios-interiores/volantes-deportivos": {
       "id": 358,
-      "nombre": "Volantes deportivos"
+      "nombre": "Volantes deportivos",
+      "url": "/carros/accesorios/accesorios-interiores/volantes-deportivos"
     },
     "/carros/accesorios/audio": {
       "id": 365,
-      "nombre": "Audio"
+      "nombre": "Audio",
+      "url": "/carros/accesorios/audio"
     },
     "/carros/accesorios/audio/amplificadores": {
       "id": 370,
-      "nombre": "Amplificadores"
+      "nombre": "Amplificadores",
+      "url": "/carros/accesorios/audio/amplificadores"
     },
     "/carros/accesorios/audio/antenas-de-radio": {
       "id": 375,
-      "nombre": "Antenas de radio"
+      "nombre": "Antenas de radio",
+      "url": "/carros/accesorios/audio/antenas-de-radio"
     },
     "/carros/accesorios/audio/cables-y-conectores-de-audio": {
       "id": 374,
-      "nombre": "Cables y conectores de audio"
+      "nombre": "Cables y conectores de audio",
+      "url": "/carros/accesorios/audio/cables-y-conectores-de-audio"
     },
     "/carros/accesorios/audio/cajas-acusticas": {
       "id": 373,
-      "nombre": "Cajas acústicas"
+      "nombre": "Cajas acústicas",
+      "url": "/carros/accesorios/audio/cajas-acusticas"
     },
     "/carros/accesorios/audio/kits-de-instalacion": {
       "id": 376,
-      "nombre": "Kits de instalación"
+      "nombre": "Kits de instalación",
+      "url": "/carros/accesorios/audio/kits-de-instalacion"
     },
     "/carros/accesorios/audio/pantallas-multimedia": {
       "id": 367,
-      "nombre": "Pantallas multimedia"
+      "nombre": "Pantallas multimedia",
+      "url": "/carros/accesorios/audio/pantallas-multimedia"
     },
     "/carros/accesorios/audio/parlantes": {
       "id": 368,
-      "nombre": "Parlantes"
+      "nombre": "Parlantes",
+      "url": "/carros/accesorios/audio/parlantes"
     },
     "/carros/accesorios/audio/procesadores-y-ecualizadores": {
       "id": 371,
-      "nombre": "Procesadores y ecualizadores"
+      "nombre": "Procesadores y ecualizadores",
+      "url": "/carros/accesorios/audio/procesadores-y-ecualizadores"
     },
     "/carros/accesorios/audio/radios": {
       "id": 366,
-      "nombre": "Radios"
+      "nombre": "Radios",
+      "url": "/carros/accesorios/audio/radios"
     },
     "/carros/accesorios/audio/subwoofers": {
       "id": 369,
-      "nombre": "Subwoofers"
+      "nombre": "Subwoofers",
+      "url": "/carros/accesorios/audio/subwoofers"
     },
     "/carros/accesorios/audio/tweeters": {
       "id": 372,
-      "nombre": "Tweeters"
+      "nombre": "Tweeters",
+      "url": "/carros/accesorios/audio/tweeters"
     },
     "/carros/baterias": {
       "id": 28,
-      "nombre": "Baterías"
+      "nombre": "Baterías",
+      "url": "/carros/baterias"
     },
     "/carros/baterias/baterias-para-carro": {
       "id": 29,
-      "nombre": "Baterías para carro"
+      "nombre": "Baterías para carro",
+      "url": "/carros/baterias/baterias-para-carro"
     },
     "/carros/baterias/baterias-para-furgon-camion-y-bus": {
       "id": 30,
-      "nombre": "Baterías para furgón, camión y bus"
+      "nombre": "Baterías para furgón, camión y bus",
+      "url": "/carros/baterias/baterias-para-furgon-camion-y-bus"
     },
     "/carros/baterias/bornes-y-cables-de-bateria": {
       "id": 31,
-      "nombre": "Bornes y cables de batería"
+      "nombre": "Bornes y cables de batería",
+      "url": "/carros/baterias/bornes-y-cables-de-bateria"
     },
     "/carros/carroceria-y-climatizacion": {
       "id": 377,
-      "nombre": "Carrocería y climatización"
+      "nombre": "Carrocería y climatización",
+      "url": "/carros/carroceria-y-climatizacion"
     },
     "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion": {
       "id": 418,
-      "nombre": "Aire acondicionado y climatización"
+      "nombre": "Aire acondicionado y climatización",
+      "url": "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion"
     },
     "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/blowers-ventiladores-de-ac": {
       "id": 422,
-      "nombre": "Blowers (ventiladores de AC)"
+      "nombre": "Blowers (ventiladores de AC)",
+      "url": "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/blowers--ventiladores-de-ac-"
     },
     "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/comandos-y-perillas-de-ac": {
       "id": 429,
-      "nombre": "Comandos y perillas de AC"
+      "nombre": "Comandos y perillas de AC",
+      "url": "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/comandos-y-perillas-de-ac"
     },
     "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/compresores-de-ac": {
       "id": 419,
-      "nombre": "Compresores de AC"
+      "nombre": "Compresores de AC",
+      "url": "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/compresores-de-ac"
     },
     "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/condensadores": {
       "id": 420,
-      "nombre": "Condensadores"
+      "nombre": "Condensadores",
+      "url": "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/condensadores"
     },
     "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/difusores-de-aire": {
       "id": 430,
-      "nombre": "Difusores de aire"
+      "nombre": "Difusores de aire",
+      "url": "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/difusores-de-aire"
     },
     "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/evaporadores": {
       "id": 421,
-      "nombre": "Evaporadores"
+      "nombre": "Evaporadores",
+      "url": "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/evaporadores"
     },
     "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/gas-refrigerante": {
       "id": 426,
-      "nombre": "Gas refrigerante"
+      "nombre": "Gas refrigerante",
+      "url": "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/gas-refrigerante"
     },
     "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/mangueras-de-ac": {
       "id": 425,
-      "nombre": "Mangueras de AC"
+      "nombre": "Mangueras de AC",
+      "url": "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/mangueras-de-ac"
     },
     "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/radiadores-de-calefaccion": {
       "id": 428,
-      "nombre": "Radiadores de calefacción"
+      "nombre": "Radiadores de calefacción",
+      "url": "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/radiadores-de-calefaccion"
     },
     "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/resistencias": {
       "id": 423,
-      "nombre": "Resistencias"
+      "nombre": "Resistencias",
+      "url": "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/resistencias"
     },
     "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/sensores-de-ac": {
       "id": 424,
-      "nombre": "Sensores de AC"
+      "nombre": "Sensores de AC",
+      "url": "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/sensores-de-ac"
     },
     "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/valvulas-de-expansion": {
       "id": 427,
-      "nombre": "Válvulas de expansión"
+      "nombre": "Válvulas de expansión",
+      "url": "/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/valvulas-de-expansion"
     },
     "/carros/carroceria-y-climatizacion/carroceria": {
       "id": 378,
-      "nombre": "Carrocería"
+      "nombre": "Carrocería",
+      "url": "/carros/carroceria-y-climatizacion/carroceria"
     },
     "/carros/carroceria-y-climatizacion/carroceria/amortiguadores-de-capo-y-baul-resortes-a-gas": {
       "id": 391,
-      "nombre": "Amortiguadores de capó y baúl (resortes a gas)"
+      "nombre": "Amortiguadores de capó y baúl (resortes a gas)",
+      "url": "/carros/carroceria-y-climatizacion/carroceria/amortiguadores-de-capo-y-baul--resortes-a-gas-"
     },
     "/carros/carroceria-y-climatizacion/carroceria/baules-y-compuertas": {
       "id": 383,
-      "nombre": "Baúles y compuertas"
+      "nombre": "Baúles y compuertas",
+      "url": "/carros/carroceria-y-climatizacion/carroceria/baules-y-compuertas"
     },
     "/carros/carroceria-y-climatizacion/carroceria/bisagras": {
       "id": 388,
-      "nombre": "Bisagras"
+      "nombre": "Bisagras",
+      "url": "/carros/carroceria-y-climatizacion/carroceria/bisagras"
     },
     "/carros/carroceria-y-climatizacion/carroceria/bomperes-bumper": {
       "id": 379,
-      "nombre": "Bómperes (bumper)"
+      "nombre": "Bómperes (bumper)",
+      "url": "/carros/carroceria-y-climatizacion/carroceria/bomperes--bumper-"
     },
     "/carros/carroceria-y-climatizacion/carroceria/brazos-y-motores-de-limpiaparabrisas": {
       "id": 396,
-      "nombre": "Brazos y motores de limpiaparabrisas"
+      "nombre": "Brazos y motores de limpiaparabrisas",
+      "url": "/carros/carroceria-y-climatizacion/carroceria/brazos-y-motores-de-limpiaparabrisas"
     },
     "/carros/carroceria-y-climatizacion/carroceria/capos": {
       "id": 380,
-      "nombre": "Capós"
+      "nombre": "Capós",
+      "url": "/carros/carroceria-y-climatizacion/carroceria/capos"
     },
     "/carros/carroceria-y-climatizacion/carroceria/cerraduras-de-capo-y-baul": {
       "id": 390,
-      "nombre": "Cerraduras de capó y baúl"
+      "nombre": "Cerraduras de capó y baúl",
+      "url": "/carros/carroceria-y-climatizacion/carroceria/cerraduras-de-capo-y-baul"
     },
     "/carros/carroceria-y-climatizacion/carroceria/chapas-y-manijas": {
       "id": 389,
-      "nombre": "Chapas y manijas"
+      "nombre": "Chapas y manijas",
+      "url": "/carros/carroceria-y-climatizacion/carroceria/chapas-y-manijas"
     },
     "/carros/carroceria-y-climatizacion/carroceria/elevavidrios": {
       "id": 393,
-      "nombre": "Elevavidrios"
+      "nombre": "Elevavidrios",
+      "url": "/carros/carroceria-y-climatizacion/carroceria/elevavidrios"
     },
     "/carros/carroceria-y-climatizacion/carroceria/emblemas-de-carroceria": {
       "id": 401,
-      "nombre": "Emblemas de carrocería"
+      "nombre": "Emblemas de carrocería",
+      "url": "/carros/carroceria-y-climatizacion/carroceria/emblemas-de-carroceria"
     },
     "/carros/carroceria-y-climatizacion/carroceria/empaques-de-puertas-y-molduras-burletes": {
       "id": 394,
-      "nombre": "Empaques de puertas y molduras (burletes)"
+      "nombre": "Empaques de puertas y molduras (burletes)",
+      "url": "/carros/carroceria-y-climatizacion/carroceria/empaques-de-puertas-y-molduras--burletes-"
     },
     "/carros/carroceria-y-climatizacion/carroceria/espejos-retrovisores": {
       "id": 384,
-      "nombre": "Espejos retrovisores"
+      "nombre": "Espejos retrovisores",
+      "url": "/carros/carroceria-y-climatizacion/carroceria/espejos-retrovisores"
     },
     "/carros/carroceria-y-climatizacion/carroceria/guardafangos": {
       "id": 381,
-      "nombre": "Guardafangos"
+      "nombre": "Guardafangos",
+      "url": "/carros/carroceria-y-climatizacion/carroceria/guardafangos"
     },
     "/carros/carroceria-y-climatizacion/carroceria/guardapolvos-y-pasarruedas": {
       "id": 398,
-      "nombre": "Guardapolvos y pasarruedas"
+      "nombre": "Guardapolvos y pasarruedas",
+      "url": "/carros/carroceria-y-climatizacion/carroceria/guardapolvos-y-pasarruedas"
     },
     "/carros/carroceria-y-climatizacion/carroceria/lavaparabrisas-bombas-y-depositos": {
       "id": 397,
-      "nombre": "Lavaparabrisas (bombas y depósitos)"
+      "nombre": "Lavaparabrisas (bombas y depósitos)",
+      "url": "/carros/carroceria-y-climatizacion/carroceria/lavaparabrisas--bombas-y-depositos-"
     },
     "/carros/carroceria-y-climatizacion/carroceria/persianas-parrillas": {
       "id": 385,
-      "nombre": "Persianas (parrillas)"
+      "nombre": "Persianas (parrillas)",
+      "url": "/carros/carroceria-y-climatizacion/carroceria/persianas--parrillas-"
     },
     "/carros/carroceria-y-climatizacion/carroceria/plumillas-limpiaparabrisas": {
       "id": 395,
-      "nombre": "Plumillas (limpiaparabrisas)"
+      "nombre": "Plumillas (limpiaparabrisas)",
+      "url": "/carros/carroceria-y-climatizacion/carroceria/plumillas--limpiaparabrisas-"
     },
     "/carros/carroceria-y-climatizacion/carroceria/puertas": {
       "id": 382,
-      "nombre": "Puertas"
+      "nombre": "Puertas",
+      "url": "/carros/carroceria-y-climatizacion/carroceria/puertas"
     },
     "/carros/carroceria-y-climatizacion/carroceria/rejillas-y-tomas-de-aire": {
       "id": 386,
-      "nombre": "Rejillas y tomas de aire"
+      "nombre": "Rejillas y tomas de aire",
+      "url": "/carros/carroceria-y-climatizacion/carroceria/rejillas-y-tomas-de-aire"
     },
     "/carros/carroceria-y-climatizacion/carroceria/soportes-y-bases-de-carroceria": {
       "id": 387,
-      "nombre": "Soportes y bases de carrocería"
+      "nombre": "Soportes y bases de carrocería",
+      "url": "/carros/carroceria-y-climatizacion/carroceria/soportes-y-bases-de-carroceria"
     },
     "/carros/carroceria-y-climatizacion/carroceria/techos-corredizos": {
       "id": 400,
-      "nombre": "Techos corredizos"
+      "nombre": "Techos corredizos",
+      "url": "/carros/carroceria-y-climatizacion/carroceria/techos-corredizos"
     },
     "/carros/carroceria-y-climatizacion/carroceria/vidrios-y-parabrisas": {
       "id": 392,
-      "nombre": "Vidrios y parabrisas"
+      "nombre": "Vidrios y parabrisas",
+      "url": "/carros/carroceria-y-climatizacion/carroceria/vidrios-y-parabrisas"
     },
     "/carros/carroceria-y-climatizacion/carroceria/zocalos": {
       "id": 399,
-      "nombre": "Zócalos"
+      "nombre": "Zócalos",
+      "url": "/carros/carroceria-y-climatizacion/carroceria/zocalos"
     },
     "/carros/carroceria-y-climatizacion/interior-repuestos": {
       "id": 402,
-      "nombre": "Interior (repuestos)"
+      "nombre": "Interior (repuestos)",
+      "url": "/carros/carroceria-y-climatizacion/interior--repuestos-"
     },
     "/carros/carroceria-y-climatizacion/interior-repuestos/airbags-y-modulos": {
       "id": 412,
-      "nombre": "Airbags y módulos"
+      "nombre": "Airbags y módulos",
+      "url": "/carros/carroceria-y-climatizacion/interior--repuestos-/airbags-y-modulos"
     },
     "/carros/carroceria-y-climatizacion/interior-repuestos/cielorrasos": {
       "id": 415,
-      "nombre": "Cielorrasos"
+      "nombre": "Cielorrasos",
+      "url": "/carros/carroceria-y-climatizacion/interior--repuestos-/cielorrasos"
     },
     "/carros/carroceria-y-climatizacion/interior-repuestos/cinturones-de-seguridad": {
       "id": 411,
-      "nombre": "Cinturones de seguridad"
+      "nombre": "Cinturones de seguridad",
+      "url": "/carros/carroceria-y-climatizacion/interior--repuestos-/cinturones-de-seguridad"
     },
     "/carros/carroceria-y-climatizacion/interior-repuestos/espejos-retrovisores-interiores": {
       "id": 413,
-      "nombre": "Espejos retrovisores interiores"
+      "nombre": "Espejos retrovisores interiores",
+      "url": "/carros/carroceria-y-climatizacion/interior--repuestos-/espejos-retrovisores-interiores"
     },
     "/carros/carroceria-y-climatizacion/interior-repuestos/guanteras": {
       "id": 406,
-      "nombre": "Guanteras"
+      "nombre": "Guanteras",
+      "url": "/carros/carroceria-y-climatizacion/interior--repuestos-/guanteras"
     },
     "/carros/carroceria-y-climatizacion/interior-repuestos/manijas-y-chapas-interiores": {
       "id": 403,
-      "nombre": "Manijas y chapas interiores"
+      "nombre": "Manijas y chapas interiores",
+      "url": "/carros/carroceria-y-climatizacion/interior--repuestos-/manijas-y-chapas-interiores"
     },
     "/carros/carroceria-y-climatizacion/interior-repuestos/manivelas-de-ventana": {
       "id": 417,
-      "nombre": "Manivelas de ventana"
+      "nombre": "Manivelas de ventana",
+      "url": "/carros/carroceria-y-climatizacion/interior--repuestos-/manivelas-de-ventana"
     },
     "/carros/carroceria-y-climatizacion/interior-repuestos/palancas-de-cambios-y-pomos": {
       "id": 407,
-      "nombre": "Palancas de cambios y pomos"
+      "nombre": "Palancas de cambios y pomos",
+      "url": "/carros/carroceria-y-climatizacion/interior--repuestos-/palancas-de-cambios-y-pomos"
     },
     "/carros/carroceria-y-climatizacion/interior-repuestos/palancas-de-freno-de-mano": {
       "id": 408,
-      "nombre": "Palancas de freno de mano"
+      "nombre": "Palancas de freno de mano",
+      "url": "/carros/carroceria-y-climatizacion/interior--repuestos-/palancas-de-freno-de-mano"
     },
     "/carros/carroceria-y-climatizacion/interior-repuestos/paneles-de-puerta": {
       "id": 404,
-      "nombre": "Paneles de puerta"
+      "nombre": "Paneles de puerta",
+      "url": "/carros/carroceria-y-climatizacion/interior--repuestos-/paneles-de-puerta"
     },
     "/carros/carroceria-y-climatizacion/interior-repuestos/parasoles": {
       "id": 414,
-      "nombre": "Parasoles"
+      "nombre": "Parasoles",
+      "url": "/carros/carroceria-y-climatizacion/interior--repuestos-/parasoles"
     },
     "/carros/carroceria-y-climatizacion/interior-repuestos/pedales": {
       "id": 409,
-      "nombre": "Pedales"
+      "nombre": "Pedales",
+      "url": "/carros/carroceria-y-climatizacion/interior--repuestos-/pedales"
     },
     "/carros/carroceria-y-climatizacion/interior-repuestos/sillas-y-tapizados": {
       "id": 410,
-      "nombre": "Sillas y tapizados"
+      "nombre": "Sillas y tapizados",
+      "url": "/carros/carroceria-y-climatizacion/interior--repuestos-/sillas-y-tapizados"
     },
     "/carros/carroceria-y-climatizacion/interior-repuestos/tableros-y-consolas": {
       "id": 405,
-      "nombre": "Tableros y consolas"
+      "nombre": "Tableros y consolas",
+      "url": "/carros/carroceria-y-climatizacion/interior--repuestos-/tableros-y-consolas"
     },
     "/carros/carroceria-y-climatizacion/interior-repuestos/tomas-12v-y-encendedores": {
       "id": 416,
-      "nombre": "Tomas 12V y encendedores"
+      "nombre": "Tomas 12V y encendedores",
+      "url": "/carros/carroceria-y-climatizacion/interior--repuestos-/tomas-12v-y-encendedores"
     },
     "/carros/electrico-y-electronico": {
       "id": 32,
-      "nombre": "Eléctrico y electrónico"
+      "nombre": "Eléctrico y electrónico",
+      "url": "/carros/electrico-y-electronico"
     },
     "/carros/electrico-y-electronico/arranque-y-carga": {
       "id": 40,
-      "nombre": "Arranque y carga"
+      "nombre": "Arranque y carga",
+      "url": "/carros/electrico-y-electronico/arranque-y-carga"
     },
     "/carros/electrico-y-electronico/arranque-y-carga/alternadores": {
       "id": 43,
-      "nombre": "Alternadores"
+      "nombre": "Alternadores",
+      "url": "/carros/electrico-y-electronico/arranque-y-carga/alternadores"
     },
     "/carros/electrico-y-electronico/arranque-y-carga/bendix-y-automaticos-de-arranque": {
       "id": 42,
-      "nombre": "Bendix y automáticos de arranque"
+      "nombre": "Bendix y automáticos de arranque",
+      "url": "/carros/electrico-y-electronico/arranque-y-carga/bendix-y-automaticos-de-arranque"
     },
     "/carros/electrico-y-electronico/arranque-y-carga/motores-de-arranque": {
       "id": 41,
-      "nombre": "Motores de arranque"
+      "nombre": "Motores de arranque",
+      "url": "/carros/electrico-y-electronico/arranque-y-carga/motores-de-arranque"
     },
     "/carros/electrico-y-electronico/arranque-y-carga/reguladores-de-voltaje": {
       "id": 44,
-      "nombre": "Reguladores de voltaje"
+      "nombre": "Reguladores de voltaje",
+      "url": "/carros/electrico-y-electronico/arranque-y-carga/reguladores-de-voltaje"
     },
     "/carros/electrico-y-electronico/electrico-general": {
       "id": 50,
-      "nombre": "Eléctrico general"
+      "nombre": "Eléctrico general",
+      "url": "/carros/electrico-y-electronico/electrico-general"
     },
     "/carros/electrico-y-electronico/electrico-general/cableado": {
       "id": 56,
-      "nombre": "Cableado"
+      "nombre": "Cableado",
+      "url": "/carros/electrico-y-electronico/electrico-general/cableado"
     },
     "/carros/electrico-y-electronico/electrico-general/conectores": {
       "id": 57,
-      "nombre": "Conectores"
+      "nombre": "Conectores",
+      "url": "/carros/electrico-y-electronico/electrico-general/conectores"
     },
     "/carros/electrico-y-electronico/electrico-general/fusibles": {
       "id": 51,
-      "nombre": "Fusibles"
+      "nombre": "Fusibles",
+      "url": "/carros/electrico-y-electronico/electrico-general/fusibles"
     },
     "/carros/electrico-y-electronico/electrico-general/llaves-y-controles-carcasas-chips": {
       "id": 55,
-      "nombre": "Llaves y controles (carcasas, chips)"
+      "nombre": "Llaves y controles (carcasas, chips)",
+      "url": "/carros/electrico-y-electronico/electrico-general/llaves-y-controles--carcasas-chips-"
     },
     "/carros/electrico-y-electronico/electrico-general/pitos": {
       "id": 58,
-      "nombre": "Pitos"
+      "nombre": "Pitos",
+      "url": "/carros/electrico-y-electronico/electrico-general/pitos"
     },
     "/carros/electrico-y-electronico/electrico-general/reles": {
       "id": 52,
-      "nombre": "Relés"
+      "nombre": "Relés",
+      "url": "/carros/electrico-y-electronico/electrico-general/reles"
     },
     "/carros/electrico-y-electronico/electrico-general/suiches-de-encendido-y-cilindros-de-llave": {
       "id": 53,
-      "nombre": "Suiches de encendido y cilindros de llave"
+      "nombre": "Suiches de encendido y cilindros de llave",
+      "url": "/carros/electrico-y-electronico/electrico-general/suiches-de-encendido-y-cilindros-de-llave"
     },
     "/carros/electrico-y-electronico/electrico-general/suiches-e-interruptores": {
       "id": 54,
-      "nombre": "Suiches e interruptores"
+      "nombre": "Suiches e interruptores",
+      "url": "/carros/electrico-y-electronico/electrico-general/suiches-e-interruptores"
     },
     "/carros/electrico-y-electronico/encendido": {
       "id": 33,
-      "nombre": "Encendido"
+      "nombre": "Encendido",
+      "url": "/carros/electrico-y-electronico/encendido"
     },
     "/carros/electrico-y-electronico/encendido/bobinas": {
       "id": 34,
-      "nombre": "Bobinas"
+      "nombre": "Bobinas",
+      "url": "/carros/electrico-y-electronico/encendido/bobinas"
     },
     "/carros/electrico-y-electronico/encendido/bujias-de-encendido": {
       "id": 36,
-      "nombre": "Bujías de encendido"
+      "nombre": "Bujías de encendido",
+      "url": "/carros/electrico-y-electronico/encendido/bujias-de-encendido"
     },
     "/carros/electrico-y-electronico/encendido/bujias-de-precalentamiento": {
       "id": 38,
-      "nombre": "Bujías de precalentamiento"
+      "nombre": "Bujías de precalentamiento",
+      "url": "/carros/electrico-y-electronico/encendido/bujias-de-precalentamiento"
     },
     "/carros/electrico-y-electronico/encendido/cables-de-alta": {
       "id": 37,
-      "nombre": "Cables de alta"
+      "nombre": "Cables de alta",
+      "url": "/carros/electrico-y-electronico/encendido/cables-de-alta"
     },
     "/carros/electrico-y-electronico/encendido/kits-de-sincronizacion-afinacion": {
       "id": 39,
-      "nombre": "Kits de sincronización (afinación)"
+      "nombre": "Kits de sincronización (afinación)",
+      "url": "/carros/electrico-y-electronico/encendido/kits-de-sincronizacion--afinacion-"
     },
     "/carros/electrico-y-electronico/encendido/modulos-y-distribuidores-de-encendido": {
       "id": 35,
-      "nombre": "Módulos y distribuidores de encendido"
+      "nombre": "Módulos y distribuidores de encendido",
+      "url": "/carros/electrico-y-electronico/encendido/modulos-y-distribuidores-de-encendido"
     },
     "/carros/electrico-y-electronico/gestion-electronica": {
       "id": 45,
-      "nombre": "Gestión electrónica"
+      "nombre": "Gestión electrónica",
+      "url": "/carros/electrico-y-electronico/gestion-electronica"
     },
     "/carros/electrico-y-electronico/gestion-electronica/actuadores": {
       "id": 48,
-      "nombre": "Actuadores"
+      "nombre": "Actuadores",
+      "url": "/carros/electrico-y-electronico/gestion-electronica/actuadores"
     },
     "/carros/electrico-y-electronico/gestion-electronica/computadores-ecu": {
       "id": 46,
-      "nombre": "Computadores ECU"
+      "nombre": "Computadores ECU",
+      "url": "/carros/electrico-y-electronico/gestion-electronica/computadores-ecu"
     },
     "/carros/electrico-y-electronico/gestion-electronica/modulos-electronicos": {
       "id": 47,
-      "nombre": "Módulos electrónicos"
+      "nombre": "Módulos electrónicos",
+      "url": "/carros/electrico-y-electronico/gestion-electronica/modulos-electronicos"
     },
     "/carros/electrico-y-electronico/gestion-electronica/sensores-de-motor-ckp-cmp-temperatura": {
       "id": 49,
-      "nombre": "Sensores de motor (CKP, CMP, temperatura)"
+      "nombre": "Sensores de motor (CKP, CMP, temperatura)",
+      "url": "/carros/electrico-y-electronico/gestion-electronica/sensores-de-motor--ckp-cmp-temperatura-"
     },
     "/carros/filtros": {
       "id": 22,
-      "nombre": "Filtros"
+      "nombre": "Filtros",
+      "url": "/carros/filtros"
     },
     "/carros/filtros/filtros-de-aceite": {
       "id": 23,
-      "nombre": "Filtros de aceite"
+      "nombre": "Filtros de aceite",
+      "url": "/carros/filtros/filtros-de-aceite"
     },
     "/carros/filtros/filtros-de-aire": {
       "id": 24,
-      "nombre": "Filtros de aire"
+      "nombre": "Filtros de aire",
+      "url": "/carros/filtros/filtros-de-aire"
     },
     "/carros/filtros/filtros-de-cabina": {
       "id": 26,
-      "nombre": "Filtros de cabina"
+      "nombre": "Filtros de cabina",
+      "url": "/carros/filtros/filtros-de-cabina"
     },
     "/carros/filtros/filtros-de-combustible": {
       "id": 25,
-      "nombre": "Filtros de combustible"
+      "nombre": "Filtros de combustible",
+      "url": "/carros/filtros/filtros-de-combustible"
     },
     "/carros/filtros/filtros-de-transmision": {
       "id": 27,
-      "nombre": "Filtros de transmisión"
+      "nombre": "Filtros de transmisión",
+      "url": "/carros/filtros/filtros-de-transmision"
     },
     "/carros/frenos": {
       "id": 185,
-      "nombre": "Frenos"
+      "nombre": "Frenos",
+      "url": "/carros/frenos"
     },
     "/carros/frenos/bandas-de-freno": {
       "id": 189,
-      "nombre": "Bandas de freno"
+      "nombre": "Bandas de freno",
+      "url": "/carros/frenos/bandas-de-freno"
     },
     "/carros/frenos/bombas-de-freno": {
       "id": 193,
-      "nombre": "Bombas de freno"
+      "nombre": "Bombas de freno",
+      "url": "/carros/frenos/bombas-de-freno"
     },
     "/carros/frenos/bombas-de-vacio": {
       "id": 195,
-      "nombre": "Bombas de vacío"
+      "nombre": "Bombas de vacío",
+      "url": "/carros/frenos/bombas-de-vacio"
     },
     "/carros/frenos/campanas-de-freno": {
       "id": 188,
-      "nombre": "Campanas de freno"
+      "nombre": "Campanas de freno",
+      "url": "/carros/frenos/campanas-de-freno"
     },
     "/carros/frenos/cilindros-de-freno": {
       "id": 192,
-      "nombre": "Cilindros de freno"
+      "nombre": "Cilindros de freno",
+      "url": "/carros/frenos/cilindros-de-freno"
     },
     "/carros/frenos/depositos-de-liquido-de-frenos": {
       "id": 199,
-      "nombre": "Depósitos de líquido de frenos"
+      "nombre": "Depósitos de líquido de frenos",
+      "url": "/carros/frenos/depositos-de-liquido-de-frenos"
     },
     "/carros/frenos/discos-de-freno": {
       "id": 187,
-      "nombre": "Discos de freno"
+      "nombre": "Discos de freno",
+      "url": "/carros/frenos/discos-de-freno"
     },
     "/carros/frenos/guayas-de-freno-de-mano": {
       "id": 200,
-      "nombre": "Guayas de freno de mano"
+      "nombre": "Guayas de freno de mano",
+      "url": "/carros/frenos/guayas-de-freno-de-mano"
     },
     "/carros/frenos/herrajes-y-pernos-de-pastillas": {
       "id": 201,
-      "nombre": "Herrajes y pernos de pastillas"
+      "nombre": "Herrajes y pernos de pastillas",
+      "url": "/carros/frenos/herrajes-y-pernos-de-pastillas"
     },
     "/carros/frenos/kits-de-reparacion-de-frenos": {
       "id": 202,
-      "nombre": "Kits de reparación de frenos"
+      "nombre": "Kits de reparación de frenos",
+      "url": "/carros/frenos/kits-de-reparacion-de-frenos"
     },
     "/carros/frenos/mangueras-y-lineas-de-freno": {
       "id": 198,
-      "nombre": "Mangueras y líneas de freno"
+      "nombre": "Mangueras y líneas de freno",
+      "url": "/carros/frenos/mangueras-y-lineas-de-freno"
     },
     "/carros/frenos/modulos-y-unidades-abs": {
       "id": 197,
-      "nombre": "Módulos y unidades ABS"
+      "nombre": "Módulos y unidades ABS",
+      "url": "/carros/frenos/modulos-y-unidades-abs"
     },
     "/carros/frenos/mordazas-calipers": {
       "id": 190,
-      "nombre": "Mordazas (calipers)"
+      "nombre": "Mordazas (calipers)",
+      "url": "/carros/frenos/mordazas--calipers-"
     },
     "/carros/frenos/pastillas-de-freno": {
       "id": 186,
-      "nombre": "Pastillas de freno"
+      "nombre": "Pastillas de freno",
+      "url": "/carros/frenos/pastillas-de-freno"
     },
     "/carros/frenos/pistones-y-kits-de-caliper": {
       "id": 191,
-      "nombre": "Pistones y kits de caliper"
+      "nombre": "Pistones y kits de caliper",
+      "url": "/carros/frenos/pistones-y-kits-de-caliper"
     },
     "/carros/frenos/sensores-abs": {
       "id": 196,
-      "nombre": "Sensores ABS"
+      "nombre": "Sensores ABS",
+      "url": "/carros/frenos/sensores-abs"
     },
     "/carros/frenos/sensores-de-desgaste-de-pastillas": {
       "id": 203,
-      "nombre": "Sensores de desgaste de pastillas"
+      "nombre": "Sensores de desgaste de pastillas",
+      "url": "/carros/frenos/sensores-de-desgaste-de-pastillas"
     },
     "/carros/frenos/servofreno-booster": {
       "id": 194,
-      "nombre": "Servofreno (booster)"
+      "nombre": "Servofreno (booster)",
+      "url": "/carros/frenos/servofreno--booster-"
     },
     "/carros/iluminacion": {
       "id": 228,
-      "nombre": "Iluminación"
+      "nombre": "Iluminación",
+      "url": "/carros/iluminacion"
     },
     "/carros/iluminacion/barras-led": {
       "id": 236,
-      "nombre": "Barras LED"
+      "nombre": "Barras LED",
+      "url": "/carros/iluminacion/barras-led"
     },
     "/carros/iluminacion/bombillos-halogenos": {
       "id": 234,
-      "nombre": "Bombillos halógenos"
+      "nombre": "Bombillos halógenos",
+      "url": "/carros/iluminacion/bombillos-halogenos"
     },
     "/carros/iluminacion/direccionales": {
       "id": 231,
-      "nombre": "Direccionales"
+      "nombre": "Direccionales",
+      "url": "/carros/iluminacion/direccionales"
     },
     "/carros/iluminacion/exploradoras": {
       "id": 232,
-      "nombre": "Exploradoras"
+      "nombre": "Exploradoras",
+      "url": "/carros/iluminacion/exploradoras"
     },
     "/carros/iluminacion/farolas": {
       "id": 229,
-      "nombre": "Farolas"
+      "nombre": "Farolas",
+      "url": "/carros/iluminacion/farolas"
     },
     "/carros/iluminacion/luces-de-placa-y-cortesia": {
       "id": 239,
-      "nombre": "Luces de placa y cortesía"
+      "nombre": "Luces de placa y cortesía",
+      "url": "/carros/iluminacion/luces-de-placa-y-cortesia"
     },
     "/carros/iluminacion/luces-drl-diurnas": {
       "id": 238,
-      "nombre": "Luces DRL (diurnas)"
+      "nombre": "Luces DRL (diurnas)",
+      "url": "/carros/iluminacion/luces-drl--diurnas-"
     },
     "/carros/iluminacion/luces-interiores": {
       "id": 237,
-      "nombre": "Luces interiores"
+      "nombre": "Luces interiores",
+      "url": "/carros/iluminacion/luces-interiores"
     },
     "/carros/iluminacion/luces-led": {
       "id": 233,
-      "nombre": "Luces LED"
+      "nombre": "Luces LED",
+      "url": "/carros/iluminacion/luces-led"
     },
     "/carros/iluminacion/stops": {
       "id": 230,
-      "nombre": "Stops"
+      "nombre": "Stops",
+      "url": "/carros/iluminacion/stops"
     },
     "/carros/iluminacion/xenon-hid": {
       "id": 235,
-      "nombre": "Xenón (HID)"
+      "nombre": "Xenón (HID)",
+      "url": "/carros/iluminacion/xenon--hid-"
     },
     "/carros/llantas-y-rines": {
       "id": 3,
-      "nombre": "Llantas y rines"
+      "nombre": "Llantas y rines",
+      "url": "/carros/llantas-y-rines"
     },
     "/carros/llantas-y-rines/accesorios-de-rueda": {
       "id": 8,
-      "nombre": "Accesorios de rueda"
+      "nombre": "Accesorios de rueda",
+      "url": "/carros/llantas-y-rines/accesorios-de-rueda"
     },
     "/carros/llantas-y-rines/accesorios-de-rueda/copas-tapacubos": {
       "id": 9,
-      "nombre": "Copas (tapacubos)"
+      "nombre": "Copas (tapacubos)",
+      "url": "/carros/llantas-y-rines/accesorios-de-rueda/copas--tapacubos-"
     },
     "/carros/llantas-y-rines/accesorios-de-rueda/separadores-y-espaciadores-de-rin": {
       "id": 11,
-      "nombre": "Separadores y espaciadores de rin"
+      "nombre": "Separadores y espaciadores de rin",
+      "url": "/carros/llantas-y-rines/accesorios-de-rueda/separadores-y-espaciadores-de-rin"
     },
     "/carros/llantas-y-rines/accesorios-de-rueda/tuercas-y-pernos-de-rueda": {
       "id": 10,
-      "nombre": "Tuercas y pernos de rueda"
+      "nombre": "Tuercas y pernos de rueda",
+      "url": "/carros/llantas-y-rines/accesorios-de-rueda/tuercas-y-pernos-de-rueda"
     },
     "/carros/llantas-y-rines/llantas": {
       "id": 4,
-      "nombre": "Llantas"
+      "nombre": "Llantas",
+      "url": "/carros/llantas-y-rines/llantas"
     },
     "/carros/llantas-y-rines/llantas/llantas-de-automovil": {
       "id": 181,
-      "nombre": "Llantas de automóvil"
+      "nombre": "Llantas de automóvil",
+      "url": "/carros/llantas-y-rines/llantas/llantas-de-automovil"
     },
     "/carros/llantas-y-rines/llantas/llantas-de-van-camion-y-transporte": {
       "id": 183,
-      "nombre": "Llantas de van, camión y transporte"
+      "nombre": "Llantas de van, camión y transporte",
+      "url": "/carros/llantas-y-rines/llantas/llantas-de-van-camion-y-transporte"
     },
     "/carros/llantas-y-rines/llantas/llantas-otr-e-industriales": {
       "id": 184,
-      "nombre": "Llantas OTR e industriales"
+      "nombre": "Llantas OTR e industriales",
+      "url": "/carros/llantas-y-rines/llantas/llantas-otr-e-industriales"
     },
     "/carros/llantas-y-rines/llantas/llantas-suv-y-4x4": {
       "id": 182,
-      "nombre": "Llantas SUV y 4x4"
+      "nombre": "Llantas SUV y 4x4",
+      "url": "/carros/llantas-y-rines/llantas/llantas-suv-y-4x4"
     },
     "/carros/llantas-y-rines/rines": {
       "id": 5,
-      "nombre": "Rines"
+      "nombre": "Rines",
+      "url": "/carros/llantas-y-rines/rines"
     },
     "/carros/llantas-y-rines/rines/rines-de-acero": {
       "id": 6,
-      "nombre": "Rines de acero"
+      "nombre": "Rines de acero",
+      "url": "/carros/llantas-y-rines/rines/rines-de-acero"
     },
     "/carros/llantas-y-rines/rines/rines-de-aluminio": {
       "id": 7,
-      "nombre": "Rines de aluminio"
+      "nombre": "Rines de aluminio",
+      "url": "/carros/llantas-y-rines/rines/rines-de-aluminio"
     },
     "/carros/lubricantes-y-mantenimiento": {
       "id": 12,
-      "nombre": "Lubricantes y mantenimiento"
+      "nombre": "Lubricantes y mantenimiento",
+      "url": "/carros/lubricantes-y-mantenimiento"
     },
     "/carros/lubricantes-y-mantenimiento/aceite-de-motor": {
       "id": 13,
-      "nombre": "Aceite de motor"
+      "nombre": "Aceite de motor",
+      "url": "/carros/lubricantes-y-mantenimiento/aceite-de-motor"
     },
     "/carros/lubricantes-y-mantenimiento/aceite-de-transmision": {
       "id": 14,
-      "nombre": "Aceite de transmisión"
+      "nombre": "Aceite de transmisión",
+      "url": "/carros/lubricantes-y-mantenimiento/aceite-de-transmision"
     },
     "/carros/lubricantes-y-mantenimiento/aceite-diferencial": {
       "id": 15,
-      "nombre": "Aceite diferencial"
+      "nombre": "Aceite diferencial",
+      "url": "/carros/lubricantes-y-mantenimiento/aceite-diferencial"
     },
     "/carros/lubricantes-y-mantenimiento/aditivos": {
       "id": 19,
-      "nombre": "Aditivos"
+      "nombre": "Aditivos",
+      "url": "/carros/lubricantes-y-mantenimiento/aditivos"
     },
     "/carros/lubricantes-y-mantenimiento/grasas": {
       "id": 20,
-      "nombre": "Grasas"
+      "nombre": "Grasas",
+      "url": "/carros/lubricantes-y-mantenimiento/grasas"
     },
     "/carros/lubricantes-y-mantenimiento/limpiadores-de-sistemas": {
       "id": 21,
-      "nombre": "Limpiadores de sistemas"
+      "nombre": "Limpiadores de sistemas",
+      "url": "/carros/lubricantes-y-mantenimiento/limpiadores-de-sistemas"
     },
     "/carros/lubricantes-y-mantenimiento/liquido-de-direccion-hidraulica": {
       "id": 18,
-      "nombre": "Líquido de dirección hidráulica"
+      "nombre": "Líquido de dirección hidráulica",
+      "url": "/carros/lubricantes-y-mantenimiento/liquido-de-direccion-hidraulica"
     },
     "/carros/lubricantes-y-mantenimiento/liquido-de-frenos": {
       "id": 17,
-      "nombre": "Líquido de frenos"
+      "nombre": "Líquido de frenos",
+      "url": "/carros/lubricantes-y-mantenimiento/liquido-de-frenos"
     },
     "/carros/lubricantes-y-mantenimiento/refrigerante-y-anticongelante": {
       "id": 16,
-      "nombre": "Refrigerante y anticongelante"
+      "nombre": "Refrigerante y anticongelante",
+      "url": "/carros/lubricantes-y-mantenimiento/refrigerante-y-anticongelante"
     },
     "/carros/motor-y-transmision": {
       "id": 240,
-      "nombre": "Motor y transmisión"
+      "nombre": "Motor y transmisión",
+      "url": "/carros/motor-y-transmision"
     },
     "/carros/motor-y-transmision/admision-y-escape": {
       "id": 298,
-      "nombre": "Admisión y escape"
+      "nombre": "Admisión y escape",
+      "url": "/carros/motor-y-transmision/admision-y-escape"
     },
     "/carros/motor-y-transmision/admision-y-escape/catalizadores": {
       "id": 301,
-      "nombre": "Catalizadores"
+      "nombre": "Catalizadores",
+      "url": "/carros/motor-y-transmision/admision-y-escape/catalizadores"
     },
     "/carros/motor-y-transmision/admision-y-escape/flexibles-de-escape": {
       "id": 304,
-      "nombre": "Flexibles de escape"
+      "nombre": "Flexibles de escape",
+      "url": "/carros/motor-y-transmision/admision-y-escape/flexibles-de-escape"
     },
     "/carros/motor-y-transmision/admision-y-escape/mofles-silenciadores": {
       "id": 302,
-      "nombre": "Mofles (silenciadores)"
+      "nombre": "Mofles (silenciadores)",
+      "url": "/carros/motor-y-transmision/admision-y-escape/mofles--silenciadores-"
     },
     "/carros/motor-y-transmision/admision-y-escape/multiples-de-admision": {
       "id": 299,
-      "nombre": "Múltiples de admisión"
+      "nombre": "Múltiples de admisión",
+      "url": "/carros/motor-y-transmision/admision-y-escape/multiples-de-admision"
     },
     "/carros/motor-y-transmision/admision-y-escape/multiples-de-escape": {
       "id": 300,
-      "nombre": "Múltiples de escape"
+      "nombre": "Múltiples de escape",
+      "url": "/carros/motor-y-transmision/admision-y-escape/multiples-de-escape"
     },
     "/carros/motor-y-transmision/admision-y-escape/resonadores": {
       "id": 303,
-      "nombre": "Resonadores"
+      "nombre": "Resonadores",
+      "url": "/carros/motor-y-transmision/admision-y-escape/resonadores"
     },
     "/carros/motor-y-transmision/admision-y-escape/tubos-y-puntas-de-escape": {
       "id": 305,
-      "nombre": "Tubos y puntas de escape"
+      "nombre": "Tubos y puntas de escape",
+      "url": "/carros/motor-y-transmision/admision-y-escape/tubos-y-puntas-de-escape"
     },
     "/carros/motor-y-transmision/bloque-y-culata": {
       "id": 241,
-      "nombre": "Bloque y culata"
+      "nombre": "Bloque y culata",
+      "url": "/carros/motor-y-transmision/bloque-y-culata"
     },
     "/carros/motor-y-transmision/bloque-y-culata/anillos": {
       "id": 243,
-      "nombre": "Anillos"
+      "nombre": "Anillos",
+      "url": "/carros/motor-y-transmision/bloque-y-culata/anillos"
     },
     "/carros/motor-y-transmision/bloque-y-culata/arboles-de-levas": {
       "id": 246,
-      "nombre": "Árboles de levas"
+      "nombre": "Árboles de levas",
+      "url": "/carros/motor-y-transmision/bloque-y-culata/arboles-de-levas"
     },
     "/carros/motor-y-transmision/bloque-y-culata/bielas": {
       "id": 244,
-      "nombre": "Bielas"
+      "nombre": "Bielas",
+      "url": "/carros/motor-y-transmision/bloque-y-culata/bielas"
     },
     "/carros/motor-y-transmision/bloque-y-culata/bombas-de-aceite": {
       "id": 251,
-      "nombre": "Bombas de aceite"
+      "nombre": "Bombas de aceite",
+      "url": "/carros/motor-y-transmision/bloque-y-culata/bombas-de-aceite"
     },
     "/carros/motor-y-transmision/bloque-y-culata/camisas": {
       "id": 249,
-      "nombre": "Camisas"
+      "nombre": "Camisas",
+      "url": "/carros/motor-y-transmision/bloque-y-culata/camisas"
     },
     "/carros/motor-y-transmision/bloque-y-culata/ciguenales": {
       "id": 245,
-      "nombre": "Cigüeñales"
+      "nombre": "Cigüeñales",
+      "url": "/carros/motor-y-transmision/bloque-y-culata/ciguenales"
     },
     "/carros/motor-y-transmision/bloque-y-culata/culatas": {
       "id": 247,
-      "nombre": "Culatas"
+      "nombre": "Culatas",
+      "url": "/carros/motor-y-transmision/bloque-y-culata/culatas"
     },
     "/carros/motor-y-transmision/bloque-y-culata/empaques-y-retenedores-de-motor": {
       "id": 250,
-      "nombre": "Empaques y retenedores de motor"
+      "nombre": "Empaques y retenedores de motor",
+      "url": "/carros/motor-y-transmision/bloque-y-culata/empaques-y-retenedores-de-motor"
     },
     "/carros/motor-y-transmision/bloque-y-culata/motores-completos": {
       "id": 253,
-      "nombre": "Motores completos"
+      "nombre": "Motores completos",
+      "url": "/carros/motor-y-transmision/bloque-y-culata/motores-completos"
     },
     "/carros/motor-y-transmision/bloque-y-culata/pistones": {
       "id": 242,
-      "nombre": "Pistones"
+      "nombre": "Pistones",
+      "url": "/carros/motor-y-transmision/bloque-y-culata/pistones"
     },
     "/carros/motor-y-transmision/bloque-y-culata/soportes-de-motor": {
       "id": 252,
-      "nombre": "Soportes de motor"
+      "nombre": "Soportes de motor",
+      "url": "/carros/motor-y-transmision/bloque-y-culata/soportes-de-motor"
     },
     "/carros/motor-y-transmision/bloque-y-culata/valvulas-y-guias": {
       "id": 248,
-      "nombre": "Válvulas y guías"
+      "nombre": "Válvulas y guías",
+      "url": "/carros/motor-y-transmision/bloque-y-culata/valvulas-y-guias"
     },
     "/carros/motor-y-transmision/clutch-embrague": {
       "id": 291,
-      "nombre": "Clutch (embrague)"
+      "nombre": "Clutch (embrague)",
+      "url": "/carros/motor-y-transmision/clutch--embrague-"
     },
     "/carros/motor-y-transmision/clutch-embrague/balineras-de-clutch-collarin": {
       "id": 295,
-      "nombre": "Balineras de clutch (collarín)"
+      "nombre": "Balineras de clutch (collarín)",
+      "url": "/carros/motor-y-transmision/clutch--embrague-/balineras-de-clutch--collarin-"
     },
     "/carros/motor-y-transmision/clutch-embrague/bombas-y-balibombas-de-clutch": {
       "id": 296,
-      "nombre": "Bombas y balibombas de clutch"
+      "nombre": "Bombas y balibombas de clutch",
+      "url": "/carros/motor-y-transmision/clutch--embrague-/bombas-y-balibombas-de-clutch"
     },
     "/carros/motor-y-transmision/clutch-embrague/discos-de-clutch": {
       "id": 293,
-      "nombre": "Discos de clutch"
+      "nombre": "Discos de clutch",
+      "url": "/carros/motor-y-transmision/clutch--embrague-/discos-de-clutch"
     },
     "/carros/motor-y-transmision/clutch-embrague/guayas-de-clutch": {
       "id": 297,
-      "nombre": "Guayas de clutch"
+      "nombre": "Guayas de clutch",
+      "url": "/carros/motor-y-transmision/clutch--embrague-/guayas-de-clutch"
     },
     "/carros/motor-y-transmision/clutch-embrague/kits-de-clutch": {
       "id": 292,
-      "nombre": "Kits de clutch"
+      "nombre": "Kits de clutch",
+      "url": "/carros/motor-y-transmision/clutch--embrague-/kits-de-clutch"
     },
     "/carros/motor-y-transmision/clutch-embrague/prensas-de-clutch": {
       "id": 294,
-      "nombre": "Prensas de clutch"
+      "nombre": "Prensas de clutch",
+      "url": "/carros/motor-y-transmision/clutch--embrague-/prensas-de-clutch"
     },
     "/carros/motor-y-transmision/combustible-e-inyeccion": {
       "id": 277,
-      "nombre": "Combustible e inyección"
+      "nombre": "Combustible e inyección",
+      "url": "/carros/motor-y-transmision/combustible-e-inyeccion"
     },
     "/carros/motor-y-transmision/combustible-e-inyeccion/bombas-de-gasolina": {
       "id": 278,
-      "nombre": "Bombas de gasolina"
+      "nombre": "Bombas de gasolina",
+      "url": "/carros/motor-y-transmision/combustible-e-inyeccion/bombas-de-gasolina"
     },
     "/carros/motor-y-transmision/combustible-e-inyeccion/bombas-de-inyeccion-diesel": {
       "id": 289,
-      "nombre": "Bombas de inyección diésel"
+      "nombre": "Bombas de inyección diésel",
+      "url": "/carros/motor-y-transmision/combustible-e-inyeccion/bombas-de-inyeccion-diesel"
     },
     "/carros/motor-y-transmision/combustible-e-inyeccion/carburadores": {
       "id": 286,
-      "nombre": "Carburadores"
+      "nombre": "Carburadores",
+      "url": "/carros/motor-y-transmision/combustible-e-inyeccion/carburadores"
     },
     "/carros/motor-y-transmision/combustible-e-inyeccion/cuerpos-de-aceleracion": {
       "id": 282,
-      "nombre": "Cuerpos de aceleración"
+      "nombre": "Cuerpos de aceleración",
+      "url": "/carros/motor-y-transmision/combustible-e-inyeccion/cuerpos-de-aceleracion"
     },
     "/carros/motor-y-transmision/combustible-e-inyeccion/filtros-separadores-de-agua": {
       "id": 290,
-      "nombre": "Filtros separadores de agua"
+      "nombre": "Filtros separadores de agua",
+      "url": "/carros/motor-y-transmision/combustible-e-inyeccion/filtros-separadores-de-agua"
     },
     "/carros/motor-y-transmision/combustible-e-inyeccion/guayas-de-acelerador": {
       "id": 287,
-      "nombre": "Guayas de acelerador"
+      "nombre": "Guayas de acelerador",
+      "url": "/carros/motor-y-transmision/combustible-e-inyeccion/guayas-de-acelerador"
     },
     "/carros/motor-y-transmision/combustible-e-inyeccion/inyectores": {
       "id": 279,
-      "nombre": "Inyectores"
+      "nombre": "Inyectores",
+      "url": "/carros/motor-y-transmision/combustible-e-inyeccion/inyectores"
     },
     "/carros/motor-y-transmision/combustible-e-inyeccion/rampas-de-inyectores": {
       "id": 280,
-      "nombre": "Rampas de inyectores"
+      "nombre": "Rampas de inyectores",
+      "url": "/carros/motor-y-transmision/combustible-e-inyeccion/rampas-de-inyectores"
     },
     "/carros/motor-y-transmision/combustible-e-inyeccion/reguladores-de-presion-de-combustible": {
       "id": 281,
-      "nombre": "Reguladores de presión de combustible"
+      "nombre": "Reguladores de presión de combustible",
+      "url": "/carros/motor-y-transmision/combustible-e-inyeccion/reguladores-de-presion-de-combustible"
     },
     "/carros/motor-y-transmision/combustible-e-inyeccion/sensores-de-oxigeno": {
       "id": 283,
-      "nombre": "Sensores de oxígeno"
+      "nombre": "Sensores de oxígeno",
+      "url": "/carros/motor-y-transmision/combustible-e-inyeccion/sensores-de-oxigeno"
     },
     "/carros/motor-y-transmision/combustible-e-inyeccion/sensores-map": {
       "id": 284,
-      "nombre": "Sensores MAP"
+      "nombre": "Sensores MAP",
+      "url": "/carros/motor-y-transmision/combustible-e-inyeccion/sensores-map"
     },
     "/carros/motor-y-transmision/combustible-e-inyeccion/tanques-de-gasolina": {
       "id": 288,
-      "nombre": "Tanques de gasolina"
+      "nombre": "Tanques de gasolina",
+      "url": "/carros/motor-y-transmision/combustible-e-inyeccion/tanques-de-gasolina"
     },
     "/carros/motor-y-transmision/combustible-e-inyeccion/valvulas-egr-y-canister": {
       "id": 285,
-      "nombre": "Válvulas EGR y canister"
+      "nombre": "Válvulas EGR y canister",
+      "url": "/carros/motor-y-transmision/combustible-e-inyeccion/valvulas-egr-y-canister"
     },
     "/carros/motor-y-transmision/correas-y-tensores": {
       "id": 254,
-      "nombre": "Correas y tensores"
+      "nombre": "Correas y tensores",
+      "url": "/carros/motor-y-transmision/correas-y-tensores"
     },
     "/carros/motor-y-transmision/correas-y-tensores/correas-de-accesorios": {
       "id": 255,
-      "nombre": "Correas de accesorios"
+      "nombre": "Correas de accesorios",
+      "url": "/carros/motor-y-transmision/correas-y-tensores/correas-de-accesorios"
     },
     "/carros/motor-y-transmision/correas-y-tensores/poleas": {
       "id": 257,
-      "nombre": "Poleas"
+      "nombre": "Poleas",
+      "url": "/carros/motor-y-transmision/correas-y-tensores/poleas"
     },
     "/carros/motor-y-transmision/correas-y-tensores/tensores-de-correa": {
       "id": 256,
-      "nombre": "Tensores de correa"
+      "nombre": "Tensores de correa",
+      "url": "/carros/motor-y-transmision/correas-y-tensores/tensores-de-correa"
     },
     "/carros/motor-y-transmision/gnv-gas-vehicular": {
       "id": 322,
-      "nombre": "GNV (gas vehicular)"
+      "nombre": "GNV (gas vehicular)",
+      "url": "/carros/motor-y-transmision/gnv--gas-vehicular-"
     },
     "/carros/motor-y-transmision/gnv-gas-vehicular/cilindros-gnv": {
       "id": 326,
-      "nombre": "Cilindros GNV"
+      "nombre": "Cilindros GNV",
+      "url": "/carros/motor-y-transmision/gnv--gas-vehicular-/cilindros-gnv"
     },
     "/carros/motor-y-transmision/gnv-gas-vehicular/inyectores-y-rieles-gnv": {
       "id": 325,
-      "nombre": "Inyectores y rieles GNV"
+      "nombre": "Inyectores y rieles GNV",
+      "url": "/carros/motor-y-transmision/gnv--gas-vehicular-/inyectores-y-rieles-gnv"
     },
     "/carros/motor-y-transmision/gnv-gas-vehicular/kits-de-conversion-a-gnv": {
       "id": 323,
-      "nombre": "Kits de conversión a GNV"
+      "nombre": "Kits de conversión a GNV",
+      "url": "/carros/motor-y-transmision/gnv--gas-vehicular-/kits-de-conversion-a-gnv"
     },
     "/carros/motor-y-transmision/gnv-gas-vehicular/mangueras-y-valvulas-gnv": {
       "id": 327,
-      "nombre": "Mangueras y válvulas GNV"
+      "nombre": "Mangueras y válvulas GNV",
+      "url": "/carros/motor-y-transmision/gnv--gas-vehicular-/mangueras-y-valvulas-gnv"
     },
     "/carros/motor-y-transmision/gnv-gas-vehicular/reguladores-gnv": {
       "id": 324,
-      "nombre": "Reguladores GNV"
+      "nombre": "Reguladores GNV",
+      "url": "/carros/motor-y-transmision/gnv--gas-vehicular-/reguladores-gnv"
     },
     "/carros/motor-y-transmision/partes-plasticas-de-motor": {
       "id": 318,
-      "nombre": "Partes plásticas de motor"
+      "nombre": "Partes plásticas de motor",
+      "url": "/carros/motor-y-transmision/partes-plasticas-de-motor"
     },
     "/carros/motor-y-transmision/partes-plasticas-de-motor/carcasas-de-correa-y-ductos": {
       "id": 321,
-      "nombre": "Carcasas de correa y ductos"
+      "nombre": "Carcasas de correa y ductos",
+      "url": "/carros/motor-y-transmision/partes-plasticas-de-motor/carcasas-de-correa-y-ductos"
     },
     "/carros/motor-y-transmision/partes-plasticas-de-motor/guardapolvos-y-protectores-de-motor": {
       "id": 320,
-      "nombre": "Guardapolvos y protectores de motor"
+      "nombre": "Guardapolvos y protectores de motor",
+      "url": "/carros/motor-y-transmision/partes-plasticas-de-motor/guardapolvos-y-protectores-de-motor"
     },
     "/carros/motor-y-transmision/partes-plasticas-de-motor/tapas-y-cubiertas-de-motor": {
       "id": 319,
-      "nombre": "Tapas y cubiertas de motor"
+      "nombre": "Tapas y cubiertas de motor",
+      "url": "/carros/motor-y-transmision/partes-plasticas-de-motor/tapas-y-cubiertas-de-motor"
     },
     "/carros/motor-y-transmision/refrigeracion": {
       "id": 263,
-      "nombre": "Refrigeración"
+      "nombre": "Refrigeración",
+      "url": "/carros/motor-y-transmision/refrigeracion"
     },
     "/carros/motor-y-transmision/refrigeracion/bombas-de-agua": {
       "id": 265,
-      "nombre": "Bombas de agua"
+      "nombre": "Bombas de agua",
+      "url": "/carros/motor-y-transmision/refrigeracion/bombas-de-agua"
     },
     "/carros/motor-y-transmision/refrigeracion/depositos-de-refrigerante": {
       "id": 269,
-      "nombre": "Depósitos de refrigerante"
+      "nombre": "Depósitos de refrigerante",
+      "url": "/carros/motor-y-transmision/refrigeracion/depositos-de-refrigerante"
     },
     "/carros/motor-y-transmision/refrigeracion/electroventiladores": {
       "id": 267,
-      "nombre": "Electroventiladores"
+      "nombre": "Electroventiladores",
+      "url": "/carros/motor-y-transmision/refrigeracion/electroventiladores"
     },
     "/carros/motor-y-transmision/refrigeracion/mangueras-de-refrigeracion": {
       "id": 268,
-      "nombre": "Mangueras de refrigeración"
+      "nombre": "Mangueras de refrigeración",
+      "url": "/carros/motor-y-transmision/refrigeracion/mangueras-de-refrigeracion"
     },
     "/carros/motor-y-transmision/refrigeracion/radiadores": {
       "id": 264,
-      "nombre": "Radiadores"
+      "nombre": "Radiadores",
+      "url": "/carros/motor-y-transmision/refrigeracion/radiadores"
     },
     "/carros/motor-y-transmision/refrigeracion/radiadores-de-aceite": {
       "id": 271,
-      "nombre": "Radiadores de aceite"
+      "nombre": "Radiadores de aceite",
+      "url": "/carros/motor-y-transmision/refrigeracion/radiadores-de-aceite"
     },
     "/carros/motor-y-transmision/refrigeracion/tapas-de-radiador": {
       "id": 270,
-      "nombre": "Tapas de radiador"
+      "nombre": "Tapas de radiador",
+      "url": "/carros/motor-y-transmision/refrigeracion/tapas-de-radiador"
     },
     "/carros/motor-y-transmision/refrigeracion/termostatos": {
       "id": 266,
-      "nombre": "Termostatos"
+      "nombre": "Termostatos",
+      "url": "/carros/motor-y-transmision/refrigeracion/termostatos"
     },
     "/carros/motor-y-transmision/reparticion-distribucion": {
       "id": 258,
-      "nombre": "Repartición (distribución)"
+      "nombre": "Repartición (distribución)",
+      "url": "/carros/motor-y-transmision/reparticion--distribucion-"
     },
     "/carros/motor-y-transmision/reparticion-distribucion/cadenas-de-reparticion": {
       "id": 260,
-      "nombre": "Cadenas de repartición"
+      "nombre": "Cadenas de repartición",
+      "url": "/carros/motor-y-transmision/reparticion--distribucion-/cadenas-de-reparticion"
     },
     "/carros/motor-y-transmision/reparticion-distribucion/correas-de-reparticion": {
       "id": 259,
-      "nombre": "Correas de repartición"
+      "nombre": "Correas de repartición",
+      "url": "/carros/motor-y-transmision/reparticion--distribucion-/correas-de-reparticion"
     },
     "/carros/motor-y-transmision/reparticion-distribucion/kits-de-reparticion": {
       "id": 261,
-      "nombre": "Kits de repartición"
+      "nombre": "Kits de repartición",
+      "url": "/carros/motor-y-transmision/reparticion--distribucion-/kits-de-reparticion"
     },
     "/carros/motor-y-transmision/reparticion-distribucion/tensores-y-guias-de-reparticion": {
       "id": 262,
-      "nombre": "Tensores y guías de repartición"
+      "nombre": "Tensores y guías de repartición",
+      "url": "/carros/motor-y-transmision/reparticion--distribucion-/tensores-y-guias-de-reparticion"
     },
     "/carros/motor-y-transmision/transmision-y-caja": {
       "id": 306,
-      "nombre": "Transmisión y caja"
+      "nombre": "Transmisión y caja",
+      "url": "/carros/motor-y-transmision/transmision-y-caja"
     },
     "/carros/motor-y-transmision/transmision-y-caja/cajas-automaticas-y-convertidores": {
       "id": 308,
-      "nombre": "Cajas automáticas y convertidores"
+      "nombre": "Cajas automáticas y convertidores",
+      "url": "/carros/motor-y-transmision/transmision-y-caja/cajas-automaticas-y-convertidores"
     },
     "/carros/motor-y-transmision/transmision-y-caja/cajas-de-cambios": {
       "id": 307,
-      "nombre": "Cajas de cambios"
+      "nombre": "Cajas de cambios",
+      "url": "/carros/motor-y-transmision/transmision-y-caja/cajas-de-cambios"
     },
     "/carros/motor-y-transmision/transmision-y-caja/cajas-de-transferencia-4x4": {
       "id": 317,
-      "nombre": "Cajas de transferencia 4x4"
+      "nombre": "Cajas de transferencia 4x4",
+      "url": "/carros/motor-y-transmision/transmision-y-caja/cajas-de-transferencia-4x4"
     },
     "/carros/motor-y-transmision/transmision-y-caja/cardanes-y-crucetas": {
       "id": 310,
-      "nombre": "Cardanes y crucetas"
+      "nombre": "Cardanes y crucetas",
+      "url": "/carros/motor-y-transmision/transmision-y-caja/cardanes-y-crucetas"
     },
     "/carros/motor-y-transmision/transmision-y-caja/diferenciales": {
       "id": 309,
-      "nombre": "Diferenciales"
+      "nombre": "Diferenciales",
+      "url": "/carros/motor-y-transmision/transmision-y-caja/diferenciales"
     },
     "/carros/motor-y-transmision/transmision-y-caja/ejes-y-homocineticas": {
       "id": 311,
-      "nombre": "Ejes y homocinéticas"
+      "nombre": "Ejes y homocinéticas",
+      "url": "/carros/motor-y-transmision/transmision-y-caja/ejes-y-homocineticas"
     },
     "/carros/motor-y-transmision/transmision-y-caja/retenedores-de-caja": {
       "id": 313,
-      "nombre": "Retenedores de caja"
+      "nombre": "Retenedores de caja",
+      "url": "/carros/motor-y-transmision/transmision-y-caja/retenedores-de-caja"
     },
     "/carros/motor-y-transmision/transmision-y-caja/selectoras-y-guayas-de-cambios": {
       "id": 315,
-      "nombre": "Selectoras y guayas de cambios"
+      "nombre": "Selectoras y guayas de cambios",
+      "url": "/carros/motor-y-transmision/transmision-y-caja/selectoras-y-guayas-de-cambios"
     },
     "/carros/motor-y-transmision/transmision-y-caja/sincronizadores-y-pinones": {
       "id": 312,
-      "nombre": "Sincronizadores y piñones"
+      "nombre": "Sincronizadores y piñones",
+      "url": "/carros/motor-y-transmision/transmision-y-caja/sincronizadores-y-pinones"
     },
     "/carros/motor-y-transmision/transmision-y-caja/soportes-de-caja": {
       "id": 314,
-      "nombre": "Soportes de caja"
+      "nombre": "Soportes de caja",
+      "url": "/carros/motor-y-transmision/transmision-y-caja/soportes-de-caja"
     },
     "/carros/motor-y-transmision/transmision-y-caja/volantes-de-motor": {
       "id": 316,
-      "nombre": "Volantes de motor"
+      "nombre": "Volantes de motor",
+      "url": "/carros/motor-y-transmision/transmision-y-caja/volantes-de-motor"
     },
     "/carros/motor-y-transmision/turbo-e-intercooler": {
       "id": 272,
-      "nombre": "Turbo e intercooler"
+      "nombre": "Turbo e intercooler",
+      "url": "/carros/motor-y-transmision/turbo-e-intercooler"
     },
     "/carros/motor-y-transmision/turbo-e-intercooler/intercoolers": {
       "id": 274,
-      "nombre": "Intercoolers"
+      "nombre": "Intercoolers",
+      "url": "/carros/motor-y-transmision/turbo-e-intercooler/intercoolers"
     },
     "/carros/motor-y-transmision/turbo-e-intercooler/mangueras-de-turbo-e-intercooler": {
       "id": 275,
-      "nombre": "Mangueras de turbo e intercooler"
+      "nombre": "Mangueras de turbo e intercooler",
+      "url": "/carros/motor-y-transmision/turbo-e-intercooler/mangueras-de-turbo-e-intercooler"
     },
     "/carros/motor-y-transmision/turbo-e-intercooler/turbos": {
       "id": 273,
-      "nombre": "Turbos"
+      "nombre": "Turbos",
+      "url": "/carros/motor-y-transmision/turbo-e-intercooler/turbos"
     },
     "/carros/motor-y-transmision/turbo-e-intercooler/valvulas-de-alivio-blow-off": {
       "id": 276,
-      "nombre": "Válvulas de alivio (blow-off)"
+      "nombre": "Válvulas de alivio (blow-off)",
+      "url": "/carros/motor-y-transmision/turbo-e-intercooler/valvulas-de-alivio--blow-off-"
     },
     "/carros/suspension-y-direccion": {
       "id": 204,
-      "nombre": "Suspensión y dirección"
+      "nombre": "Suspensión y dirección",
+      "url": "/carros/suspension-y-direccion"
     },
     "/carros/suspension-y-direccion/amortiguadores": {
       "id": 205,
-      "nombre": "Amortiguadores"
+      "nombre": "Amortiguadores",
+      "url": "/carros/suspension-y-direccion/amortiguadores"
     },
     "/carros/suspension-y-direccion/axiales-brazos-axiales": {
       "id": 208,
-      "nombre": "Axiales (brazos axiales)"
+      "nombre": "Axiales (brazos axiales)",
+      "url": "/carros/suspension-y-direccion/axiales--brazos-axiales-"
     },
     "/carros/suspension-y-direccion/balineras-de-rueda": {
       "id": 213,
-      "nombre": "Balineras de rueda"
+      "nombre": "Balineras de rueda",
+      "url": "/carros/suspension-y-direccion/balineras-de-rueda"
     },
     "/carros/suspension-y-direccion/ballestas-muelles-de-hoja": {
       "id": 227,
-      "nombre": "Ballestas (muelles de hoja)"
+      "nombre": "Ballestas (muelles de hoja)",
+      "url": "/carros/suspension-y-direccion/ballestas--muelles-de-hoja-"
     },
     "/carros/suspension-y-direccion/barras-estabilizadoras": {
       "id": 211,
-      "nombre": "Barras estabilizadoras"
+      "nombre": "Barras estabilizadoras",
+      "url": "/carros/suspension-y-direccion/barras-estabilizadoras"
     },
     "/carros/suspension-y-direccion/bombas-de-direccion-hidraulica": {
       "id": 217,
-      "nombre": "Bombas de dirección hidráulica"
+      "nombre": "Bombas de dirección hidráulica",
+      "url": "/carros/suspension-y-direccion/bombas-de-direccion-hidraulica"
     },
     "/carros/suspension-y-direccion/bujes": {
       "id": 209,
-      "nombre": "Bujes"
+      "nombre": "Bujes",
+      "url": "/carros/suspension-y-direccion/bujes"
     },
     "/carros/suspension-y-direccion/cajas-de-direccion-cremalleras": {
       "id": 216,
-      "nombre": "Cajas de dirección (cremalleras)"
+      "nombre": "Cajas de dirección (cremalleras)",
+      "url": "/carros/suspension-y-direccion/cajas-de-direccion--cremalleras-"
     },
     "/carros/suspension-y-direccion/coilovers-y-suspension-deportiva": {
       "id": 226,
-      "nombre": "Coilovers y suspensión deportiva"
+      "nombre": "Coilovers y suspensión deportiva",
+      "url": "/carros/suspension-y-direccion/coilovers-y-suspension-deportiva"
     },
     "/carros/suspension-y-direccion/columnas-y-crucetas-de-direccion": {
       "id": 219,
-      "nombre": "Columnas y crucetas de dirección"
+      "nombre": "Columnas y crucetas de dirección",
+      "url": "/carros/suspension-y-direccion/columnas-y-crucetas-de-direccion"
     },
     "/carros/suspension-y-direccion/copas-bases-de-amortiguador": {
       "id": 221,
-      "nombre": "Copas (bases) de amortiguador"
+      "nombre": "Copas (bases) de amortiguador",
+      "url": "/carros/suspension-y-direccion/copas--bases--de-amortiguador"
     },
     "/carros/suspension-y-direccion/guardapolvos-y-fuelles": {
       "id": 222,
-      "nombre": "Guardapolvos y fuelles"
+      "nombre": "Guardapolvos y fuelles",
+      "url": "/carros/suspension-y-direccion/guardapolvos-y-fuelles"
     },
     "/carros/suspension-y-direccion/kits-de-tren-delantero": {
       "id": 224,
-      "nombre": "Kits de tren delantero"
+      "nombre": "Kits de tren delantero",
+      "url": "/carros/suspension-y-direccion/kits-de-tren-delantero"
     },
     "/carros/suspension-y-direccion/links-de-estabilizadora": {
       "id": 212,
-      "nombre": "Links de estabilizadora"
+      "nombre": "Links de estabilizadora",
+      "url": "/carros/suspension-y-direccion/links-de-estabilizadora"
     },
     "/carros/suspension-y-direccion/mangueras-de-direccion-hidraulica": {
       "id": 218,
-      "nombre": "Mangueras de dirección hidráulica"
+      "nombre": "Mangueras de dirección hidráulica",
+      "url": "/carros/suspension-y-direccion/mangueras-de-direccion-hidraulica"
     },
     "/carros/suspension-y-direccion/manzanas-de-rueda-cubos": {
       "id": 214,
-      "nombre": "Manzanas de rueda (cubos)"
+      "nombre": "Manzanas de rueda (cubos)",
+      "url": "/carros/suspension-y-direccion/manzanas-de-rueda--cubos-"
     },
     "/carros/suspension-y-direccion/puntas-de-eje-manguetas": {
       "id": 215,
-      "nombre": "Puntas de eje (manguetas)"
+      "nombre": "Puntas de eje (manguetas)",
+      "url": "/carros/suspension-y-direccion/puntas-de-eje--manguetas-"
     },
     "/carros/suspension-y-direccion/resortes-espirales": {
       "id": 206,
-      "nombre": "Resortes (espirales)"
+      "nombre": "Resortes (espirales)",
+      "url": "/carros/suspension-y-direccion/resortes--espirales-"
     },
     "/carros/suspension-y-direccion/rotulas": {
       "id": 207,
-      "nombre": "Rótulas"
+      "nombre": "Rótulas",
+      "url": "/carros/suspension-y-direccion/rotulas"
     },
     "/carros/suspension-y-direccion/suspension-neumatica-bolsas-de-aire": {
       "id": 225,
-      "nombre": "Suspensión neumática (bolsas de aire)"
+      "nombre": "Suspensión neumática (bolsas de aire)",
+      "url": "/carros/suspension-y-direccion/suspension-neumatica--bolsas-de-aire-"
     },
     "/carros/suspension-y-direccion/terminales-de-direccion": {
       "id": 220,
-      "nombre": "Terminales de dirección"
+      "nombre": "Terminales de dirección",
+      "url": "/carros/suspension-y-direccion/terminales-de-direccion"
     },
     "/carros/suspension-y-direccion/tijeras": {
       "id": 210,
-      "nombre": "Tijeras"
+      "nombre": "Tijeras",
+      "url": "/carros/suspension-y-direccion/tijeras"
     },
     "/carros/suspension-y-direccion/topes-de-amortiguador": {
       "id": 223,
-      "nombre": "Topes de amortiguador"
+      "nombre": "Topes de amortiguador",
+      "url": "/carros/suspension-y-direccion/topes-de-amortiguador"
     },
     "/carros/tecnologia-y-seguridad": {
       "id": 431,
-      "nombre": "Tecnología y seguridad"
+      "nombre": "Tecnología y seguridad",
+      "url": "/carros/tecnologia-y-seguridad"
     },
     "/carros/tecnologia-y-seguridad/seguridad": {
       "id": 440,
-      "nombre": "Seguridad"
+      "nombre": "Seguridad",
+      "url": "/carros/tecnologia-y-seguridad/seguridad"
     },
     "/carros/tecnologia-y-seguridad/seguridad/alarmas": {
       "id": 441,
-      "nombre": "Alarmas"
+      "nombre": "Alarmas",
+      "url": "/carros/tecnologia-y-seguridad/seguridad/alarmas"
     },
     "/carros/tecnologia-y-seguridad/seguridad/alcoholimetros": {
       "id": 451,
-      "nombre": "Alcoholímetros"
+      "nombre": "Alcoholímetros",
+      "url": "/carros/tecnologia-y-seguridad/seguridad/alcoholimetros"
     },
     "/carros/tecnologia-y-seguridad/seguridad/botiquines": {
       "id": 448,
-      "nombre": "Botiquines"
+      "nombre": "Botiquines",
+      "url": "/carros/tecnologia-y-seguridad/seguridad/botiquines"
     },
     "/carros/tecnologia-y-seguridad/seguridad/cerraduras-y-bloqueos": {
       "id": 444,
-      "nombre": "Cerraduras y bloqueos"
+      "nombre": "Cerraduras y bloqueos",
+      "url": "/carros/tecnologia-y-seguridad/seguridad/cerraduras-y-bloqueos"
     },
     "/carros/tecnologia-y-seguridad/seguridad/chalecos-reflectivos": {
       "id": 450,
-      "nombre": "Chalecos reflectivos"
+      "nombre": "Chalecos reflectivos",
+      "url": "/carros/tecnologia-y-seguridad/seguridad/chalecos-reflectivos"
     },
     "/carros/tecnologia-y-seguridad/seguridad/extintores": {
       "id": 446,
-      "nombre": "Extintores"
+      "nombre": "Extintores",
+      "url": "/carros/tecnologia-y-seguridad/seguridad/extintores"
     },
     "/carros/tecnologia-y-seguridad/seguridad/inmovilizadores": {
       "id": 442,
-      "nombre": "Inmovilizadores"
+      "nombre": "Inmovilizadores",
+      "url": "/carros/tecnologia-y-seguridad/seguridad/inmovilizadores"
     },
     "/carros/tecnologia-y-seguridad/seguridad/kits-de-carretera": {
       "id": 449,
-      "nombre": "Kits de carretera"
+      "nombre": "Kits de carretera",
+      "url": "/carros/tecnologia-y-seguridad/seguridad/kits-de-carretera"
     },
     "/carros/tecnologia-y-seguridad/seguridad/rastreo-gps": {
       "id": 443,
-      "nombre": "Rastreo GPS"
+      "nombre": "Rastreo GPS",
+      "url": "/carros/tecnologia-y-seguridad/seguridad/rastreo-gps"
     },
     "/carros/tecnologia-y-seguridad/seguridad/trabavolantes-y-trabapedales": {
       "id": 445,
-      "nombre": "Trabavolantes y trabapedales"
+      "nombre": "Trabavolantes y trabapedales",
+      "url": "/carros/tecnologia-y-seguridad/seguridad/trabavolantes-y-trabapedales"
     },
     "/carros/tecnologia-y-seguridad/seguridad/triangulos": {
       "id": 447,
-      "nombre": "Triángulos"
+      "nombre": "Triángulos",
+      "url": "/carros/tecnologia-y-seguridad/seguridad/triangulos"
     },
     "/carros/tecnologia-y-seguridad/tecnologia-y-conectividad": {
       "id": 432,
-      "nombre": "Tecnología y conectividad"
+      "nombre": "Tecnología y conectividad",
+      "url": "/carros/tecnologia-y-seguridad/tecnologia-y-conectividad"
     },
     "/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/adaptadores-bluetooth": {
       "id": 438,
-      "nombre": "Adaptadores Bluetooth"
+      "nombre": "Adaptadores Bluetooth",
+      "url": "/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/adaptadores-bluetooth"
     },
     "/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/camaras-de-reversa": {
       "id": 434,
-      "nombre": "Cámaras de reversa"
+      "nombre": "Cámaras de reversa",
+      "url": "/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/camaras-de-reversa"
     },
     "/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/camaras-dvr-y-de-seguridad": {
       "id": 435,
-      "nombre": "Cámaras DVR y de seguridad"
+      "nombre": "Cámaras DVR y de seguridad",
+      "url": "/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/camaras-dvr-y-de-seguridad"
     },
     "/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/cargadores-y-cables-para-electricos-e-hibridos": {
       "id": 439,
-      "nombre": "Cargadores y cables para eléctricos e híbridos"
+      "nombre": "Cargadores y cables para eléctricos e híbridos",
+      "url": "/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/cargadores-y-cables-para-electricos-e-hibridos"
     },
     "/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/sensores-de-parqueo": {
       "id": 436,
-      "nombre": "Sensores de parqueo"
+      "nombre": "Sensores de parqueo",
+      "url": "/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/sensores-de-parqueo"
     },
     "/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/sensores-de-presion-de-llantas-tpms": {
       "id": 437,
-      "nombre": "Sensores de presión de llantas (TPMS)"
+      "nombre": "Sensores de presión de llantas (TPMS)",
+      "url": "/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/sensores-de-presion-de-llantas--tpms-"
     },
     "/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/sistemas-android-y-carplay": {
       "id": 433,
-      "nombre": "Sistemas Android y CarPlay"
+      "nombre": "Sistemas Android y CarPlay",
+      "url": "/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/sistemas-android-y-carplay"
     },
     "/herramientas": {
       "id": 610,
-      "nombre": "Herramientas"
+      "nombre": "Herramientas",
+      "url": "/herramientas"
     },
     "/herramientas/consumibles-de-taller": {
       "id": 668,
-      "nombre": "Consumibles de taller"
+      "nombre": "Consumibles de taller",
+      "url": "/herramientas/consumibles-de-taller"
     },
     "/herramientas/consumibles-de-taller/abrazaderas": {
       "id": 672,
-      "nombre": "Abrazaderas"
+      "nombre": "Abrazaderas",
+      "url": "/herramientas/consumibles-de-taller/abrazaderas"
     },
     "/herramientas/consumibles-de-taller/aerosoles": {
       "id": 678,
-      "nombre": "Aerosoles"
+      "nombre": "Aerosoles",
+      "url": "/herramientas/consumibles-de-taller/aerosoles"
     },
     "/herramientas/consumibles-de-taller/bridas": {
       "id": 674,
-      "nombre": "Bridas"
+      "nombre": "Bridas",
+      "url": "/herramientas/consumibles-de-taller/bridas"
     },
     "/herramientas/consumibles-de-taller/cintas": {
       "id": 671,
-      "nombre": "Cintas"
+      "nombre": "Cintas",
+      "url": "/herramientas/consumibles-de-taller/cintas"
     },
     "/herramientas/consumibles-de-taller/empaques-genericos": {
       "id": 679,
-      "nombre": "Empaques genéricos"
+      "nombre": "Empaques genéricos",
+      "url": "/herramientas/consumibles-de-taller/empaques-genericos"
     },
     "/herramientas/consumibles-de-taller/guantes": {
       "id": 669,
-      "nombre": "Guantes"
+      "nombre": "Guantes",
+      "url": "/herramientas/consumibles-de-taller/guantes"
     },
     "/herramientas/consumibles-de-taller/limpiadores-tecnicos": {
       "id": 677,
-      "nombre": "Limpiadores técnicos"
+      "nombre": "Limpiadores técnicos",
+      "url": "/herramientas/consumibles-de-taller/limpiadores-tecnicos"
     },
     "/herramientas/consumibles-de-taller/lubricantes-tecnicos": {
       "id": 676,
-      "nombre": "Lubricantes técnicos"
+      "nombre": "Lubricantes técnicos",
+      "url": "/herramientas/consumibles-de-taller/lubricantes-tecnicos"
     },
     "/herramientas/consumibles-de-taller/panos": {
       "id": 670,
-      "nombre": "Paños"
+      "nombre": "Paños",
+      "url": "/herramientas/consumibles-de-taller/panos"
     },
     "/herramientas/consumibles-de-taller/pinturas-y-retoques": {
       "id": 681,
-      "nombre": "Pinturas y retoques"
+      "nombre": "Pinturas y retoques",
+      "url": "/herramientas/consumibles-de-taller/pinturas-y-retoques"
     },
     "/herramientas/consumibles-de-taller/siliconas-y-pegantes": {
       "id": 675,
-      "nombre": "Siliconas y pegantes"
+      "nombre": "Siliconas y pegantes",
+      "url": "/herramientas/consumibles-de-taller/siliconas-y-pegantes"
     },
     "/herramientas/consumibles-de-taller/terminales-electricos": {
       "id": 680,
-      "nombre": "Terminales eléctricos"
+      "nombre": "Terminales eléctricos",
+      "url": "/herramientas/consumibles-de-taller/terminales-electricos"
     },
     "/herramientas/consumibles-de-taller/tornilleria": {
       "id": 673,
-      "nombre": "Tornillería"
+      "nombre": "Tornillería",
+      "url": "/herramientas/consumibles-de-taller/tornilleria"
     },
     "/herramientas/cuidado-y-limpieza": {
       "id": 644,
-      "nombre": "Cuidado y limpieza"
+      "nombre": "Cuidado y limpieza",
+      "url": "/herramientas/cuidado-y-limpieza"
     },
     "/herramientas/cuidado-y-limpieza/abrillantadores": {
       "id": 663,
-      "nombre": "Abrillantadores"
+      "nombre": "Abrillantadores",
+      "url": "/herramientas/cuidado-y-limpieza/abrillantadores"
     },
     "/herramientas/cuidado-y-limpieza/ambientadores-y-perfumes": {
       "id": 664,
-      "nombre": "Ambientadores y perfumes"
+      "nombre": "Ambientadores y perfumes",
+      "url": "/herramientas/cuidado-y-limpieza/ambientadores-y-perfumes"
     },
     "/herramientas/cuidado-y-limpieza/anticorrosivos": {
       "id": 665,
-      "nombre": "Anticorrosivos"
+      "nombre": "Anticorrosivos",
+      "url": "/herramientas/cuidado-y-limpieza/anticorrosivos"
     },
     "/herramientas/cuidado-y-limpieza/cepillos-y-aplicadores": {
       "id": 660,
-      "nombre": "Cepillos y aplicadores"
+      "nombre": "Cepillos y aplicadores",
+      "url": "/herramientas/cuidado-y-limpieza/cepillos-y-aplicadores"
     },
     "/herramientas/cuidado-y-limpieza/ceras": {
       "id": 653,
-      "nombre": "Ceras"
+      "nombre": "Ceras",
+      "url": "/herramientas/cuidado-y-limpieza/ceras"
     },
     "/herramientas/cuidado-y-limpieza/coatings": {
       "id": 655,
-      "nombre": "Coatings"
+      "nombre": "Coatings",
+      "url": "/herramientas/cuidado-y-limpieza/coatings"
     },
     "/herramientas/cuidado-y-limpieza/desengrasantes": {
       "id": 646,
-      "nombre": "Desengrasantes"
+      "nombre": "Desengrasantes",
+      "url": "/herramientas/cuidado-y-limpieza/desengrasantes"
     },
     "/herramientas/cuidado-y-limpieza/hidrofobicos": {
       "id": 656,
-      "nombre": "Hidrofóbicos"
+      "nombre": "Hidrofóbicos",
+      "url": "/herramientas/cuidado-y-limpieza/hidrofobicos"
     },
     "/herramientas/cuidado-y-limpieza/kits-de-limpieza": {
       "id": 666,
-      "nombre": "Kits de limpieza"
+      "nombre": "Kits de limpieza",
+      "url": "/herramientas/cuidado-y-limpieza/kits-de-limpieza"
     },
     "/herramientas/cuidado-y-limpieza/limpiadores-de-cadena": {
       "id": 667,
-      "nombre": "Limpiadores de cadena"
+      "nombre": "Limpiadores de cadena",
+      "url": "/herramientas/cuidado-y-limpieza/limpiadores-de-cadena"
     },
     "/herramientas/cuidado-y-limpieza/limpiadores-de-motor": {
       "id": 650,
-      "nombre": "Limpiadores de motor"
+      "nombre": "Limpiadores de motor",
+      "url": "/herramientas/cuidado-y-limpieza/limpiadores-de-motor"
     },
     "/herramientas/cuidado-y-limpieza/limpiadores-de-rines": {
       "id": 651,
-      "nombre": "Limpiadores de rines"
+      "nombre": "Limpiadores de rines",
+      "url": "/herramientas/cuidado-y-limpieza/limpiadores-de-rines"
     },
     "/herramientas/cuidado-y-limpieza/limpiadores-de-tapiceria-y-cuero": {
       "id": 649,
-      "nombre": "Limpiadores de tapicería y cuero"
+      "nombre": "Limpiadores de tapicería y cuero",
+      "url": "/herramientas/cuidado-y-limpieza/limpiadores-de-tapiceria-y-cuero"
     },
     "/herramientas/cuidado-y-limpieza/limpiadores-interiores": {
       "id": 648,
-      "nombre": "Limpiadores interiores"
+      "nombre": "Limpiadores interiores",
+      "url": "/herramientas/cuidado-y-limpieza/limpiadores-interiores"
     },
     "/herramientas/cuidado-y-limpieza/limpiavidrios": {
       "id": 647,
-      "nombre": "Limpiavidrios"
+      "nombre": "Limpiavidrios",
+      "url": "/herramientas/cuidado-y-limpieza/limpiavidrios"
     },
     "/herramientas/cuidado-y-limpieza/microfibras": {
       "id": 659,
-      "nombre": "Microfibras"
+      "nombre": "Microfibras",
+      "url": "/herramientas/cuidado-y-limpieza/microfibras"
     },
     "/herramientas/cuidado-y-limpieza/pads": {
       "id": 662,
-      "nombre": "Pads"
+      "nombre": "Pads",
+      "url": "/herramientas/cuidado-y-limpieza/pads"
     },
     "/herramientas/cuidado-y-limpieza/protectores-uv": {
       "id": 657,
-      "nombre": "Protectores UV"
+      "nombre": "Protectores UV",
+      "url": "/herramientas/cuidado-y-limpieza/protectores-uv"
     },
     "/herramientas/cuidado-y-limpieza/pulimentos-y-compuestos-rubbing": {
       "id": 661,
-      "nombre": "Pulimentos y compuestos (rubbing)"
+      "nombre": "Pulimentos y compuestos (rubbing)",
+      "url": "/herramientas/cuidado-y-limpieza/pulimentos-y-compuestos--rubbing-"
     },
     "/herramientas/cuidado-y-limpieza/quita-rayones-y-restauradores-de-pintura": {
       "id": 658,
-      "nombre": "Quita rayones y restauradores de pintura"
+      "nombre": "Quita rayones y restauradores de pintura",
+      "url": "/herramientas/cuidado-y-limpieza/quita-rayones-y-restauradores-de-pintura"
     },
     "/herramientas/cuidado-y-limpieza/selladores": {
       "id": 654,
-      "nombre": "Selladores"
+      "nombre": "Selladores",
+      "url": "/herramientas/cuidado-y-limpieza/selladores"
     },
     "/herramientas/cuidado-y-limpieza/shampoo": {
       "id": 645,
-      "nombre": "Shampoo"
+      "nombre": "Shampoo",
+      "url": "/herramientas/cuidado-y-limpieza/shampoo"
     },
     "/herramientas/cuidado-y-limpieza/siliconas-y-renovadores-de-llantas": {
       "id": 652,
-      "nombre": "Siliconas y renovadores de llantas"
+      "nombre": "Siliconas y renovadores de llantas",
+      "url": "/herramientas/cuidado-y-limpieza/siliconas-y-renovadores-de-llantas"
     },
     "/herramientas/diagnostico-y-medicion": {
       "id": 638,
-      "nombre": "Diagnóstico y medición"
+      "nombre": "Diagnóstico y medición",
+      "url": "/herramientas/diagnostico-y-medicion"
     },
     "/herramientas/diagnostico-y-medicion/calibradores-y-micrometros": {
       "id": 641,
-      "nombre": "Calibradores y micrómetros"
+      "nombre": "Calibradores y micrómetros",
+      "url": "/herramientas/diagnostico-y-medicion/calibradores-y-micrometros"
     },
     "/herramientas/diagnostico-y-medicion/compresimetros": {
       "id": 643,
-      "nombre": "Compresímetros"
+      "nombre": "Compresímetros",
+      "url": "/herramientas/diagnostico-y-medicion/compresimetros"
     },
     "/herramientas/diagnostico-y-medicion/escaneres-y-equipos-de-diagnostico": {
       "id": 639,
-      "nombre": "Escáneres y equipos de diagnóstico"
+      "nombre": "Escáneres y equipos de diagnóstico",
+      "url": "/herramientas/diagnostico-y-medicion/escaneres-y-equipos-de-diagnostico"
     },
     "/herramientas/diagnostico-y-medicion/lamparas-de-tiempo": {
       "id": 642,
-      "nombre": "Lámparas de tiempo"
+      "nombre": "Lámparas de tiempo",
+      "url": "/herramientas/diagnostico-y-medicion/lamparas-de-tiempo"
     },
     "/herramientas/diagnostico-y-medicion/multimetros-y-probadores-electricos": {
       "id": 640,
-      "nombre": "Multímetros y probadores eléctricos"
+      "nombre": "Multímetros y probadores eléctricos",
+      "url": "/herramientas/diagnostico-y-medicion/multimetros-y-probadores-electricos"
     },
     "/herramientas/equipos-de-lavado-y-pulido": {
       "id": 682,
-      "nombre": "Equipos de lavado y pulido"
+      "nombre": "Equipos de lavado y pulido",
+      "url": "/herramientas/equipos-de-lavado-y-pulido"
     },
     "/herramientas/equipos-de-lavado-y-pulido/aspiradoras": {
       "id": 685,
-      "nombre": "Aspiradoras"
+      "nombre": "Aspiradoras",
+      "url": "/herramientas/equipos-de-lavado-y-pulido/aspiradoras"
     },
     "/herramientas/equipos-de-lavado-y-pulido/hidrolavadoras": {
       "id": 683,
-      "nombre": "Hidrolavadoras"
+      "nombre": "Hidrolavadoras",
+      "url": "/herramientas/equipos-de-lavado-y-pulido/hidrolavadoras"
     },
     "/herramientas/equipos-de-lavado-y-pulido/polichadoras": {
       "id": 684,
-      "nombre": "Polichadoras"
+      "nombre": "Polichadoras",
+      "url": "/herramientas/equipos-de-lavado-y-pulido/polichadoras"
     },
     "/herramientas/equipos-de-taller": {
       "id": 628,
-      "nombre": "Equipos de taller"
+      "nombre": "Equipos de taller",
+      "url": "/herramientas/equipos-de-taller"
     },
     "/herramientas/equipos-de-taller/camillas-de-mecanico": {
       "id": 631,
-      "nombre": "Camillas de mecánico"
+      "nombre": "Camillas de mecánico",
+      "url": "/herramientas/equipos-de-taller/camillas-de-mecanico"
     },
     "/herramientas/equipos-de-taller/cargadores-y-arrancadores-de-bateria": {
       "id": 635,
-      "nombre": "Cargadores y arrancadores de batería"
+      "nombre": "Cargadores y arrancadores de batería",
+      "url": "/herramientas/equipos-de-taller/cargadores-y-arrancadores-de-bateria"
     },
     "/herramientas/equipos-de-taller/elevadores": {
       "id": 630,
-      "nombre": "Elevadores"
+      "nombre": "Elevadores",
+      "url": "/herramientas/equipos-de-taller/elevadores"
     },
     "/herramientas/equipos-de-taller/gatos-y-torres": {
       "id": 629,
-      "nombre": "Gatos y torres"
+      "nombre": "Gatos y torres",
+      "url": "/herramientas/equipos-de-taller/gatos-y-torres"
     },
     "/herramientas/equipos-de-taller/gruas-de-motor": {
       "id": 633,
-      "nombre": "Grúas de motor"
+      "nombre": "Grúas de motor",
+      "url": "/herramientas/equipos-de-taller/gruas-de-motor"
     },
     "/herramientas/equipos-de-taller/infladores-y-manometros-de-llanta": {
       "id": 636,
-      "nombre": "Infladores y manómetros de llanta"
+      "nombre": "Infladores y manómetros de llanta",
+      "url": "/herramientas/equipos-de-taller/infladores-y-manometros-de-llanta"
     },
     "/herramientas/equipos-de-taller/montallantas-y-despinche": {
       "id": 637,
-      "nombre": "Montallantas y despinche"
+      "nombre": "Montallantas y despinche",
+      "url": "/herramientas/equipos-de-taller/montallantas-y-despinche"
     },
     "/herramientas/equipos-de-taller/prensas-hidraulicas": {
       "id": 632,
-      "nombre": "Prensas hidráulicas"
+      "nombre": "Prensas hidráulicas",
+      "url": "/herramientas/equipos-de-taller/prensas-hidraulicas"
     },
     "/herramientas/equipos-de-taller/winches": {
       "id": 634,
-      "nombre": "Winches"
+      "nombre": "Winches",
+      "url": "/herramientas/equipos-de-taller/winches"
     },
     "/herramientas/herramientas-electricas-y-neumaticas": {
       "id": 621,
-      "nombre": "Herramientas eléctricas y neumáticas"
+      "nombre": "Herramientas eléctricas y neumáticas",
+      "url": "/herramientas/herramientas-electricas-y-neumaticas"
     },
     "/herramientas/herramientas-electricas-y-neumaticas/compresores-de-aire": {
       "id": 626,
-      "nombre": "Compresores de aire"
+      "nombre": "Compresores de aire",
+      "url": "/herramientas/herramientas-electricas-y-neumaticas/compresores-de-aire"
     },
     "/herramientas/herramientas-electricas-y-neumaticas/esmeriles-y-lijadoras": {
       "id": 623,
-      "nombre": "Esmeriles y lijadoras"
+      "nombre": "Esmeriles y lijadoras",
+      "url": "/herramientas/herramientas-electricas-y-neumaticas/esmeriles-y-lijadoras"
     },
     "/herramientas/herramientas-electricas-y-neumaticas/herramientas-neumaticas": {
       "id": 625,
-      "nombre": "Herramientas neumáticas"
+      "nombre": "Herramientas neumáticas",
+      "url": "/herramientas/herramientas-electricas-y-neumaticas/herramientas-neumaticas"
     },
     "/herramientas/herramientas-electricas-y-neumaticas/pistolas-de-calor-y-cautines": {
       "id": 627,
-      "nombre": "Pistolas de calor y cautines"
+      "nombre": "Pistolas de calor y cautines",
+      "url": "/herramientas/herramientas-electricas-y-neumaticas/pistolas-de-calor-y-cautines"
     },
     "/herramientas/herramientas-electricas-y-neumaticas/pistolas-de-impacto": {
       "id": 624,
-      "nombre": "Pistolas de impacto"
+      "nombre": "Pistolas de impacto",
+      "url": "/herramientas/herramientas-electricas-y-neumaticas/pistolas-de-impacto"
     },
     "/herramientas/herramientas-electricas-y-neumaticas/taladros": {
       "id": 622,
-      "nombre": "Taladros"
+      "nombre": "Taladros",
+      "url": "/herramientas/herramientas-electricas-y-neumaticas/taladros"
     },
     "/herramientas/herramientas-manuales": {
       "id": 611,
-      "nombre": "Herramientas manuales"
+      "nombre": "Herramientas manuales",
+      "url": "/herramientas/herramientas-manuales"
     },
     "/herramientas/herramientas-manuales/alicates-y-pinzas": {
       "id": 616,
-      "nombre": "Alicates y pinzas"
+      "nombre": "Alicates y pinzas",
+      "url": "/herramientas/herramientas-manuales/alicates-y-pinzas"
     },
     "/herramientas/herramientas-manuales/destornilladores": {
       "id": 615,
-      "nombre": "Destornilladores"
+      "nombre": "Destornilladores",
+      "url": "/herramientas/herramientas-manuales/destornilladores"
     },
     "/herramientas/herramientas-manuales/extractores-y-herramientas-especiales": {
       "id": 618,
-      "nombre": "Extractores y herramientas especiales"
+      "nombre": "Extractores y herramientas especiales",
+      "url": "/herramientas/herramientas-manuales/extractores-y-herramientas-especiales"
     },
     "/herramientas/herramientas-manuales/kits-de-herramientas": {
       "id": 620,
-      "nombre": "Kits de herramientas"
+      "nombre": "Kits de herramientas",
+      "url": "/herramientas/herramientas-manuales/kits-de-herramientas"
     },
     "/herramientas/herramientas-manuales/llaves-de-cruz": {
       "id": 613,
-      "nombre": "Llaves de cruz"
+      "nombre": "Llaves de cruz",
+      "url": "/herramientas/herramientas-manuales/llaves-de-cruz"
     },
     "/herramientas/herramientas-manuales/llaves-para-filtros": {
       "id": 619,
-      "nombre": "Llaves para filtros"
+      "nombre": "Llaves para filtros",
+      "url": "/herramientas/herramientas-manuales/llaves-para-filtros"
     },
     "/herramientas/herramientas-manuales/llaves-y-copas": {
       "id": 612,
-      "nombre": "Llaves y copas"
+      "nombre": "Llaves y copas",
+      "url": "/herramientas/herramientas-manuales/llaves-y-copas"
     },
     "/herramientas/herramientas-manuales/martillos-y-cinceles": {
       "id": 617,
-      "nombre": "Martillos y cinceles"
+      "nombre": "Martillos y cinceles",
+      "url": "/herramientas/herramientas-manuales/martillos-y-cinceles"
     },
     "/herramientas/herramientas-manuales/torquimetros": {
       "id": 614,
-      "nombre": "Torquímetros"
+      "nombre": "Torquímetros",
+      "url": "/herramientas/herramientas-manuales/torquimetros"
     },
     "/motos": {
       "id": 59,
-      "nombre": "Motos"
+      "nombre": "Motos",
+      "url": "/motos"
     },
     "/motos/accesorios": {
       "id": 553,
-      "nombre": "Accesorios"
+      "nombre": "Accesorios",
+      "url": "/motos/accesorios"
     },
     "/motos/accesorios/alforjas-y-mochilas": {
       "id": 555,
-      "nombre": "Alforjas y mochilas"
+      "nombre": "Alforjas y mochilas",
+      "url": "/motos/accesorios/alforjas-y-mochilas"
     },
     "/motos/accesorios/cargadores-usb": {
       "id": 568,
-      "nombre": "Cargadores USB"
+      "nombre": "Cargadores USB",
+      "url": "/motos/accesorios/cargadores-usb"
     },
     "/motos/accesorios/cubrepunos-y-cubremanos": {
       "id": 562,
-      "nombre": "Cubrepuños y cubremanos"
+      "nombre": "Cubrepuños y cubremanos",
+      "url": "/motos/accesorios/cubrepunos-y-cubremanos"
     },
     "/motos/accesorios/cubrerayos-y-adhesivos": {
       "id": 567,
-      "nombre": "Cubrerayos y adhesivos"
+      "nombre": "Cubrerayos y adhesivos",
+      "url": "/motos/accesorios/cubrerayos-y-adhesivos"
     },
     "/motos/accesorios/cupulas-parabrisas-y-soportes": {
       "id": 560,
-      "nombre": "Cúpulas (parabrisas) y soportes"
+      "nombre": "Cúpulas (parabrisas) y soportes",
+      "url": "/motos/accesorios/cupulas--parabrisas--y-soportes"
     },
     "/motos/accesorios/defensas-mataperros": {
       "id": 557,
-      "nombre": "Defensas (mataperros)"
+      "nombre": "Defensas (mataperros)",
+      "url": "/motos/accesorios/defensas--mataperros-"
     },
     "/motos/accesorios/espejos": {
       "id": 561,
-      "nombre": "Espejos"
+      "nombre": "Espejos",
+      "url": "/motos/accesorios/espejos"
     },
     "/motos/accesorios/forros-de-sillin": {
       "id": 564,
-      "nombre": "Forros de sillín"
+      "nombre": "Forros de sillín",
+      "url": "/motos/accesorios/forros-de-sillin"
     },
     "/motos/accesorios/intercomunicadores": {
       "id": 569,
-      "nombre": "Intercomunicadores"
+      "nombre": "Intercomunicadores",
+      "url": "/motos/accesorios/intercomunicadores"
     },
     "/motos/accesorios/maletas-y-baules": {
       "id": 554,
-      "nombre": "Maletas y baúles"
+      "nombre": "Maletas y baúles",
+      "url": "/motos/accesorios/maletas-y-baules"
     },
     "/motos/accesorios/parlantes": {
       "id": 570,
-      "nombre": "Parlantes"
+      "nombre": "Parlantes",
+      "url": "/motos/accesorios/parlantes"
     },
     "/motos/accesorios/parrillas-y-portamaletas": {
       "id": 556,
-      "nombre": "Parrillas y portamaletas"
+      "nombre": "Parrillas y portamaletas",
+      "url": "/motos/accesorios/parrillas-y-portamaletas"
     },
     "/motos/accesorios/pijamas-cubremotos": {
       "id": 559,
-      "nombre": "Pijamas (cubremotos)"
+      "nombre": "Pijamas (cubremotos)",
+      "url": "/motos/accesorios/pijamas--cubremotos-"
     },
     "/motos/accesorios/pulpos-y-redes": {
       "id": 565,
-      "nombre": "Pulpos y redes"
+      "nombre": "Pulpos y redes",
+      "url": "/motos/accesorios/pulpos-y-redes"
     },
     "/motos/accesorios/rampas-y-caballetes": {
       "id": 566,
-      "nombre": "Rampas y caballetes"
+      "nombre": "Rampas y caballetes",
+      "url": "/motos/accesorios/rampas-y-caballetes"
     },
     "/motos/accesorios/sliders-y-cubrecarter": {
       "id": 558,
-      "nombre": "Sliders y cubrecárter"
+      "nombre": "Sliders y cubrecárter",
+      "url": "/motos/accesorios/sliders-y-cubrecarter"
     },
     "/motos/accesorios/soportes-de-celular": {
       "id": 563,
-      "nombre": "Soportes de celular"
+      "nombre": "Soportes de celular",
+      "url": "/motos/accesorios/soportes-de-celular"
     },
     "/motos/baterias": {
       "id": 90,
-      "nombre": "Baterías"
+      "nombre": "Baterías",
+      "url": "/motos/baterias"
     },
     "/motos/baterias/baterias-para-moto": {
       "id": 179,
-      "nombre": "Baterías para moto"
+      "nombre": "Baterías para moto",
+      "url": "/motos/baterias/baterias-para-moto"
     },
     "/motos/baterias/bornes-y-cables-de-bateria": {
       "id": 180,
-      "nombre": "Bornes y cables de batería"
+      "nombre": "Bornes y cables de batería",
+      "url": "/motos/baterias/bornes-y-cables-de-bateria"
     },
     "/motos/cascos": {
       "id": 526,
-      "nombre": "Cascos"
+      "nombre": "Cascos",
+      "url": "/motos/cascos"
     },
     "/motos/cascos/cascos-abatibles": {
       "id": 528,
-      "nombre": "Cascos abatibles"
+      "nombre": "Cascos abatibles",
+      "url": "/motos/cascos/cascos-abatibles"
     },
     "/motos/cascos/cascos-abiertos": {
       "id": 529,
-      "nombre": "Cascos abiertos"
+      "nombre": "Cascos abiertos",
+      "url": "/motos/cascos/cascos-abiertos"
     },
     "/motos/cascos/cascos-cross": {
       "id": 530,
-      "nombre": "Cascos cross"
+      "nombre": "Cascos cross",
+      "url": "/motos/cascos/cascos-cross"
     },
     "/motos/cascos/cascos-integrales": {
       "id": 527,
-      "nombre": "Cascos integrales"
+      "nombre": "Cascos integrales",
+      "url": "/motos/cascos/cascos-integrales"
     },
     "/motos/cascos/visores-y-repuestos-de-casco": {
       "id": 531,
-      "nombre": "Visores y repuestos de casco"
+      "nombre": "Visores y repuestos de casco",
+      "url": "/motos/cascos/visores-y-repuestos-de-casco"
     },
     "/motos/chasis-y-carroceria": {
       "id": 579,
-      "nombre": "Chasis y carrocería"
+      "nombre": "Chasis y carrocería",
+      "url": "/motos/chasis-y-carroceria"
     },
     "/motos/chasis-y-carroceria/agarraderas": {
       "id": 591,
-      "nombre": "Agarraderas"
+      "nombre": "Agarraderas",
+      "url": "/motos/chasis-y-carroceria/agarraderas"
     },
     "/motos/chasis-y-carroceria/cajas-de-filtro-de-aire": {
       "id": 590,
-      "nombre": "Cajas de filtro de aire"
+      "nombre": "Cajas de filtro de aire",
+      "url": "/motos/chasis-y-carroceria/cajas-de-filtro-de-aire"
     },
     "/motos/chasis-y-carroceria/carenajes-y-plasticos": {
       "id": 580,
-      "nombre": "Carenajes y plásticos"
+      "nombre": "Carenajes y plásticos",
+      "url": "/motos/chasis-y-carroceria/carenajes-y-plasticos"
     },
     "/motos/chasis-y-carroceria/chasis-y-subchasis": {
       "id": 589,
-      "nombre": "Chasis y subchasis"
+      "nombre": "Chasis y subchasis",
+      "url": "/motos/chasis-y-carroceria/chasis-y-subchasis"
     },
     "/motos/chasis-y-carroceria/colines-y-parrillas-traseras": {
       "id": 583,
-      "nombre": "Colines y parrillas traseras"
+      "nombre": "Colines y parrillas traseras",
+      "url": "/motos/chasis-y-carroceria/colines-y-parrillas-traseras"
     },
     "/motos/chasis-y-carroceria/ejes-de-rueda": {
       "id": 592,
-      "nombre": "Ejes de rueda"
+      "nombre": "Ejes de rueda",
+      "url": "/motos/chasis-y-carroceria/ejes-de-rueda"
     },
     "/motos/chasis-y-carroceria/guardabarros": {
       "id": 584,
-      "nombre": "Guardabarros"
+      "nombre": "Guardabarros",
+      "url": "/motos/chasis-y-carroceria/guardabarros"
     },
     "/motos/chasis-y-carroceria/patas-y-caballetes": {
       "id": 586,
-      "nombre": "Patas y caballetes"
+      "nombre": "Patas y caballetes",
+      "url": "/motos/chasis-y-carroceria/patas-y-caballetes"
     },
     "/motos/chasis-y-carroceria/pedales-de-cambio-y-freno": {
       "id": 588,
-      "nombre": "Pedales de cambio y freno"
+      "nombre": "Pedales de cambio y freno",
+      "url": "/motos/chasis-y-carroceria/pedales-de-cambio-y-freno"
     },
     "/motos/chasis-y-carroceria/pedalines-y-soportes": {
       "id": 587,
-      "nombre": "Pedalines y soportes"
+      "nombre": "Pedalines y soportes",
+      "url": "/motos/chasis-y-carroceria/pedalines-y-soportes"
     },
     "/motos/chasis-y-carroceria/portaplacas": {
       "id": 585,
-      "nombre": "Portaplacas"
+      "nombre": "Portaplacas",
+      "url": "/motos/chasis-y-carroceria/portaplacas"
     },
     "/motos/chasis-y-carroceria/sillines": {
       "id": 582,
-      "nombre": "Sillines"
+      "nombre": "Sillines",
+      "url": "/motos/chasis-y-carroceria/sillines"
     },
     "/motos/chasis-y-carroceria/tanques-de-gasolina-y-tapas": {
       "id": 581,
-      "nombre": "Tanques de gasolina y tapas"
+      "nombre": "Tanques de gasolina y tapas",
+      "url": "/motos/chasis-y-carroceria/tanques-de-gasolina-y-tapas"
     },
     "/motos/electrico-y-electronico": {
       "id": 532,
-      "nombre": "Eléctrico y electrónico"
+      "nombre": "Eléctrico y electrónico",
+      "url": "/motos/electrico-y-electronico"
     },
     "/motos/electrico-y-electronico/bobinas-de-alta": {
       "id": 535,
-      "nombre": "Bobinas de alta"
+      "nombre": "Bobinas de alta",
+      "url": "/motos/electrico-y-electronico/bobinas-de-alta"
     },
     "/motos/electrico-y-electronico/bujias": {
       "id": 537,
-      "nombre": "Bujías"
+      "nombre": "Bujías",
+      "url": "/motos/electrico-y-electronico/bujias"
     },
     "/motos/electrico-y-electronico/cableado-y-conectores": {
       "id": 543,
-      "nombre": "Cableado y conectores"
+      "nombre": "Cableado y conectores",
+      "url": "/motos/electrico-y-electronico/cableado-y-conectores"
     },
     "/motos/electrico-y-electronico/capuchones-de-bujia": {
       "id": 538,
-      "nombre": "Capuchones de bujía"
+      "nombre": "Capuchones de bujía",
+      "url": "/motos/electrico-y-electronico/capuchones-de-bujia"
     },
     "/motos/electrico-y-electronico/cdi-modulos-de-encendido": {
       "id": 534,
-      "nombre": "CDI (módulos de encendido)"
+      "nombre": "CDI (módulos de encendido)",
+      "url": "/motos/electrico-y-electronico/cdi--modulos-de-encendido-"
     },
     "/motos/electrico-y-electronico/estatores-platos-de-bobinas": {
       "id": 536,
-      "nombre": "Estatores (platos de bobinas)"
+      "nombre": "Estatores (platos de bobinas)",
+      "url": "/motos/electrico-y-electronico/estatores--platos-de-bobinas-"
     },
     "/motos/electrico-y-electronico/flashers": {
       "id": 541,
-      "nombre": "Flashers"
+      "nombre": "Flashers",
+      "url": "/motos/electrico-y-electronico/flashers"
     },
     "/motos/electrico-y-electronico/fusibles-y-reles": {
       "id": 539,
-      "nombre": "Fusibles y relés"
+      "nombre": "Fusibles y relés",
+      "url": "/motos/electrico-y-electronico/fusibles-y-reles"
     },
     "/motos/electrico-y-electronico/pitos": {
       "id": 542,
-      "nombre": "Pitos"
+      "nombre": "Pitos",
+      "url": "/motos/electrico-y-electronico/pitos"
     },
     "/motos/electrico-y-electronico/reguladores-rectificadores": {
       "id": 533,
-      "nombre": "Reguladores (rectificadores)"
+      "nombre": "Reguladores (rectificadores)",
+      "url": "/motos/electrico-y-electronico/reguladores--rectificadores-"
     },
     "/motos/electrico-y-electronico/sensores": {
       "id": 545,
-      "nombre": "Sensores"
+      "nombre": "Sensores",
+      "url": "/motos/electrico-y-electronico/sensores"
     },
     "/motos/electrico-y-electronico/suiches-y-comandos": {
       "id": 540,
-      "nombre": "Suiches y comandos"
+      "nombre": "Suiches y comandos",
+      "url": "/motos/electrico-y-electronico/suiches-y-comandos"
     },
     "/motos/electrico-y-electronico/tableros-tacometros-y-velocimetros": {
       "id": 544,
-      "nombre": "Tableros, tacómetros y velocímetros"
+      "nombre": "Tableros, tacómetros y velocímetros",
+      "url": "/motos/electrico-y-electronico/tableros-tacometros-y-velocimetros"
     },
     "/motos/filtros": {
       "id": 86,
-      "nombre": "Filtros"
+      "nombre": "Filtros",
+      "url": "/motos/filtros"
     },
     "/motos/filtros/filtros-de-aceite": {
       "id": 87,
-      "nombre": "Filtros de aceite"
+      "nombre": "Filtros de aceite",
+      "url": "/motos/filtros/filtros-de-aceite"
     },
     "/motos/filtros/filtros-de-aire": {
       "id": 88,
-      "nombre": "Filtros de aire"
+      "nombre": "Filtros de aire",
+      "url": "/motos/filtros/filtros-de-aire"
     },
     "/motos/filtros/filtros-de-combustible": {
       "id": 89,
-      "nombre": "Filtros de combustible"
+      "nombre": "Filtros de combustible",
+      "url": "/motos/filtros/filtros-de-combustible"
     },
     "/motos/frenos": {
       "id": 514,
-      "nombre": "Frenos"
+      "nombre": "Frenos",
+      "url": "/motos/frenos"
     },
     "/motos/frenos/bandas-de-freno": {
       "id": 516,
-      "nombre": "Bandas de freno"
+      "nombre": "Bandas de freno",
+      "url": "/motos/frenos/bandas-de-freno"
     },
     "/motos/frenos/bombas-de-freno": {
       "id": 520,
-      "nombre": "Bombas de freno"
+      "nombre": "Bombas de freno",
+      "url": "/motos/frenos/bombas-de-freno"
     },
     "/motos/frenos/campanas-de-freno": {
       "id": 518,
-      "nombre": "Campanas de freno"
+      "nombre": "Campanas de freno",
+      "url": "/motos/frenos/campanas-de-freno"
     },
     "/motos/frenos/cilindros-de-freno": {
       "id": 521,
-      "nombre": "Cilindros de freno"
+      "nombre": "Cilindros de freno",
+      "url": "/motos/frenos/cilindros-de-freno"
     },
     "/motos/frenos/depositos-de-liquido-de-frenos": {
       "id": 525,
-      "nombre": "Depósitos de líquido de frenos"
+      "nombre": "Depósitos de líquido de frenos",
+      "url": "/motos/frenos/depositos-de-liquido-de-frenos"
     },
     "/motos/frenos/discos-de-freno": {
       "id": 517,
-      "nombre": "Discos de freno"
+      "nombre": "Discos de freno",
+      "url": "/motos/frenos/discos-de-freno"
     },
     "/motos/frenos/kits-de-reparacion-de-frenos": {
       "id": 524,
-      "nombre": "Kits de reparación de frenos"
+      "nombre": "Kits de reparación de frenos",
+      "url": "/motos/frenos/kits-de-reparacion-de-frenos"
     },
     "/motos/frenos/mangueras-de-freno": {
       "id": 522,
-      "nombre": "Mangueras de freno"
+      "nombre": "Mangueras de freno",
+      "url": "/motos/frenos/mangueras-de-freno"
     },
     "/motos/frenos/maniguetas-de-freno": {
       "id": 523,
-      "nombre": "Maniguetas de freno"
+      "nombre": "Maniguetas de freno",
+      "url": "/motos/frenos/maniguetas-de-freno"
     },
     "/motos/frenos/mordazas-calipers": {
       "id": 519,
-      "nombre": "Mordazas (calipers)"
+      "nombre": "Mordazas (calipers)",
+      "url": "/motos/frenos/mordazas--calipers-"
     },
     "/motos/frenos/pastillas-de-freno": {
       "id": 515,
-      "nombre": "Pastillas de freno"
+      "nombre": "Pastillas de freno",
+      "url": "/motos/frenos/pastillas-de-freno"
     },
     "/motos/iluminacion": {
       "id": 546,
-      "nombre": "Iluminación"
+      "nombre": "Iluminación",
+      "url": "/motos/iluminacion"
     },
     "/motos/iluminacion/bombillos-halogenos": {
       "id": 551,
-      "nombre": "Bombillos halógenos"
+      "nombre": "Bombillos halógenos",
+      "url": "/motos/iluminacion/bombillos-halogenos"
     },
     "/motos/iluminacion/direccionales": {
       "id": 549,
-      "nombre": "Direccionales"
+      "nombre": "Direccionales",
+      "url": "/motos/iluminacion/direccionales"
     },
     "/motos/iluminacion/exploradoras-y-luces-auxiliares": {
       "id": 552,
-      "nombre": "Exploradoras y luces auxiliares"
+      "nombre": "Exploradoras y luces auxiliares",
+      "url": "/motos/iluminacion/exploradoras-y-luces-auxiliares"
     },
     "/motos/iluminacion/farolas": {
       "id": 547,
-      "nombre": "Farolas"
+      "nombre": "Farolas",
+      "url": "/motos/iluminacion/farolas"
     },
     "/motos/iluminacion/luces-led": {
       "id": 550,
-      "nombre": "Luces LED"
+      "nombre": "Luces LED",
+      "url": "/motos/iluminacion/luces-led"
     },
     "/motos/iluminacion/stops": {
       "id": 548,
-      "nombre": "Stops"
+      "nombre": "Stops",
+      "url": "/motos/iluminacion/stops"
     },
     "/motos/llantas-y-rines": {
       "id": 60,
-      "nombre": "Llantas y rines"
+      "nombre": "Llantas y rines",
+      "url": "/motos/llantas-y-rines"
     },
     "/motos/llantas-y-rines/accesorios-de-rueda": {
       "id": 72,
-      "nombre": "Accesorios de rueda"
+      "nombre": "Accesorios de rueda",
+      "url": "/motos/llantas-y-rines/accesorios-de-rueda"
     },
     "/motos/llantas-y-rines/accesorios-de-rueda/neumaticos-tripas": {
       "id": 73,
-      "nombre": "Neumáticos (tripas)"
+      "nombre": "Neumáticos (tripas)",
+      "url": "/motos/llantas-y-rines/accesorios-de-rueda/neumaticos--tripas-"
     },
     "/motos/llantas-y-rines/accesorios-de-rueda/protectores-de-rin": {
       "id": 76,
-      "nombre": "Protectores de rin"
+      "nombre": "Protectores de rin",
+      "url": "/motos/llantas-y-rines/accesorios-de-rueda/protectores-de-rin"
     },
     "/motos/llantas-y-rines/accesorios-de-rueda/tuercas-y-ejes": {
       "id": 75,
-      "nombre": "Tuercas y ejes"
+      "nombre": "Tuercas y ejes",
+      "url": "/motos/llantas-y-rines/accesorios-de-rueda/tuercas-y-ejes"
     },
     "/motos/llantas-y-rines/accesorios-de-rueda/valvulas": {
       "id": 74,
-      "nombre": "Válvulas"
+      "nombre": "Válvulas",
+      "url": "/motos/llantas-y-rines/accesorios-de-rueda/valvulas"
     },
     "/motos/llantas-y-rines/llantas": {
       "id": 61,
-      "nombre": "Llantas"
+      "nombre": "Llantas",
+      "url": "/motos/llantas-y-rines/llantas"
     },
     "/motos/llantas-y-rines/llantas/llantas-de-enduro-y-cross": {
       "id": 65,
-      "nombre": "Llantas de enduro y cross"
+      "nombre": "Llantas de enduro y cross",
+      "url": "/motos/llantas-y-rines/llantas/llantas-de-enduro-y-cross"
     },
     "/motos/llantas-y-rines/llantas/llantas-de-scooter": {
       "id": 64,
-      "nombre": "Llantas de scooter"
+      "nombre": "Llantas de scooter",
+      "url": "/motos/llantas-y-rines/llantas/llantas-de-scooter"
     },
     "/motos/llantas-y-rines/llantas/llantas-delanteras": {
       "id": 62,
-      "nombre": "Llantas delanteras"
+      "nombre": "Llantas delanteras",
+      "url": "/motos/llantas-y-rines/llantas/llantas-delanteras"
     },
     "/motos/llantas-y-rines/llantas/llantas-para-motocarro": {
       "id": 66,
-      "nombre": "Llantas para motocarro"
+      "nombre": "Llantas para motocarro",
+      "url": "/motos/llantas-y-rines/llantas/llantas-para-motocarro"
     },
     "/motos/llantas-y-rines/llantas/llantas-traseras": {
       "id": 63,
-      "nombre": "Llantas traseras"
+      "nombre": "Llantas traseras",
+      "url": "/motos/llantas-y-rines/llantas/llantas-traseras"
     },
     "/motos/llantas-y-rines/rines-y-rayos": {
       "id": 67,
-      "nombre": "Rines y rayos"
+      "nombre": "Rines y rayos",
+      "url": "/motos/llantas-y-rines/rines-y-rayos"
     },
     "/motos/llantas-y-rines/rines-y-rayos/balineras-de-rueda": {
       "id": 71,
-      "nombre": "Balineras de rueda"
+      "nombre": "Balineras de rueda",
+      "url": "/motos/llantas-y-rines/rines-y-rayos/balineras-de-rueda"
     },
     "/motos/llantas-y-rines/rines-y-rayos/manzanas-de-rueda": {
       "id": 70,
-      "nombre": "Manzanas de rueda"
+      "nombre": "Manzanas de rueda",
+      "url": "/motos/llantas-y-rines/rines-y-rayos/manzanas-de-rueda"
     },
     "/motos/llantas-y-rines/rines-y-rayos/rayos-y-niples": {
       "id": 69,
-      "nombre": "Rayos y niples"
+      "nombre": "Rayos y niples",
+      "url": "/motos/llantas-y-rines/rines-y-rayos/rayos-y-niples"
     },
     "/motos/llantas-y-rines/rines-y-rayos/rines": {
       "id": 68,
-      "nombre": "Rines"
+      "nombre": "Rines",
+      "url": "/motos/llantas-y-rines/rines-y-rayos/rines"
     },
     "/motos/lubricantes-y-mantenimiento": {
       "id": 77,
-      "nombre": "Lubricantes y mantenimiento"
+      "nombre": "Lubricantes y mantenimiento",
+      "url": "/motos/lubricantes-y-mantenimiento"
     },
     "/motos/lubricantes-y-mantenimiento/aceite-de-motor-2t": {
       "id": 79,
-      "nombre": "Aceite de motor 2T"
+      "nombre": "Aceite de motor 2T",
+      "url": "/motos/lubricantes-y-mantenimiento/aceite-de-motor-2t"
     },
     "/motos/lubricantes-y-mantenimiento/aceite-de-motor-4t": {
       "id": 78,
-      "nombre": "Aceite de motor 4T"
+      "nombre": "Aceite de motor 4T",
+      "url": "/motos/lubricantes-y-mantenimiento/aceite-de-motor-4t"
     },
     "/motos/lubricantes-y-mantenimiento/aceite-de-suspension": {
       "id": 81,
-      "nombre": "Aceite de suspensión"
+      "nombre": "Aceite de suspensión",
+      "url": "/motos/lubricantes-y-mantenimiento/aceite-de-suspension"
     },
     "/motos/lubricantes-y-mantenimiento/aceite-de-transmision-caja": {
       "id": 80,
-      "nombre": "Aceite de transmisión (caja)"
+      "nombre": "Aceite de transmisión (caja)",
+      "url": "/motos/lubricantes-y-mantenimiento/aceite-de-transmision--caja-"
     },
     "/motos/lubricantes-y-mantenimiento/aditivos-y-grasas": {
       "id": 85,
-      "nombre": "Aditivos y grasas"
+      "nombre": "Aditivos y grasas",
+      "url": "/motos/lubricantes-y-mantenimiento/aditivos-y-grasas"
     },
     "/motos/lubricantes-y-mantenimiento/liquido-de-frenos": {
       "id": 83,
-      "nombre": "Líquido de frenos"
+      "nombre": "Líquido de frenos",
+      "url": "/motos/lubricantes-y-mantenimiento/liquido-de-frenos"
     },
     "/motos/lubricantes-y-mantenimiento/lubricante-de-cadena": {
       "id": 82,
-      "nombre": "Lubricante de cadena"
+      "nombre": "Lubricante de cadena",
+      "url": "/motos/lubricantes-y-mantenimiento/lubricante-de-cadena"
     },
     "/motos/lubricantes-y-mantenimiento/refrigerante": {
       "id": 84,
-      "nombre": "Refrigerante"
+      "nombre": "Refrigerante",
+      "url": "/motos/lubricantes-y-mantenimiento/refrigerante"
     },
     "/motos/motor-y-transmision": {
       "id": 452,
-      "nombre": "Motor y transmisión"
+      "nombre": "Motor y transmisión",
+      "url": "/motos/motor-y-transmision"
     },
     "/motos/motor-y-transmision/arranque": {
       "id": 497,
-      "nombre": "Arranque"
+      "nombre": "Arranque",
+      "url": "/motos/motor-y-transmision/arranque"
     },
     "/motos/motor-y-transmision/arranque/automaticos-reles-de-arranque": {
       "id": 501,
-      "nombre": "Automáticos (relés) de arranque"
+      "nombre": "Automáticos (relés) de arranque",
+      "url": "/motos/motor-y-transmision/arranque/automaticos--reles--de-arranque"
     },
     "/motos/motor-y-transmision/arranque/bendix": {
       "id": 499,
-      "nombre": "Bendix"
+      "nombre": "Bendix",
+      "url": "/motos/motor-y-transmision/arranque/bendix"
     },
     "/motos/motor-y-transmision/arranque/motores-de-arranque": {
       "id": 498,
-      "nombre": "Motores de arranque"
+      "nombre": "Motores de arranque",
+      "url": "/motos/motor-y-transmision/arranque/motores-de-arranque"
     },
     "/motos/motor-y-transmision/arranque/pedales-de-arranque-crank": {
       "id": 500,
-      "nombre": "Pedales de arranque (crank)"
+      "nombre": "Pedales de arranque (crank)",
+      "url": "/motos/motor-y-transmision/arranque/pedales-de-arranque--crank-"
     },
     "/motos/motor-y-transmision/bloque-y-culata": {
       "id": 453,
-      "nombre": "Bloque y culata"
+      "nombre": "Bloque y culata",
+      "url": "/motos/motor-y-transmision/bloque-y-culata"
     },
     "/motos/motor-y-transmision/bloque-y-culata/arboles-de-levas": {
       "id": 461,
-      "nombre": "Árboles de levas"
+      "nombre": "Árboles de levas",
+      "url": "/motos/motor-y-transmision/bloque-y-culata/arboles-de-levas"
     },
     "/motos/motor-y-transmision/bloque-y-culata/balancines": {
       "id": 462,
-      "nombre": "Balancines"
+      "nombre": "Balancines",
+      "url": "/motos/motor-y-transmision/bloque-y-culata/balancines"
     },
     "/motos/motor-y-transmision/bloque-y-culata/bielas": {
       "id": 456,
-      "nombre": "Bielas"
+      "nombre": "Bielas",
+      "url": "/motos/motor-y-transmision/bloque-y-culata/bielas"
     },
     "/motos/motor-y-transmision/bloque-y-culata/bombas-de-aceite": {
       "id": 465,
-      "nombre": "Bombas de aceite"
+      "nombre": "Bombas de aceite",
+      "url": "/motos/motor-y-transmision/bloque-y-culata/bombas-de-aceite"
     },
     "/motos/motor-y-transmision/bloque-y-culata/carter-y-tapas-de-motor": {
       "id": 464,
-      "nombre": "Cárter y tapas de motor"
+      "nombre": "Cárter y tapas de motor",
+      "url": "/motos/motor-y-transmision/bloque-y-culata/carter-y-tapas-de-motor"
     },
     "/motos/motor-y-transmision/bloque-y-culata/ciguenales": {
       "id": 457,
-      "nombre": "Cigüeñales"
+      "nombre": "Cigüeñales",
+      "url": "/motos/motor-y-transmision/bloque-y-culata/ciguenales"
     },
     "/motos/motor-y-transmision/bloque-y-culata/culatas": {
       "id": 459,
-      "nombre": "Culatas"
+      "nombre": "Culatas",
+      "url": "/motos/motor-y-transmision/bloque-y-culata/culatas"
     },
     "/motos/motor-y-transmision/bloque-y-culata/empaques-y-retenedores-de-motor": {
       "id": 463,
-      "nombre": "Empaques y retenedores de motor"
+      "nombre": "Empaques y retenedores de motor",
+      "url": "/motos/motor-y-transmision/bloque-y-culata/empaques-y-retenedores-de-motor"
     },
     "/motos/motor-y-transmision/bloque-y-culata/kits-de-cilindro": {
       "id": 454,
-      "nombre": "Kits de cilindro"
+      "nombre": "Kits de cilindro",
+      "url": "/motos/motor-y-transmision/bloque-y-culata/kits-de-cilindro"
     },
     "/motos/motor-y-transmision/bloque-y-culata/motores-completos": {
       "id": 467,
-      "nombre": "Motores completos"
+      "nombre": "Motores completos",
+      "url": "/motos/motor-y-transmision/bloque-y-culata/motores-completos"
     },
     "/motos/motor-y-transmision/bloque-y-culata/pistones-y-anillos": {
       "id": 455,
-      "nombre": "Pistones y anillos"
+      "nombre": "Pistones y anillos",
+      "url": "/motos/motor-y-transmision/bloque-y-culata/pistones-y-anillos"
     },
     "/motos/motor-y-transmision/bloque-y-culata/rodamientos-de-ciguenal": {
       "id": 458,
-      "nombre": "Rodamientos de cigüeñal"
+      "nombre": "Rodamientos de cigüeñal",
+      "url": "/motos/motor-y-transmision/bloque-y-culata/rodamientos-de-ciguenal"
     },
     "/motos/motor-y-transmision/bloque-y-culata/valvulas-y-guias": {
       "id": 460,
-      "nombre": "Válvulas y guías"
+      "nombre": "Válvulas y guías",
+      "url": "/motos/motor-y-transmision/bloque-y-culata/valvulas-y-guias"
     },
     "/motos/motor-y-transmision/bloque-y-culata/volantes-magneticos": {
       "id": 466,
-      "nombre": "Volantes magnéticos"
+      "nombre": "Volantes magnéticos",
+      "url": "/motos/motor-y-transmision/bloque-y-culata/volantes-magneticos"
     },
     "/motos/motor-y-transmision/clutch-y-transmision": {
       "id": 484,
-      "nombre": "Clutch y transmisión"
+      "nombre": "Clutch y transmisión",
+      "url": "/motos/motor-y-transmision/clutch-y-transmision"
     },
     "/motos/motor-y-transmision/clutch-y-transmision/cadenas-de-transmision": {
       "id": 490,
-      "nombre": "Cadenas de transmisión"
+      "nombre": "Cadenas de transmisión",
+      "url": "/motos/motor-y-transmision/clutch-y-transmision/cadenas-de-transmision"
     },
     "/motos/motor-y-transmision/clutch-y-transmision/cajas-de-cambios-y-engranajes": {
       "id": 494,
-      "nombre": "Cajas de cambios y engranajes"
+      "nombre": "Cajas de cambios y engranajes",
+      "url": "/motos/motor-y-transmision/clutch-y-transmision/cajas-de-cambios-y-engranajes"
     },
     "/motos/motor-y-transmision/clutch-y-transmision/catalinas-sprocket-trasero": {
       "id": 489,
-      "nombre": "Catalinas (sprocket trasero)"
+      "nombre": "Catalinas (sprocket trasero)",
+      "url": "/motos/motor-y-transmision/clutch-y-transmision/catalinas--sprocket-trasero-"
     },
     "/motos/motor-y-transmision/clutch-y-transmision/correas-de-transmision-scooter": {
       "id": 492,
-      "nombre": "Correas de transmisión (scooter)"
+      "nombre": "Correas de transmisión (scooter)",
+      "url": "/motos/motor-y-transmision/clutch-y-transmision/correas-de-transmision--scooter-"
     },
     "/motos/motor-y-transmision/clutch-y-transmision/discos-de-clutch": {
       "id": 485,
-      "nombre": "Discos de clutch"
+      "nombre": "Discos de clutch",
+      "url": "/motos/motor-y-transmision/clutch-y-transmision/discos-de-clutch"
     },
     "/motos/motor-y-transmision/clutch-y-transmision/ejes-de-cambios": {
       "id": 496,
-      "nombre": "Ejes de cambios"
+      "nombre": "Ejes de cambios",
+      "url": "/motos/motor-y-transmision/clutch-y-transmision/ejes-de-cambios"
     },
     "/motos/motor-y-transmision/clutch-y-transmision/kits-de-arrastre": {
       "id": 491,
-      "nombre": "Kits de arrastre"
+      "nombre": "Kits de arrastre",
+      "url": "/motos/motor-y-transmision/clutch-y-transmision/kits-de-arrastre"
     },
     "/motos/motor-y-transmision/clutch-y-transmision/kits-de-clutch": {
       "id": 486,
-      "nombre": "Kits de clutch"
+      "nombre": "Kits de clutch",
+      "url": "/motos/motor-y-transmision/clutch-y-transmision/kits-de-clutch"
     },
     "/motos/motor-y-transmision/clutch-y-transmision/pinones": {
       "id": 488,
-      "nombre": "Piñones"
+      "nombre": "Piñones",
+      "url": "/motos/motor-y-transmision/clutch-y-transmision/pinones"
     },
     "/motos/motor-y-transmision/clutch-y-transmision/resortes-y-campanas-de-clutch": {
       "id": 487,
-      "nombre": "Resortes y campanas de clutch"
+      "nombre": "Resortes y campanas de clutch",
+      "url": "/motos/motor-y-transmision/clutch-y-transmision/resortes-y-campanas-de-clutch"
     },
     "/motos/motor-y-transmision/clutch-y-transmision/selectoras-y-palancas-de-cambios": {
       "id": 495,
-      "nombre": "Selectoras y palancas de cambios"
+      "nombre": "Selectoras y palancas de cambios",
+      "url": "/motos/motor-y-transmision/clutch-y-transmision/selectoras-y-palancas-de-cambios"
     },
     "/motos/motor-y-transmision/clutch-y-transmision/variador-rodillos-y-clutch-de-scooter": {
       "id": 493,
-      "nombre": "Variador, rodillos y clutch de scooter"
+      "nombre": "Variador, rodillos y clutch de scooter",
+      "url": "/motos/motor-y-transmision/clutch-y-transmision/variador-rodillos-y-clutch-de-scooter"
     },
     "/motos/motor-y-transmision/combustible": {
       "id": 478,
-      "nombre": "Combustible"
+      "nombre": "Combustible",
+      "url": "/motos/motor-y-transmision/combustible"
     },
     "/motos/motor-y-transmision/combustible/bombas-de-gasolina": {
       "id": 481,
-      "nombre": "Bombas de gasolina"
+      "nombre": "Bombas de gasolina",
+      "url": "/motos/motor-y-transmision/combustible/bombas-de-gasolina"
     },
     "/motos/motor-y-transmision/combustible/carburadores": {
       "id": 479,
-      "nombre": "Carburadores"
+      "nombre": "Carburadores",
+      "url": "/motos/motor-y-transmision/combustible/carburadores"
     },
     "/motos/motor-y-transmision/combustible/cuerpos-de-aceleracion": {
       "id": 482,
-      "nombre": "Cuerpos de aceleración"
+      "nombre": "Cuerpos de aceleración",
+      "url": "/motos/motor-y-transmision/combustible/cuerpos-de-aceleracion"
     },
     "/motos/motor-y-transmision/combustible/inyectores": {
       "id": 480,
-      "nombre": "Inyectores"
+      "nombre": "Inyectores",
+      "url": "/motos/motor-y-transmision/combustible/inyectores"
     },
     "/motos/motor-y-transmision/combustible/llaves-de-gasolina": {
       "id": 483,
-      "nombre": "Llaves de gasolina"
+      "nombre": "Llaves de gasolina",
+      "url": "/motos/motor-y-transmision/combustible/llaves-de-gasolina"
     },
     "/motos/motor-y-transmision/escape": {
       "id": 502,
-      "nombre": "Escape"
+      "nombre": "Escape",
+      "url": "/motos/motor-y-transmision/escape"
     },
     "/motos/motor-y-transmision/escape/catalizadores": {
       "id": 505,
-      "nombre": "Catalizadores"
+      "nombre": "Catalizadores",
+      "url": "/motos/motor-y-transmision/escape/catalizadores"
     },
     "/motos/motor-y-transmision/escape/empaques-de-exosto": {
       "id": 506,
-      "nombre": "Empaques de exosto"
+      "nombre": "Empaques de exosto",
+      "url": "/motos/motor-y-transmision/escape/empaques-de-exosto"
     },
     "/motos/motor-y-transmision/escape/exostos": {
       "id": 503,
-      "nombre": "Exostos"
+      "nombre": "Exostos",
+      "url": "/motos/motor-y-transmision/escape/exostos"
     },
     "/motos/motor-y-transmision/escape/mofles-silenciadores": {
       "id": 504,
-      "nombre": "Mofles (silenciadores)"
+      "nombre": "Mofles (silenciadores)",
+      "url": "/motos/motor-y-transmision/escape/mofles--silenciadores-"
     },
     "/motos/motor-y-transmision/guayas-y-cables": {
       "id": 507,
-      "nombre": "Guayas y cables"
+      "nombre": "Guayas y cables",
+      "url": "/motos/motor-y-transmision/guayas-y-cables"
     },
     "/motos/motor-y-transmision/guayas-y-cables/guayas-de-acelerador": {
       "id": 510,
-      "nombre": "Guayas de acelerador"
+      "nombre": "Guayas de acelerador",
+      "url": "/motos/motor-y-transmision/guayas-y-cables/guayas-de-acelerador"
     },
     "/motos/motor-y-transmision/guayas-y-cables/guayas-de-choke-ahogador": {
       "id": 512,
-      "nombre": "Guayas de choke (ahogador)"
+      "nombre": "Guayas de choke (ahogador)",
+      "url": "/motos/motor-y-transmision/guayas-y-cables/guayas-de-choke--ahogador-"
     },
     "/motos/motor-y-transmision/guayas-y-cables/guayas-de-clutch": {
       "id": 509,
-      "nombre": "Guayas de clutch"
+      "nombre": "Guayas de clutch",
+      "url": "/motos/motor-y-transmision/guayas-y-cables/guayas-de-clutch"
     },
     "/motos/motor-y-transmision/guayas-y-cables/guayas-de-freno": {
       "id": 508,
-      "nombre": "Guayas de freno"
+      "nombre": "Guayas de freno",
+      "url": "/motos/motor-y-transmision/guayas-y-cables/guayas-de-freno"
     },
     "/motos/motor-y-transmision/guayas-y-cables/guayas-de-tacometro": {
       "id": 513,
-      "nombre": "Guayas de tacómetro"
+      "nombre": "Guayas de tacómetro",
+      "url": "/motos/motor-y-transmision/guayas-y-cables/guayas-de-tacometro"
     },
     "/motos/motor-y-transmision/guayas-y-cables/guayas-de-velocimetro": {
       "id": 511,
-      "nombre": "Guayas de velocímetro"
+      "nombre": "Guayas de velocímetro",
+      "url": "/motos/motor-y-transmision/guayas-y-cables/guayas-de-velocimetro"
     },
     "/motos/motor-y-transmision/refrigeracion": {
       "id": 472,
-      "nombre": "Refrigeración"
+      "nombre": "Refrigeración",
+      "url": "/motos/motor-y-transmision/refrigeracion"
     },
     "/motos/motor-y-transmision/refrigeracion/bombas-de-agua": {
       "id": 474,
-      "nombre": "Bombas de agua"
+      "nombre": "Bombas de agua",
+      "url": "/motos/motor-y-transmision/refrigeracion/bombas-de-agua"
     },
     "/motos/motor-y-transmision/refrigeracion/electroventiladores": {
       "id": 477,
-      "nombre": "Electroventiladores"
+      "nombre": "Electroventiladores",
+      "url": "/motos/motor-y-transmision/refrigeracion/electroventiladores"
     },
     "/motos/motor-y-transmision/refrigeracion/mangueras-de-refrigeracion": {
       "id": 476,
-      "nombre": "Mangueras de refrigeración"
+      "nombre": "Mangueras de refrigeración",
+      "url": "/motos/motor-y-transmision/refrigeracion/mangueras-de-refrigeracion"
     },
     "/motos/motor-y-transmision/refrigeracion/radiadores": {
       "id": 473,
-      "nombre": "Radiadores"
+      "nombre": "Radiadores",
+      "url": "/motos/motor-y-transmision/refrigeracion/radiadores"
     },
     "/motos/motor-y-transmision/refrigeracion/termostatos": {
       "id": 475,
-      "nombre": "Termostatos"
+      "nombre": "Termostatos",
+      "url": "/motos/motor-y-transmision/refrigeracion/termostatos"
     },
     "/motos/motor-y-transmision/reparticion-distribucion": {
       "id": 468,
-      "nombre": "Repartición (distribución)"
+      "nombre": "Repartición (distribución)",
+      "url": "/motos/motor-y-transmision/reparticion--distribucion-"
     },
     "/motos/motor-y-transmision/reparticion-distribucion/cadenillas-cadenas-de-reparticion": {
       "id": 469,
-      "nombre": "Cadenillas (cadenas de repartición)"
+      "nombre": "Cadenillas (cadenas de repartición)",
+      "url": "/motos/motor-y-transmision/reparticion--distribucion-/cadenillas--cadenas-de-reparticion-"
     },
     "/motos/motor-y-transmision/reparticion-distribucion/kits-de-cadenilla": {
       "id": 471,
-      "nombre": "Kits de cadenilla"
+      "nombre": "Kits de cadenilla",
+      "url": "/motos/motor-y-transmision/reparticion--distribucion-/kits-de-cadenilla"
     },
     "/motos/motor-y-transmision/reparticion-distribucion/tensores-y-guias-de-cadenilla": {
       "id": 470,
-      "nombre": "Tensores y guías de cadenilla"
+      "nombre": "Tensores y guías de cadenilla",
+      "url": "/motos/motor-y-transmision/reparticion--distribucion-/tensores-y-guias-de-cadenilla"
     },
     "/motos/ropa": {
       "id": 571,
-      "nombre": "Ropa"
+      "nombre": "Ropa",
+      "url": "/motos/ropa"
     },
     "/motos/ropa/botas": {
       "id": 574,
-      "nombre": "Botas"
+      "nombre": "Botas",
+      "url": "/motos/ropa/botas"
     },
     "/motos/ropa/chalecos-reflectivos": {
       "id": 578,
-      "nombre": "Chalecos reflectivos"
+      "nombre": "Chalecos reflectivos",
+      "url": "/motos/ropa/chalecos-reflectivos"
     },
     "/motos/ropa/chaquetas": {
       "id": 572,
-      "nombre": "Chaquetas"
+      "nombre": "Chaquetas",
+      "url": "/motos/ropa/chaquetas"
     },
     "/motos/ropa/guantes-de-moto": {
       "id": 573,
-      "nombre": "Guantes de moto"
+      "nombre": "Guantes de moto",
+      "url": "/motos/ropa/guantes-de-moto"
     },
     "/motos/ropa/impermeables": {
       "id": 576,
-      "nombre": "Impermeables"
+      "nombre": "Impermeables",
+      "url": "/motos/ropa/impermeables"
     },
     "/motos/ropa/pantalones": {
       "id": 575,
-      "nombre": "Pantalones"
+      "nombre": "Pantalones",
+      "url": "/motos/ropa/pantalones"
     },
     "/motos/ropa/protecciones-rodilleras-coderas": {
       "id": 577,
-      "nombre": "Protecciones (rodilleras, coderas)"
+      "nombre": "Protecciones (rodilleras, coderas)",
+      "url": "/motos/ropa/protecciones--rodilleras-coderas-"
     },
     "/motos/suspension-y-direccion": {
       "id": 593,
-      "nombre": "Suspensión y dirección"
+      "nombre": "Suspensión y dirección",
+      "url": "/motos/suspension-y-direccion"
     },
     "/motos/suspension-y-direccion/amortiguadores-traseros": {
       "id": 594,
-      "nombre": "Amortiguadores traseros"
+      "nombre": "Amortiguadores traseros",
+      "url": "/motos/suspension-y-direccion/amortiguadores-traseros"
     },
     "/motos/suspension-y-direccion/barras-telescopicas-botellas": {
       "id": 595,
-      "nombre": "Barras telescópicas (botellas)"
+      "nombre": "Barras telescópicas (botellas)",
+      "url": "/motos/suspension-y-direccion/barras-telescopicas--botellas-"
     },
     "/motos/suspension-y-direccion/bujes": {
       "id": 601,
-      "nombre": "Bujes"
+      "nombre": "Bujes",
+      "url": "/motos/suspension-y-direccion/bujes"
     },
     "/motos/suspension-y-direccion/cunas-de-direccion": {
       "id": 600,
-      "nombre": "Cunas de dirección"
+      "nombre": "Cunas de dirección",
+      "url": "/motos/suspension-y-direccion/cunas-de-direccion"
     },
     "/motos/suspension-y-direccion/kits-de-barras-retenedores-y-guardapolvos": {
       "id": 596,
-      "nombre": "Kits de barras (retenedores y guardapolvos)"
+      "nombre": "Kits de barras (retenedores y guardapolvos)",
+      "url": "/motos/suspension-y-direccion/kits-de-barras--retenedores-y-guardapolvos-"
     },
     "/motos/suspension-y-direccion/manubrios": {
       "id": 602,
-      "nombre": "Manubrios"
+      "nombre": "Manubrios",
+      "url": "/motos/suspension-y-direccion/manubrios"
     },
     "/motos/suspension-y-direccion/punos-y-contrapesos": {
       "id": 603,
-      "nombre": "Puños y contrapesos"
+      "nombre": "Puños y contrapesos",
+      "url": "/motos/suspension-y-direccion/punos-y-contrapesos"
     },
     "/motos/suspension-y-direccion/resortes": {
       "id": 597,
-      "nombre": "Resortes"
+      "nombre": "Resortes",
+      "url": "/motos/suspension-y-direccion/resortes"
     },
     "/motos/suspension-y-direccion/rodamientos-de-tijera": {
       "id": 599,
-      "nombre": "Rodamientos de tijera"
+      "nombre": "Rodamientos de tijera",
+      "url": "/motos/suspension-y-direccion/rodamientos-de-tijera"
     },
     "/motos/suspension-y-direccion/tes-y-triples-de-direccion": {
       "id": 604,
-      "nombre": "Tés y triples de dirección"
+      "nombre": "Tés y triples de dirección",
+      "url": "/motos/suspension-y-direccion/tes-y-triples-de-direccion"
     },
     "/motos/suspension-y-direccion/tijeras-basculantes": {
       "id": 598,
-      "nombre": "Tijeras (basculantes)"
+      "nombre": "Tijeras (basculantes)",
+      "url": "/motos/suspension-y-direccion/tijeras--basculantes-"
     },
     "/motos/tecnologia-y-seguridad": {
       "id": 605,
-      "nombre": "Tecnología y seguridad"
+      "nombre": "Tecnología y seguridad",
+      "url": "/motos/tecnologia-y-seguridad"
     },
     "/motos/tecnologia-y-seguridad/alarmas": {
       "id": 607,
-      "nombre": "Alarmas"
+      "nombre": "Alarmas",
+      "url": "/motos/tecnologia-y-seguridad/alarmas"
     },
     "/motos/tecnologia-y-seguridad/camaras": {
       "id": 609,
-      "nombre": "Cámaras"
+      "nombre": "Cámaras",
+      "url": "/motos/tecnologia-y-seguridad/camaras"
     },
     "/motos/tecnologia-y-seguridad/candados-y-bloqueos": {
       "id": 608,
-      "nombre": "Candados y bloqueos"
+      "nombre": "Candados y bloqueos",
+      "url": "/motos/tecnologia-y-seguridad/candados-y-bloqueos"
     },
     "/motos/tecnologia-y-seguridad/rastreo-gps": {
       "id": 606,
-      "nombre": "Rastreo GPS"
+      "nombre": "Rastreo GPS",
+      "url": "/motos/tecnologia-y-seguridad/rastreo-gps"
     },
     "/repuestos-mecanicos-carro": {
       "id": 2,
-      "nombre": "Repuestos mecanicos carro"
+      "nombre": "Repuestos mecanicos carro",
+      "url": "/repuestos-mecanicos-carro"
     }
   }
 }

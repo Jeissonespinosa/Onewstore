@@ -20,7 +20,8 @@ specs/
   006-ajustes-calidad-tienda/ spec.md (checkout, redes, 404, tests)
   007-selector-medida-rines/  spec.md · plan.md · tasks.md (selector Diámetro → Ancho → Huecos → PCD)
   010-tiempo-de-carga/      spec.md · plan.md · tasks.md
-  008, 009, 011 … 015       borradores `backlog` o `draft` (ver índice)
+  012-login-social/         spec.md (Google y Apple; investigación en docs/login-google-apple.md)
+  008, 009, 011, 013 … 015  borradores `backlog` o `draft` (ver índice)
 ```
 
 Solo `spec.md` se escribe ahora; `plan.md` y `tasks.md` se generan tras aprobar la spec
@@ -47,7 +48,7 @@ aceptación (`AC-n`) que cubre.
 | 000 | Contexto global de Repuestox (negocio, actores, dominio, casos de uso, estado) | Diego | draft | — |
 | 001 | TyC para marketplace (Colombia, referencia UE) | Diego | draft | 000, 004, 005 (requiere revisión legal) |
 | 002 | Feedback de la experiencia de compra y del sitio (rating + botón flotante; servicio propio en VTEX IO) | Diego | implementing | 000, 001 D5 (privacidad) |
-| 003 | Acceso rápido a categorías desde cualquier página | Diego | done | 000 |
+| 003 | Acceso rápido a categorías desde cualquier página | Diego | done (fix de rutas de VTEX en `fix/003-rutas-categorias-vtex`) | 000 |
 | 004 | Formulario de contacto roto (`/contact-us`) | Por asignar | draft | 000 |
 | 005 | Página "Quiénes somos" (`/about-us`) | Por asignar | draft | 000 (contenido de negocio) |
 | 006 | Ajustes de calidad de la tienda | Por asignar | draft | 000 |
@@ -56,7 +57,7 @@ aceptación (`AC-n`) que cubre.
 | 009 | Optimizar el uso por móvil | Diego | backlog | 002, 003 |
 | 010 | Mejorar el tiempo de carga | Diego | done (con excepciones R1 y R2 a revisar) | 003 (línea base); coordina con 011 |
 | 011 | Diseños, iconos y banners | William | backlog | — |
-| 012 | Ingreso con Apple y Google | William | backlog | respuesta de VTEX |
+| 012 | Ingreso con Apple y Google (Google por configuración; Apple en beta cerrada de VTEX) | William | draft (theme listo; espera ticket VTEX #1498298 y admin) | respuesta de VTEX, alta de `www.repuestox-shop.com` en VTEX, 001 |
 | 013 | Mejorar el aspecto de la página de producto | William | backlog | 014 |
 | 014 | Crear productos base desde el seller de pruebas | William | backlog | Q8 de la 000 |
 | 015 | Botón de WhatsApp con chatbot de IA para comprar | William | backlog | respuesta de VTEX, 001 |

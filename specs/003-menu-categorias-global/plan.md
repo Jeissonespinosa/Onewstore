@@ -85,3 +85,79 @@ Probado el 2026-11-15 en el workspace `devdiego` (`vtex.menu` 2.x, `vtex.store-d
 
 - ¿Se destacan categorías promocionales en el menú? Se pospone; no cambia ni la spec ni las tareas.
 - ¿Se mantiene o se elimina el CSS huérfano `.flexCol--headerNavLinks`? Se decide al implementar los estilos nuevos.
+
+---
+
+## Fix (2026-12-26): las rutas del menú no coinciden con las de VTEX
+
+Rama `fix/003-rutas-categorias-vtex`, desde `release`.
+
+### Contexto (observado)
+- El árbol ya está creado en VTEX: 597 categorías, con los mismos IDs y nombres que
+  `catalogo/categorias-vtex.json`. Las 34 macros tienen `"catalogo": true`, así que VTEX sirve
+  todas las páginas de categoría y `store/routes.json` no genera ninguna.
+- `gen-categorias.py` calcula cada ruta con su propio `slugify`, que convierte
+  «Mordazas (calipers)» en `mordazas-calipers`. VTEX la publica como `mordazas--calipers-`:
+  cambia cada paréntesis por un guion y no junta los guiones.
+- Hay 87 categorías afectadas: las que llevan paréntesis en el nombre y todas las que cuelgan
+  de ellas. Su ruta da `pageType: NotFound` en
+  `/api/catalog_system/pub/portal/pagetype/<ruta>` (comprobado con `mordazas-calipers` y con
+  `clutch-embrague/discos-de-clutch`).
+- Enlaces afectados: 30 del menú (`react/category-menu.json`), 120 del índice de Cris
+  (`react/cris-index.json`) y las columnas de ruta de los CSV para el admin.
+  `VehiculoEnPagina` y `TambienTeInteresa` buscan la página actual en el índice comparando
+  con `window.location.pathname`. En esas 87 categorías no la encuentran.
+- `check_menu` no lo detectó porque valida contra las rutas calculadas por el mismo
+  generador, no contra VTEX.
+- Línea base antes del fix: `test_gen_categorias` 52 OK; `test_sinonimos` y
+  `test_store_blocks` 32 OK; `cris`, `tambien` y `visto` (node) pasan; `--dry-run` sin
+  enlaces rotos.
+
+### Objetivos / no-objetivos
+- **Objetivo:** que el menú, el índice de Cris y los CSV usen la ruta que publica VTEX, y que el
+  generador falle si una ruta no existe en VTEX.
+- **No-objetivos:**
+  - Renombrar categorías en VTEX (era la opción B).
+  - Cambiar el orden del menú: VTEX ordena por ID, el menú está ordenado a propósito.
+  - Desactivar la raíz sobrante `Repuestos mecanicos carro` (id 2): es tarea del admin y
+    queda anotada.
+  - Cambiar las claves internas.
+
+### Decisiones
+1. **La ruta calculada se mantiene como clave interna; la ruta de VTEX se añade aparte.**
+   - `categorias-vtex.json` conserva sus claves y cada entrada gana un campo `url`.
+   - Siguen usando la ruta calculada `compatibilidad-por-categoria.json`, `_filtros`,
+     `crear-productos-prueba.py` y los IDs de bloque.
+   - *Alternativa descartada:* cambiar las claves a la ruta de VTEX, porque rompe esos cuatro
+     consumidores.
+2. **La `url` sale del árbol público de VTEX, buscada por ID.**
+   - Lo hace un script nuevo, `scripts/sincronizar-urls-vtex.py`. Por defecto solo muestra
+     los cambios; con `--escribir` los guarda.
+   - Usa `GET /api/catalog_system/pub/category/tree/5`, que no pide token.
+   - Si una categoría del registro no aparece en el árbol (inactiva o borrada), avisa y no
+     escribe.
+   - *Alternativas descartadas:* una llamada a `pagetype` por categoría (597 llamadas), o
+     imitar en Python la regla de VTEX para armar rutas (opción C: se rompe si VTEX cambia
+     la regla).
+3. **El generador no se conecta a internet.** Lee la `url` del registro.
+   - Para cada nodo con `"catalogo": true`, publica la `url` en el menú, en el `path` del
+     índice de Cris, en los enlaces de tarjetas y rieles y en la columna de ruta de los CSV.
+   - Si a uno de esos nodos le falta la `url`, aborta y dice qué ruta falta y que hay que
+     correr la sincronización.
+   - Los nodos sin `"catalogo"` (hoy ninguno) siguen con su ruta calculada.
+4. **Validación contra VTEX.** `valid_paths` toma las rutas de los nodos de catálogo desde la
+   `url` del registro, así que `check_menu` y `check_links` pasan a comprobar contra lo que
+   existe en VTEX.
+
+### Riesgos
+- Si alguien renombra una categoría en VTEX, su ruta cambia y hay que volver a sincronizar.
+  Va documentado en el script y en este plan.
+- El árbol de VTEX tarda minutos en reflejar lo recién creado (ver la `_nota` del registro).
+  Una categoría nueva sin `url` hace fallar el generador, que es lo que se busca.
+- Las rutas con `--` y `-` al final se ven feas: se acepta a cambio de no tocar el admin.
+- No se puede ver en el navegador sin una sesión iniciada: tanto la tienda como `pruebatema`
+  piden login. Se verifica con la API `pagetype`, y la prueba visual la hace Diego.
+
+### Reversión
+Revertir el commit del fix y regenerar. El campo `url` del registro no estorba a nadie si se
+queda.

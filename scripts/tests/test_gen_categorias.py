@@ -685,3 +685,83 @@ class TestHojasDuplicadas(unittest.TestCase):
 
     def test_lista_con_terminos_no_se_marca(self):
         self.assertEqual(_quiet(self.vacios, self._arbol([], {'Motos': {'X': ['a']}})), [])
+
+
+# ---------------------------------------------------------------------------
+# Rutas publicadas por VTEX (fix de la spec 003, 2026-12-26)
+# ---------------------------------------------------------------------------
+class TestRutasDeVtex(_Base):
+    """SUPUESTO que rompe: que VTEX arma la ruta igual que slugify().
+    ENTRADA: "Mordazas (calipers)". VTEX la publica como mordazas--calipers-.
+    QUE PASABA: el menu y Cris enlazaban mordazas-calipers, que en VTEX es
+    NotFound. QUE DEBE PASAR: se usa la ruta del registro (campo "url")."""
+
+    def _arbol(self):
+        return minimal_tree(Carros=[{'nombre': 'Frenos', 'catalogo': True, 'subs': [
+            {'nombre': None, 'tipos': ['Mordazas (calipers)', 'Discos de freno']}]}])
+
+    def _urls(self):
+        return {'/carros/frenos': '/carros/frenos',
+                '/carros/frenos/mordazas-calipers': '/carros/frenos/mordazas--calipers-',
+                '/carros/frenos/discos-de-freno': '/carros/frenos/discos-de-freno'}
+
+    def _cris(self, sb):
+        with open(os.path.join(sb.root, 'react', 'cris-index.json'), encoding='utf-8') as fh:
+            return json.load(fh)
+
+    def test_menu_y_cris_usan_la_ruta_de_vtex(self):
+        sb = self.sandbox(tree=self._arbol())
+        sb.write_registry(self._urls())
+        _quiet(sb.run)
+        rutas = []
+
+        def walk(items):
+            for it in items:
+                rutas.append(it['path'])
+                walk(it.get('children', []))
+        walk(sb.read_menu()['sections'])
+        self.assertIn('/carros/frenos/mordazas--calipers-', rutas)
+        self.assertNotIn('/carros/frenos/mordazas-calipers', rutas)
+        cris = [n['path'] for n in self._cris(sb)['nodos']]
+        self.assertIn('/carros/frenos/mordazas--calipers-', cris)
+        self.assertNotIn('/carros/frenos/mordazas-calipers', cris)
+
+    def test_clave_interna_no_cambia(self):
+        sb = self.sandbox(tree=self._arbol())
+        sb.write_registry(self._urls())
+        mod = _quiet(sb.run)
+        nodes, _ = mod.build_tree()
+        mord = [n for n in nodes if n['nombre'] == 'Mordazas (calipers)'][0]
+        self.assertEqual(mord['key'], 'carros-frenos-mordazas-calipers')
+        self.assertEqual(mord['ruta'], '/carros/frenos/mordazas-calipers')
+        self.assertEqual(mord['path'], '/carros/frenos/mordazas--calipers-')
+
+    def test_sin_url_en_el_registro_aborta(self):
+        sb = self.sandbox(tree=self._arbol())
+        urls = self._urls()
+        del urls['/carros/frenos/mordazas-calipers']
+        sb.write_registry(urls)
+        with self.assertRaises(SystemExit) as cm:
+            _quiet(sb.run)
+        self.assertIn('sincronizar-urls-vtex', str(cm.exception))
+        self.assertFalse(os.path.exists(os.path.join(sb.root, 'react', 'category-menu.json')),
+                         'no escribe nada si aborta')
+
+    def test_sin_catalogo_sigue_la_ruta_calculada(self):
+        sb = self.sandbox(tree=minimal_tree())
+        _quiet(sb.run)
+        cris = [n['path'] for n in self._cris(sb)['nodos']]
+        self.assertIn('/carros/frenos/pastillas-de-freno', cris)
+
+    def test_compatibilidad_sigue_por_ruta_interna(self):
+        """compatibilidad-por-categoria.json usa la ruta calculada como clave:
+        la hoja de reparticion debe seguir marcada como solo combustion."""
+        sb = self.sandbox()
+        import shutil
+        from _sandbox import REPO
+        shutil.copy(os.path.join(REPO, 'catalogo', 'compatibilidad-por-categoria.json'), sb.cat)
+        _quiet(sb.run)
+        por_ruta = {n['path']: n for n in self._cris(sb)['nodos']}
+        hoja = por_ruta['/carros/motor-y-transmision/reparticion--distribucion-/correas-de-reparticion']
+        self.assertTrue(hoja['soloCombustion'])
+        self.assertNotIn('/carros/motor-y-transmision/reparticion-distribucion', por_ruta)

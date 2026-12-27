@@ -24,18 +24,18 @@ Ruta,Nodo,Especificacion,Campo,Valor
 /carros/accesorios/accesorios-exteriores/barras-de-techo,Barras de techo,Montaje,Unico,Con rieles
 /carros/accesorios/accesorios-exteriores/barras-de-techo,Barras de techo,Montaje,Unico,Sin rieles
 /carros/accesorios/accesorios-exteriores/barras-de-techo,Barras de techo,Montaje,Unico,Techo fijo
-/carros/accesorios/accesorios-exteriores/cubrecarros-forros,Cubrecarros (forros),Tipo de carrocería,Multiple,Sedán
-/carros/accesorios/accesorios-exteriores/cubrecarros-forros,Cubrecarros (forros),Tipo de carrocería,Multiple,Hatchback
-/carros/accesorios/accesorios-exteriores/cubrecarros-forros,Cubrecarros (forros),Tipo de carrocería,Multiple,SUV
-/carros/accesorios/accesorios-exteriores/cubrecarros-forros,Cubrecarros (forros),Tipo de carrocería,Multiple,Camioneta
-/carros/accesorios/accesorios-exteriores/cubrecarros-forros,Cubrecarros (forros),Tipo de carrocería,Multiple,Pick-up
-/carros/accesorios/accesorios-exteriores/cubrecarros-forros,Cubrecarros (forros),Tipo de carrocería,Multiple,Van
-/carros/accesorios/accesorios-exteriores/cubrecarros-forros,Cubrecarros (forros),Tipo de carrocería,Multiple,Coupé
-/carros/accesorios/accesorios-exteriores/cubrecarros-forros,Cubrecarros (forros),Tipo de carrocería,Multiple,Station wagon
-/carros/accesorios/accesorios-exteriores/cubrecarros-forros,Cubrecarros (forros),Talla,Unico,S
-/carros/accesorios/accesorios-exteriores/cubrecarros-forros,Cubrecarros (forros),Talla,Unico,M
-/carros/accesorios/accesorios-exteriores/cubrecarros-forros,Cubrecarros (forros),Talla,Unico,L
-/carros/accesorios/accesorios-exteriores/cubrecarros-forros,Cubrecarros (forros),Talla,Unico,XL
+/carros/accesorios/accesorios-exteriores/cubrecarros--forros-,Cubrecarros (forros),Tipo de carrocería,Multiple,Sedán
+/carros/accesorios/accesorios-exteriores/cubrecarros--forros-,Cubrecarros (forros),Tipo de carrocería,Multiple,Hatchback
+/carros/accesorios/accesorios-exteriores/cubrecarros--forros-,Cubrecarros (forros),Tipo de carrocería,Multiple,SUV
+/carros/accesorios/accesorios-exteriores/cubrecarros--forros-,Cubrecarros (forros),Tipo de carrocería,Multiple,Camioneta
+/carros/accesorios/accesorios-exteriores/cubrecarros--forros-,Cubrecarros (forros),Tipo de carrocería,Multiple,Pick-up
+/carros/accesorios/accesorios-exteriores/cubrecarros--forros-,Cubrecarros (forros),Tipo de carrocería,Multiple,Van
+/carros/accesorios/accesorios-exteriores/cubrecarros--forros-,Cubrecarros (forros),Tipo de carrocería,Multiple,Coupé
+/carros/accesorios/accesorios-exteriores/cubrecarros--forros-,Cubrecarros (forros),Tipo de carrocería,Multiple,Station wagon
+/carros/accesorios/accesorios-exteriores/cubrecarros--forros-,Cubrecarros (forros),Talla,Unico,S
+/carros/accesorios/accesorios-exteriores/cubrecarros--forros-,Cubrecarros (forros),Talla,Unico,M
+/carros/accesorios/accesorios-exteriores/cubrecarros--forros-,Cubrecarros (forros),Talla,Unico,L
+/carros/accesorios/accesorios-exteriores/cubrecarros--forros-,Cubrecarros (forros),Talla,Unico,XL
 /carros/accesorios/accesorios-exteriores/portabicicletas,Portabicicletas,Tipo de carrocería,Multiple,Sedán
 /carros/accesorios/accesorios-exteriores/portabicicletas,Portabicicletas,Tipo de carrocería,Multiple,Hatchback
 /carros/accesorios/accesorios-exteriores/portabicicletas,Portabicicletas,Tipo de carrocería,Multiple,SUV
@@ -605,12 +605,12 @@ Ruta,Nodo,Especificacion,Campo,Valor
 /motos/lubricantes-y-mantenimiento/aceite-de-suspension,Aceite de suspensión,Presentación,Unico,350 ml
 /motos/lubricantes-y-mantenimiento/aceite-de-suspension,Aceite de suspensión,Presentación,Unico,500 ml
 /motos/lubricantes-y-mantenimiento/aceite-de-suspension,Aceite de suspensión,Presentación,Unico,1 L
-/motos/lubricantes-y-mantenimiento/aceite-de-transmision-caja,Aceite de transmisión (caja),Viscosidad,Unico,10W30
-/motos/lubricantes-y-mantenimiento/aceite-de-transmision-caja,Aceite de transmisión (caja),Viscosidad,Unico,10W40
-/motos/lubricantes-y-mantenimiento/aceite-de-transmision-caja,Aceite de transmisión (caja),Viscosidad,Unico,80W90
-/motos/lubricantes-y-mantenimiento/aceite-de-transmision-caja,Aceite de transmisión (caja),Presentación,Unico,350 ml
-/motos/lubricantes-y-mantenimiento/aceite-de-transmision-caja,Aceite de transmisión (caja),Presentación,Unico,500 ml
-/motos/lubricantes-y-mantenimiento/aceite-de-transmision-caja,Aceite de transmisión (caja),Presentación,Unico,1 L
+/motos/lubricantes-y-mantenimiento/aceite-de-transmision--caja-,Aceite de transmisión (caja),Viscosidad,Unico,10W30
+/motos/lubricantes-y-mantenimiento/aceite-de-transmision--caja-,Aceite de transmisión (caja),Viscosidad,Unico,10W40
+/motos/lubricantes-y-mantenimiento/aceite-de-transmision--caja-,Aceite de transmisión (caja),Viscosidad,Unico,80W90
+/motos/lubricantes-y-mantenimiento/aceite-de-transmision--caja-,Aceite de transmisión (caja),Presentación,Unico,350 ml
+/motos/lubricantes-y-mantenimiento/aceite-de-transmision--caja-,Aceite de transmisión (caja),Presentación,Unico,500 ml
+/motos/lubricantes-y-mantenimiento/aceite-de-transmision--caja-,Aceite de transmisión (caja),Presentación,Unico,1 L
 /motos/lubricantes-y-mantenimiento/liquido-de-frenos,Líquido de frenos,Norma DOT,Unico,DOT 3
 /motos/lubricantes-y-mantenimiento/liquido-de-frenos,Líquido de frenos,Norma DOT,Unico,DOT 4
 /motos/lubricantes-y-mantenimiento/liquido-de-frenos,Líquido de frenos,Norma DOT,Unico,DOT 5.1

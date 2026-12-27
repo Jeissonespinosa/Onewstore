@@ -84,6 +84,9 @@ class Sandbox(object):
             self.write_json(os.path.join(self.cat, 'iconos-categorias.json'), icons)
         if tree is None:
             shutil.copy(os.path.join(real_cat, 'estructura-categorias-v2.json'), self.cat)
+            # Con el arbol real van las rutas reales de VTEX (campo "url"):
+            # sin ellas el generador aborta en los nodos marcados "catalogo".
+            shutil.copy(os.path.join(real_cat, 'categorias-vtex.json'), self.cat)
         else:
             self.write_tree(tree)
         if routes is None:
@@ -99,6 +102,13 @@ class Sandbox(object):
 
     def write_tree(self, tree):
         self.write_json(os.path.join(self.cat, 'estructura-categorias-v2.json'), tree)
+
+    def write_registry(self, urls):
+        """Registro de VTEX con {ruta calculada: url publicada}."""
+        cats = {ruta: {'id': i + 1, 'nombre': ruta.rsplit('/', 1)[-1], 'url': url}
+                for i, (ruta, url) in enumerate(urls.items())}
+        self.write_json(os.path.join(self.cat, 'categorias-vtex.json'),
+                        {'_nota': 'sandbox', 'categorias': cats})
 
     def write_routes_raw(self, text):
         with open(self.routes_path, 'w', encoding='utf-8') as fh:

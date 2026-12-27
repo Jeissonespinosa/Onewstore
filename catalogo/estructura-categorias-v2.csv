@@ -9,7 +9,7 @@ Carros,Subcategoría,Llantas y rines,Rines,,/carros/llantas-y-rines/rines,aros
 Carros,Tipo de producto,Llantas y rines,Rines,Rines de acero,/carros/llantas-y-rines/rines/rines-de-acero,rines de hierro; rines originales de acero; aros de acero
 Carros,Tipo de producto,Llantas y rines,Rines,Rines de aluminio,/carros/llantas-y-rines/rines/rines-de-aluminio,rines de lujo; rines de magnesio; aros de aluminio; rines 15; rines 16; rines 17; rines deportivos; rines originales; rines aftermarket
 Carros,Subcategoría,Llantas y rines,Accesorios de rueda,,/carros/llantas-y-rines/accesorios-de-rueda,
-Carros,Tipo de producto,Llantas y rines,Accesorios de rueda,Copas (tapacubos),/carros/llantas-y-rines/accesorios-de-rueda/copas-tapacubos,copas de rin; tapas de rin; tapacubos; embellecedores; copas
+Carros,Tipo de producto,Llantas y rines,Accesorios de rueda,Copas (tapacubos),/carros/llantas-y-rines/accesorios-de-rueda/copas--tapacubos-,copas de rin; tapas de rin; tapacubos; embellecedores; copas
 Carros,Tipo de producto,Llantas y rines,Accesorios de rueda,Tuercas y pernos de rueda,/carros/llantas-y-rines/accesorios-de-rueda/tuercas-y-pernos-de-rueda,tuercas de rin; tuercas de seguridad; pernos de rueda; espárragos; tuercas y pernos; pernos de seguridad; tuercas antirrobo
 Carros,Tipo de producto,Llantas y rines,Accesorios de rueda,Separadores y espaciadores de rin,/carros/llantas-y-rines/accesorios-de-rueda/separadores-y-espaciadores-de-rin,separadores; espaciadores de rines; separadores de rueda
 Carros,Categoría,Lubricantes y mantenimiento,,,/carros/lubricantes-y-mantenimiento,
@@ -37,11 +37,11 @@ Carros,Tipo de producto,Frenos,,Pastillas de freno,/carros/frenos/pastillas-de-f
 Carros,Tipo de producto,Frenos,,Discos de freno,/carros/frenos/discos-de-freno,disco de freno; discos; discos ventilados; discos perforados; rotor
 Carros,Tipo de producto,Frenos,,Campanas de freno,/carros/frenos/campanas-de-freno,tambores; campanas; tambores de freno; campanas (tambores) de freno
 Carros,Tipo de producto,Frenos,,Bandas de freno,/carros/frenos/bandas-de-freno,zapatas; zapatas de freno
-Carros,Tipo de producto,Frenos,,Mordazas (calipers),/carros/frenos/mordazas-calipers,caliper; cálipers; pinzas de freno; mordazas / calipers
+Carros,Tipo de producto,Frenos,,Mordazas (calipers),/carros/frenos/mordazas--calipers-,caliper; cálipers; pinzas de freno; mordazas / calipers
 Carros,Tipo de producto,Frenos,,Pistones y kits de caliper,/carros/frenos/pistones-y-kits-de-caliper,kit de caliper; pistón de caliper; kit de mordaza
 Carros,Tipo de producto,Frenos,,Cilindros de freno,/carros/frenos/cilindros-de-freno,bombines de freno; cilindros de rueda; bombín de freno
 Carros,Tipo de producto,Frenos,,Bombas de freno,/carros/frenos/bombas-de-freno,cilindro maestro; bomba principal de freno; bombas de freno (cilindro maestro)
-Carros,Tipo de producto,Frenos,,Servofreno (booster),/carros/frenos/servofreno-booster,booster; hidrovac; servofreno; servo freno; servo-freno (booster)
+Carros,Tipo de producto,Frenos,,Servofreno (booster),/carros/frenos/servofreno--booster-,booster; hidrovac; servofreno; servo freno; servo-freno (booster)
 Carros,Tipo de producto,Frenos,,Bombas de vacío,/carros/frenos/bombas-de-vacio,bomba de vacío; bomba de freno de vacío
 Carros,Tipo de producto,Frenos,,Sensores ABS,/carros/frenos/sensores-abs,sensor abs; sensor de rueda; sensor de velocidad de rueda
 Carros,Tipo de producto,Frenos,,Módulos y unidades ABS,/carros/frenos/modulos-y-unidades-abs,módulo abs; unidad hidráulica; bomba abs
@@ -53,28 +53,28 @@ Carros,Tipo de producto,Frenos,,Kits de reparación de frenos,/carros/frenos/kit
 Carros,Tipo de producto,Frenos,,Sensores de desgaste de pastillas,/carros/frenos/sensores-de-desgaste-de-pastillas,sensor de desgaste; testigo de pastillas; avisador de pastillas
 Carros,Categoría,Suspensión y dirección,,,/carros/suspension-y-direccion,
 Carros,Tipo de producto,Suspensión y dirección,,Amortiguadores,/carros/suspension-y-direccion/amortiguadores,amortiguador; shock; shocks
-Carros,Tipo de producto,Suspensión y dirección,,Resortes (espirales),/carros/suspension-y-direccion/resortes-espirales,espirales; resortes; muelles; resortes de suspensión; resortes / espirales
+Carros,Tipo de producto,Suspensión y dirección,,Resortes (espirales),/carros/suspension-y-direccion/resortes--espirales-,espirales; resortes; muelles; resortes de suspensión; resortes / espirales
 Carros,Tipo de producto,Suspensión y dirección,,Rótulas,/carros/suspension-y-direccion/rotulas,rótula; rótula de suspensión; ball joint
-Carros,Tipo de producto,Suspensión y dirección,,Axiales (brazos axiales),/carros/suspension-y-direccion/axiales-brazos-axiales,axial; barra axial; terminal axial; brazo axial; axiales
+Carros,Tipo de producto,Suspensión y dirección,,Axiales (brazos axiales),/carros/suspension-y-direccion/axiales--brazos-axiales-,axial; barra axial; terminal axial; brazo axial; axiales
 Carros,Tipo de producto,Suspensión y dirección,,Bujes,/carros/suspension-y-direccion/bujes,buje; bujes de suspensión; bujes de tijera; bujes de barra
 Carros,Tipo de producto,Suspensión y dirección,,Tijeras,/carros/suspension-y-direccion/tijeras,tijera; tijera de suspensión; brazo inferior; mesa; brazos de suspensión; brazo de suspensión; brazo oscilante; control arm; parrilla de suspensión
 Carros,Tipo de producto,Suspensión y dirección,,Barras estabilizadoras,/carros/suspension-y-direccion/barras-estabilizadoras,barra estabilizadora; estabilizadora; barra de torsión
 Carros,Tipo de producto,Suspensión y dirección,,Links de estabilizadora,/carros/suspension-y-direccion/links-de-estabilizadora,link; bieleta; link de estabilizadora; tornillo estabilizador; bieletas; muñecos; tensores de estabilizadora; links
 Carros,Tipo de producto,Suspensión y dirección,,Balineras de rueda,/carros/suspension-y-direccion/balineras-de-rueda,rodamientos de rueda; balineras; rulemanes
-Carros,Tipo de producto,Suspensión y dirección,,Manzanas de rueda (cubos),/carros/suspension-y-direccion/manzanas-de-rueda-cubos,mazas; cubos; hubs; cubos de rueda; bocines; manzanas / cubos de rueda
-Carros,Tipo de producto,Suspensión y dirección,,Puntas de eje (manguetas),/carros/suspension-y-direccion/puntas-de-eje-manguetas,mangueta; punta de eje; portamanzana
-Carros,Tipo de producto,Suspensión y dirección,,Cajas de dirección (cremalleras),/carros/suspension-y-direccion/cajas-de-direccion-cremalleras,caja de dirección; cremallera de dirección; cremallera; cremalleras (caja de dirección)
+Carros,Tipo de producto,Suspensión y dirección,,Manzanas de rueda (cubos),/carros/suspension-y-direccion/manzanas-de-rueda--cubos-,mazas; cubos; hubs; cubos de rueda; bocines; manzanas / cubos de rueda
+Carros,Tipo de producto,Suspensión y dirección,,Puntas de eje (manguetas),/carros/suspension-y-direccion/puntas-de-eje--manguetas-,mangueta; punta de eje; portamanzana
+Carros,Tipo de producto,Suspensión y dirección,,Cajas de dirección (cremalleras),/carros/suspension-y-direccion/cajas-de-direccion--cremalleras-,caja de dirección; cremallera de dirección; cremallera; cremalleras (caja de dirección)
 Carros,Tipo de producto,Suspensión y dirección,,Bombas de dirección hidráulica,/carros/suspension-y-direccion/bombas-de-direccion-hidraulica,bomba de dirección; bomba hidráulica
 Carros,Tipo de producto,Suspensión y dirección,,Mangueras de dirección hidráulica,/carros/suspension-y-direccion/mangueras-de-direccion-hidraulica,manguera de dirección; manguera hidráulica; tubo de dirección
 Carros,Tipo de producto,Suspensión y dirección,,Columnas y crucetas de dirección,/carros/suspension-y-direccion/columnas-y-crucetas-de-direccion,columna de dirección; cruceta de dirección; cardán de dirección
 Carros,Tipo de producto,Suspensión y dirección,,Terminales de dirección,/carros/suspension-y-direccion/terminales-de-direccion,terminal; terminal de dirección; tie rod
-Carros,Tipo de producto,Suspensión y dirección,,Copas (bases) de amortiguador,/carros/suspension-y-direccion/copas-bases-de-amortiguador,copa; copa de amortiguador; soporte de amortiguador; strut mount; bases de amortiguador; soportes de amortiguador; copas de amortiguador
+Carros,Tipo de producto,Suspensión y dirección,,Copas (bases) de amortiguador,/carros/suspension-y-direccion/copas--bases--de-amortiguador,copa; copa de amortiguador; soporte de amortiguador; strut mount; bases de amortiguador; soportes de amortiguador; copas de amortiguador
 Carros,Tipo de producto,Suspensión y dirección,,Guardapolvos y fuelles,/carros/suspension-y-direccion/guardapolvos-y-fuelles,guardapolvo; fuelle; fuelle de cremallera; fuelle de homocinética
 Carros,Tipo de producto,Suspensión y dirección,,Topes de amortiguador,/carros/suspension-y-direccion/topes-de-amortiguador,tope; tope de suspensión; bumper de amortiguador; caucho de tope
 Carros,Tipo de producto,Suspensión y dirección,,Kits de tren delantero,/carros/suspension-y-direccion/kits-de-tren-delantero,tren delantero; kit tren delantero
-Carros,Tipo de producto,Suspensión y dirección,,Suspensión neumática (bolsas de aire),/carros/suspension-y-direccion/suspension-neumatica-bolsas-de-aire,suspensión de aire; air suspension
+Carros,Tipo de producto,Suspensión y dirección,,Suspensión neumática (bolsas de aire),/carros/suspension-y-direccion/suspension-neumatica--bolsas-de-aire-,suspensión de aire; air suspension
 Carros,Tipo de producto,Suspensión y dirección,,Coilovers y suspensión deportiva,/carros/suspension-y-direccion/coilovers-y-suspension-deportiva,coilover; suspensión deportiva; suspensión regulable
-Carros,Tipo de producto,Suspensión y dirección,,Ballestas (muelles de hoja),/carros/suspension-y-direccion/ballestas-muelles-de-hoja,ballesta; ballestas; muelles de hoja; hojas de resorte; elásticos; paquete de ballestas
+Carros,Tipo de producto,Suspensión y dirección,,Ballestas (muelles de hoja),/carros/suspension-y-direccion/ballestas--muelles-de-hoja-,ballesta; ballestas; muelles de hoja; hojas de resorte; elásticos; paquete de ballestas
 Carros,Categoría,Eléctrico y electrónico,,,/carros/electrico-y-electronico,
 Carros,Subcategoría,Eléctrico y electrónico,Encendido,,/carros/electrico-y-electronico/encendido,
 Carros,Tipo de producto,Eléctrico y electrónico,Encendido,Bobinas,/carros/electrico-y-electronico/encendido/bobinas,bobina de encendido; bobina de chispa; coil
@@ -82,7 +82,7 @@ Carros,Tipo de producto,Eléctrico y electrónico,Encendido,Módulos y distribui
 Carros,Tipo de producto,Eléctrico y electrónico,Encendido,Bujías de encendido,/carros/electrico-y-electronico/encendido/bujias-de-encendido,bujías; bujía; spark plug; chispa; bujías iridium; bujías platino
 Carros,Tipo de producto,Eléctrico y electrónico,Encendido,Cables de alta,/carros/electrico-y-electronico/encendido/cables-de-alta,cables de bujía; cables de encendido; juego de cables
 Carros,Tipo de producto,Eléctrico y electrónico,Encendido,Bujías de precalentamiento,/carros/electrico-y-electronico/encendido/bujias-de-precalentamiento,bujía de precalentamiento; bujías diésel; bujía incandescente; calentadores
-Carros,Tipo de producto,Eléctrico y electrónico,Encendido,Kits de sincronización (afinación),/carros/electrico-y-electronico/encendido/kits-de-sincronizacion-afinacion,kit de sincronización; afinación; sincronización; tune up; kit de mantenimiento; kits de afinación (sincronización)
+Carros,Tipo de producto,Eléctrico y electrónico,Encendido,Kits de sincronización (afinación),/carros/electrico-y-electronico/encendido/kits-de-sincronizacion--afinacion-,kit de sincronización; afinación; sincronización; tune up; kit de mantenimiento; kits de afinación (sincronización)
 Carros,Subcategoría,Eléctrico y electrónico,Arranque y carga,,/carros/electrico-y-electronico/arranque-y-carga,
 Carros,Tipo de producto,Eléctrico y electrónico,Arranque y carga,Motores de arranque,/carros/electrico-y-electronico/arranque-y-carga/motores-de-arranque,starter; arranque eléctrico; motor de partida
 Carros,Tipo de producto,Eléctrico y electrónico,Arranque y carga,Bendix y automáticos de arranque,/carros/electrico-y-electronico/arranque-y-carga/bendix-y-automaticos-de-arranque,bendix; automático de arranque; solenoide de arranque; piñón de arranque
@@ -92,13 +92,13 @@ Carros,Subcategoría,Eléctrico y electrónico,Gestión electrónica,,/carros/el
 Carros,Tipo de producto,Eléctrico y electrónico,Gestión electrónica,Computadores ECU,/carros/electrico-y-electronico/gestion-electronica/computadores-ecu,ecu; computador; módulo de motor; pcm; ecm
 Carros,Tipo de producto,Eléctrico y electrónico,Gestión electrónica,Módulos electrónicos,/carros/electrico-y-electronico/gestion-electronica/modulos-electronicos,módulo; módulo de control; caja electrónica
 Carros,Tipo de producto,Eléctrico y electrónico,Gestión electrónica,Actuadores,/carros/electrico-y-electronico/gestion-electronica/actuadores,actuador; actuador de ralentí; actuador iac
-Carros,Tipo de producto,Eléctrico y electrónico,Gestión electrónica,"Sensores de motor (CKP, CMP, temperatura)",/carros/electrico-y-electronico/gestion-electronica/sensores-de-motor-ckp-cmp-temperatura,sensor; sensor de cigüeñal; sensor ckp; sensor de temperatura; sensor de detonación; sensores de motor; sensor de motor; sensor cmp; sensor de árbol de levas
+Carros,Tipo de producto,Eléctrico y electrónico,Gestión electrónica,"Sensores de motor (CKP, CMP, temperatura)",/carros/electrico-y-electronico/gestion-electronica/sensores-de-motor--ckp-cmp-temperatura-,sensor; sensor de cigüeñal; sensor ckp; sensor de temperatura; sensor de detonación; sensores de motor; sensor de motor; sensor cmp; sensor de árbol de levas
 Carros,Subcategoría,Eléctrico y electrónico,Eléctrico general,,/carros/electrico-y-electronico/electrico-general,
 Carros,Tipo de producto,Eléctrico y electrónico,Eléctrico general,Fusibles,/carros/electrico-y-electronico/electrico-general/fusibles,fusible; caja de fusibles; portafusibles
 Carros,Tipo de producto,Eléctrico y electrónico,Eléctrico general,Relés,/carros/electrico-y-electronico/electrico-general/reles,relay; rele; relevador
 Carros,Tipo de producto,Eléctrico y electrónico,Eléctrico general,Suiches de encendido y cilindros de llave,/carros/electrico-y-electronico/electrico-general/suiches-de-encendido-y-cilindros-de-llave,suiche de encendido; switch de arranque; cilindro de llave; chapa de encendido
 Carros,Tipo de producto,Eléctrico y electrónico,Eléctrico general,Suiches e interruptores,/carros/electrico-y-electronico/electrico-general/suiches-e-interruptores,switch; suiche; interruptor; botón; control de vidrios
-Carros,Tipo de producto,Eléctrico y electrónico,Eléctrico general,"Llaves y controles (carcasas, chips)",/carros/electrico-y-electronico/electrico-general/llaves-y-controles-carcasas-chips,llave; carcasa de llave; control de alarma; chip de llave; llave con control
+Carros,Tipo de producto,Eléctrico y electrónico,Eléctrico general,"Llaves y controles (carcasas, chips)",/carros/electrico-y-electronico/electrico-general/llaves-y-controles--carcasas-chips-,llave; carcasa de llave; control de alarma; chip de llave; llave con control
 Carros,Tipo de producto,Eléctrico y electrónico,Eléctrico general,Cableado,/carros/electrico-y-electronico/electrico-general/cableado,arnés; ramal; cable; instalación eléctrica
 Carros,Tipo de producto,Eléctrico y electrónico,Eléctrico general,Conectores,/carros/electrico-y-electronico/electrico-general/conectores,conector; pacha; socket; terminal eléctrico
 Carros,Tipo de producto,Eléctrico y electrónico,Eléctrico general,Pitos,/carros/electrico-y-electronico/electrico-general/pitos,bocina; claxon; corneta
@@ -109,10 +109,10 @@ Carros,Tipo de producto,Iluminación,,Direccionales,/carros/iluminacion/direccio
 Carros,Tipo de producto,Iluminación,,Exploradoras,/carros/iluminacion/exploradoras,luces auxiliares; antiniebla; exploradoras led; neblineros; halógenos auxiliares
 Carros,Tipo de producto,Iluminación,,Luces LED,/carros/iluminacion/luces-led,led; luces led; bombillos led; bombillas led; focos led; luz led; kit led; led h4; led h7; led h11
 Carros,Tipo de producto,Iluminación,,Bombillos halógenos,/carros/iluminacion/bombillos-halogenos,bombillos; bombillas; focos; halógeno; h1; h3; h4; h7; h11; 9005; 9006; luz halógena
-Carros,Tipo de producto,Iluminación,,Xenón (HID),/carros/iluminacion/xenon-hid,xenon; hid; kit xenón; bi-xenón; balastro
+Carros,Tipo de producto,Iluminación,,Xenón (HID),/carros/iluminacion/xenon--hid-,xenon; hid; kit xenón; bi-xenón; balastro
 Carros,Tipo de producto,Iluminación,,Barras LED,/carros/iluminacion/barras-led,barra led; barra de luces; light bar; barra off road
 Carros,Tipo de producto,Iluminación,,Luces interiores,/carros/iluminacion/luces-interiores,luz de techo; luz interior; plafón; luz de cabina
-Carros,Tipo de producto,Iluminación,,Luces DRL (diurnas),/carros/iluminacion/luces-drl-diurnas,drl; luces diurnas; luz de día; daytime
+Carros,Tipo de producto,Iluminación,,Luces DRL (diurnas),/carros/iluminacion/luces-drl--diurnas-,drl; luces diurnas; luz de día; daytime
 Carros,Tipo de producto,Iluminación,,Luces de placa y cortesía,/carros/iluminacion/luces-de-placa-y-cortesia,luz de placa; luz de cortesía; luz de puerta
 Carros,Categoría,Motor y transmisión,,,/carros/motor-y-transmision,
 Carros,Subcategoría,Motor y transmisión,Bloque y culata,,/carros/motor-y-transmision/bloque-y-culata,
@@ -132,11 +132,11 @@ Carros,Subcategoría,Motor y transmisión,Correas y tensores,,/carros/motor-y-tr
 Carros,Tipo de producto,Motor y transmisión,Correas y tensores,Correas de accesorios,/carros/motor-y-transmision/correas-y-tensores/correas-de-accesorios,correa; correa de alternador; correa multicanal; correa poly v; banda
 Carros,Tipo de producto,Motor y transmisión,Correas y tensores,Tensores de correa,/carros/motor-y-transmision/correas-y-tensores/tensores-de-correa,tensor; tensor de correa; polea tensora
 Carros,Tipo de producto,Motor y transmisión,Correas y tensores,Poleas,/carros/motor-y-transmision/correas-y-tensores/poleas,polea; polea de cigüeñal; damper; polea loca
-Carros,Subcategoría,Motor y transmisión,Repartición (distribución),,/carros/motor-y-transmision/reparticion-distribucion,distribución; tiempo
-Carros,Tipo de producto,Motor y transmisión,Repartición (distribución),Correas de repartición,/carros/motor-y-transmision/reparticion-distribucion/correas-de-reparticion,correa de distribución; correa de tiempo; timing belt
-Carros,Tipo de producto,Motor y transmisión,Repartición (distribución),Cadenas de repartición,/carros/motor-y-transmision/reparticion-distribucion/cadenas-de-reparticion,cadena de distribución; cadena de tiempo; cadenilla
-Carros,Tipo de producto,Motor y transmisión,Repartición (distribución),Kits de repartición,/carros/motor-y-transmision/reparticion-distribucion/kits-de-reparticion,kit de distribución; kit de tiempo; kit de repartición
-Carros,Tipo de producto,Motor y transmisión,Repartición (distribución),Tensores y guías de repartición,/carros/motor-y-transmision/reparticion-distribucion/tensores-y-guias-de-reparticion,tensor de distribución; guía de cadena; patín de distribución
+Carros,Subcategoría,Motor y transmisión,Repartición (distribución),,/carros/motor-y-transmision/reparticion--distribucion-,distribución; tiempo
+Carros,Tipo de producto,Motor y transmisión,Repartición (distribución),Correas de repartición,/carros/motor-y-transmision/reparticion--distribucion-/correas-de-reparticion,correa de distribución; correa de tiempo; timing belt
+Carros,Tipo de producto,Motor y transmisión,Repartición (distribución),Cadenas de repartición,/carros/motor-y-transmision/reparticion--distribucion-/cadenas-de-reparticion,cadena de distribución; cadena de tiempo; cadenilla
+Carros,Tipo de producto,Motor y transmisión,Repartición (distribución),Kits de repartición,/carros/motor-y-transmision/reparticion--distribucion-/kits-de-reparticion,kit de distribución; kit de tiempo; kit de repartición
+Carros,Tipo de producto,Motor y transmisión,Repartición (distribución),Tensores y guías de repartición,/carros/motor-y-transmision/reparticion--distribucion-/tensores-y-guias-de-reparticion,tensor de distribución; guía de cadena; patín de distribución
 Carros,Subcategoría,Motor y transmisión,Refrigeración,,/carros/motor-y-transmision/refrigeracion,
 Carros,Tipo de producto,Motor y transmisión,Refrigeración,Radiadores,/carros/motor-y-transmision/refrigeracion/radiadores,radiador; panal de radiador; radiador de agua
 Carros,Tipo de producto,Motor y transmisión,Refrigeración,Bombas de agua,/carros/motor-y-transmision/refrigeracion/bombas-de-agua,bomba de agua; water pump
@@ -150,7 +150,7 @@ Carros,Subcategoría,Motor y transmisión,Turbo e intercooler,,/carros/motor-y-t
 Carros,Tipo de producto,Motor y transmisión,Turbo e intercooler,Turbos,/carros/motor-y-transmision/turbo-e-intercooler/turbos,turbo; turbocargador; turbina; turbo cartucho
 Carros,Tipo de producto,Motor y transmisión,Turbo e intercooler,Intercoolers,/carros/motor-y-transmision/turbo-e-intercooler/intercoolers,intercooler; enfriador de aire
 Carros,Tipo de producto,Motor y transmisión,Turbo e intercooler,Mangueras de turbo e intercooler,/carros/motor-y-transmision/turbo-e-intercooler/mangueras-de-turbo-e-intercooler,manguera de turbo; manguera de intercooler; ducto de turbo
-Carros,Tipo de producto,Motor y transmisión,Turbo e intercooler,Válvulas de alivio (blow-off),/carros/motor-y-transmision/turbo-e-intercooler/valvulas-de-alivio-blow-off,blow off; válvula de alivio; pop off; wastegate
+Carros,Tipo de producto,Motor y transmisión,Turbo e intercooler,Válvulas de alivio (blow-off),/carros/motor-y-transmision/turbo-e-intercooler/valvulas-de-alivio--blow-off-,blow off; válvula de alivio; pop off; wastegate
 Carros,Subcategoría,Motor y transmisión,Combustible e inyección,,/carros/motor-y-transmision/combustible-e-inyeccion,
 Carros,Tipo de producto,Motor y transmisión,Combustible e inyección,Bombas de gasolina,/carros/motor-y-transmision/combustible-e-inyeccion/bombas-de-gasolina,bomba de combustible; bomba de gasolina eléctrica; módulo de bomba
 Carros,Tipo de producto,Motor y transmisión,Combustible e inyección,Inyectores,/carros/motor-y-transmision/combustible-e-inyeccion/inyectores,inyector; inyectores de gasolina; boquillas; inyector diésel; inyectores common rail; inyectores de acpm
@@ -165,18 +165,18 @@ Carros,Tipo de producto,Motor y transmisión,Combustible e inyección,Guayas de 
 Carros,Tipo de producto,Motor y transmisión,Combustible e inyección,Tanques de gasolina,/carros/motor-y-transmision/combustible-e-inyeccion/tanques-de-gasolina,tanque de gasolina; tanque de combustible; depósito de combustible
 Carros,Tipo de producto,Motor y transmisión,Combustible e inyección,Bombas de inyección diésel,/carros/motor-y-transmision/combustible-e-inyeccion/bombas-de-inyeccion-diesel,bomba de inyección; bomba diésel; bomba de acpm; bomba lineal; bomba rotativa
 Carros,Tipo de producto,Motor y transmisión,Combustible e inyección,Filtros separadores de agua,/carros/motor-y-transmision/combustible-e-inyeccion/filtros-separadores-de-agua,separador de agua; trampa de agua; filtro racor
-Carros,Subcategoría,Motor y transmisión,Clutch (embrague),,/carros/motor-y-transmision/clutch-embrague,
-Carros,Tipo de producto,Motor y transmisión,Clutch (embrague),Kits de clutch,/carros/motor-y-transmision/clutch-embrague/kits-de-clutch,kit de embrague; kit clutch; clutch; embrague
-Carros,Tipo de producto,Motor y transmisión,Clutch (embrague),Discos de clutch,/carros/motor-y-transmision/clutch-embrague/discos-de-clutch,disco de embrague
-Carros,Tipo de producto,Motor y transmisión,Clutch (embrague),Prensas de clutch,/carros/motor-y-transmision/clutch-embrague/prensas-de-clutch,prensa de embrague; plato de presión
-Carros,Tipo de producto,Motor y transmisión,Clutch (embrague),Balineras de clutch (collarín),/carros/motor-y-transmision/clutch-embrague/balineras-de-clutch-collarin,collarín; rodamiento de embrague; balinera de clutch
-Carros,Tipo de producto,Motor y transmisión,Clutch (embrague),Bombas y balibombas de clutch,/carros/motor-y-transmision/clutch-embrague/bombas-y-balibombas-de-clutch,bombín de embrague; cilindro esclavo; bombín de clutch; bomba de embrague; balibomba; bombines de clutch
-Carros,Tipo de producto,Motor y transmisión,Clutch (embrague),Guayas de clutch,/carros/motor-y-transmision/clutch-embrague/guayas-de-clutch,cable de clutch; cable de embrague; chicote de clutch
+Carros,Subcategoría,Motor y transmisión,Clutch (embrague),,/carros/motor-y-transmision/clutch--embrague-,
+Carros,Tipo de producto,Motor y transmisión,Clutch (embrague),Kits de clutch,/carros/motor-y-transmision/clutch--embrague-/kits-de-clutch,kit de embrague; kit clutch; clutch; embrague
+Carros,Tipo de producto,Motor y transmisión,Clutch (embrague),Discos de clutch,/carros/motor-y-transmision/clutch--embrague-/discos-de-clutch,disco de embrague
+Carros,Tipo de producto,Motor y transmisión,Clutch (embrague),Prensas de clutch,/carros/motor-y-transmision/clutch--embrague-/prensas-de-clutch,prensa de embrague; plato de presión
+Carros,Tipo de producto,Motor y transmisión,Clutch (embrague),Balineras de clutch (collarín),/carros/motor-y-transmision/clutch--embrague-/balineras-de-clutch--collarin-,collarín; rodamiento de embrague; balinera de clutch
+Carros,Tipo de producto,Motor y transmisión,Clutch (embrague),Bombas y balibombas de clutch,/carros/motor-y-transmision/clutch--embrague-/bombas-y-balibombas-de-clutch,bombín de embrague; cilindro esclavo; bombín de clutch; bomba de embrague; balibomba; bombines de clutch
+Carros,Tipo de producto,Motor y transmisión,Clutch (embrague),Guayas de clutch,/carros/motor-y-transmision/clutch--embrague-/guayas-de-clutch,cable de clutch; cable de embrague; chicote de clutch
 Carros,Subcategoría,Motor y transmisión,Admisión y escape,,/carros/motor-y-transmision/admision-y-escape,
 Carros,Tipo de producto,Motor y transmisión,Admisión y escape,Múltiples de admisión,/carros/motor-y-transmision/admision-y-escape/multiples-de-admision,múltiple de admisión; manifold de admisión; intake
 Carros,Tipo de producto,Motor y transmisión,Admisión y escape,Múltiples de escape,/carros/motor-y-transmision/admision-y-escape/multiples-de-escape,múltiple de escape; header; manifold de escape
 Carros,Tipo de producto,Motor y transmisión,Admisión y escape,Catalizadores,/carros/motor-y-transmision/admision-y-escape/catalizadores,catalizador; convertidor catalítico
-Carros,Tipo de producto,Motor y transmisión,Admisión y escape,Mofles (silenciadores),/carros/motor-y-transmision/admision-y-escape/mofles-silenciadores,silenciador
+Carros,Tipo de producto,Motor y transmisión,Admisión y escape,Mofles (silenciadores),/carros/motor-y-transmision/admision-y-escape/mofles--silenciadores-,silenciador
 Carros,Tipo de producto,Motor y transmisión,Admisión y escape,Resonadores,/carros/motor-y-transmision/admision-y-escape/resonadores,resonador; pre-silenciador
 Carros,Tipo de producto,Motor y transmisión,Admisión y escape,Flexibles de escape,/carros/motor-y-transmision/admision-y-escape/flexibles-de-escape,flexible; flexible de exhosto; fuelle de escape
 Carros,Tipo de producto,Motor y transmisión,Admisión y escape,Tubos y puntas de escape,/carros/motor-y-transmision/admision-y-escape/tubos-y-puntas-de-escape,tubo de escape; punta de exhosto; cola de escape
@@ -196,12 +196,12 @@ Carros,Subcategoría,Motor y transmisión,Partes plásticas de motor,,/carros/mo
 Carros,Tipo de producto,Motor y transmisión,Partes plásticas de motor,Tapas y cubiertas de motor,/carros/motor-y-transmision/partes-plasticas-de-motor/tapas-y-cubiertas-de-motor,cubierta de motor; tapa decorativa de motor; cover de motor
 Carros,Tipo de producto,Motor y transmisión,Partes plásticas de motor,Guardapolvos y protectores de motor,/carros/motor-y-transmision/partes-plasticas-de-motor/guardapolvos-y-protectores-de-motor,protector de motor; guardapolvo de motor; pasarrueda de motor; cubre motor
 Carros,Tipo de producto,Motor y transmisión,Partes plásticas de motor,Carcasas de correa y ductos,/carros/motor-y-transmision/partes-plasticas-de-motor/carcasas-de-correa-y-ductos,carcasa de correa; ducto de aire; tapa de repartición
-Carros,Subcategoría,Motor y transmisión,GNV (gas vehicular),,/carros/motor-y-transmision/gnv-gas-vehicular,
-Carros,Tipo de producto,Motor y transmisión,GNV (gas vehicular),Kits de conversión a GNV,/carros/motor-y-transmision/gnv-gas-vehicular/kits-de-conversion-a-gnv,kit de gas; conversión a gas; kit gnv; equipo de gas
-Carros,Tipo de producto,Motor y transmisión,GNV (gas vehicular),Reguladores GNV,/carros/motor-y-transmision/gnv-gas-vehicular/reguladores-gnv,regulador de gas; reductor gnv
-Carros,Tipo de producto,Motor y transmisión,GNV (gas vehicular),Inyectores y rieles GNV,/carros/motor-y-transmision/gnv-gas-vehicular/inyectores-y-rieles-gnv,riel de gas; inyectores de gas; flauta gnv
-Carros,Tipo de producto,Motor y transmisión,GNV (gas vehicular),Cilindros GNV,/carros/motor-y-transmision/gnv-gas-vehicular/cilindros-gnv,cilindro de gas; tanque de gas; pipeta gnv
-Carros,Tipo de producto,Motor y transmisión,GNV (gas vehicular),Mangueras y válvulas GNV,/carros/motor-y-transmision/gnv-gas-vehicular/mangueras-y-valvulas-gnv,manguera de gas; válvula de gas; llave de gas
+Carros,Subcategoría,Motor y transmisión,GNV (gas vehicular),,/carros/motor-y-transmision/gnv--gas-vehicular-,
+Carros,Tipo de producto,Motor y transmisión,GNV (gas vehicular),Kits de conversión a GNV,/carros/motor-y-transmision/gnv--gas-vehicular-/kits-de-conversion-a-gnv,kit de gas; conversión a gas; kit gnv; equipo de gas
+Carros,Tipo de producto,Motor y transmisión,GNV (gas vehicular),Reguladores GNV,/carros/motor-y-transmision/gnv--gas-vehicular-/reguladores-gnv,regulador de gas; reductor gnv
+Carros,Tipo de producto,Motor y transmisión,GNV (gas vehicular),Inyectores y rieles GNV,/carros/motor-y-transmision/gnv--gas-vehicular-/inyectores-y-rieles-gnv,riel de gas; inyectores de gas; flauta gnv
+Carros,Tipo de producto,Motor y transmisión,GNV (gas vehicular),Cilindros GNV,/carros/motor-y-transmision/gnv--gas-vehicular-/cilindros-gnv,cilindro de gas; tanque de gas; pipeta gnv
+Carros,Tipo de producto,Motor y transmisión,GNV (gas vehicular),Mangueras y válvulas GNV,/carros/motor-y-transmision/gnv--gas-vehicular-/mangueras-y-valvulas-gnv,manguera de gas; válvula de gas; llave de gas
 Carros,Categoría,Accesorios,,,/carros/accesorios,
 Carros,Subcategoría,Accesorios,Accesorios exteriores,,/carros/accesorios/accesorios-exteriores,
 Carros,Tipo de producto,Accesorios,Accesorios exteriores,Estribos,/carros/accesorios/accesorios-exteriores/estribos,estribo; estribos laterales; pisaderas
@@ -209,7 +209,7 @@ Carros,Tipo de producto,Accesorios,Accesorios exteriores,Barras de techo,/carros
 Carros,Tipo de producto,Accesorios,Accesorios exteriores,Portaequipajes,/carros/accesorios/accesorios-exteriores/portaequipajes,portaequipaje; canastilla; maletero de techo; cofre de techo
 Carros,Tipo de producto,Accesorios,Accesorios exteriores,Portabicicletas,/carros/accesorios/accesorios-exteriores/portabicicletas,portabicicleta; rack de bicicleta; porta bici
 Carros,Tipo de producto,Accesorios,Accesorios exteriores,Portallantas,/carros/accesorios/accesorios-exteriores/portallantas,portallanta; porta llanta; soporte de llanta de repuesto
-Carros,Tipo de producto,Accesorios,Accesorios exteriores,Enganches de remolque (tiros),/carros/accesorios/accesorios-exteriores/enganches-de-remolque-tiros,tiro; enganche; tiro de remolque; bola de remolque
+Carros,Tipo de producto,Accesorios,Accesorios exteriores,Enganches de remolque (tiros),/carros/accesorios/accesorios-exteriores/enganches-de-remolque--tiros-,tiro; enganche; tiro de remolque; bola de remolque
 Carros,Tipo de producto,Accesorios,Accesorios exteriores,Deflectores,/carros/accesorios/accesorios-exteriores/deflectores,deflector; visera de ventana; deflector de capó; bug deflector
 Carros,Tipo de producto,Accesorios,Accesorios exteriores,Protectores exteriores,/carros/accesorios/accesorios-exteriores/protectores-exteriores,protector; protector de bómper; protector lateral
 Carros,Tipo de producto,Accesorios,Accesorios exteriores,Molduras,/carros/accesorios/accesorios-exteriores/molduras,moldura; moldura lateral; friso
@@ -217,7 +217,7 @@ Carros,Tipo de producto,Accesorios,Accesorios exteriores,Spoilers y alerones,/ca
 Carros,Tipo de producto,Accesorios,Accesorios exteriores,Parrillas decorativas,/carros/accesorios/accesorios-exteriores/parrillas-decorativas,parrilla deportiva; rejilla decorativa
 Carros,Tipo de producto,Accesorios,Accesorios exteriores,Protectores de puertas,/carros/accesorios/accesorios-exteriores/protectores-de-puertas,protector de puerta; bordes de puerta; protector de filo
 Carros,Tipo de producto,Accesorios,Accesorios exteriores,Marcos y portaplacas,/carros/accesorios/accesorios-exteriores/marcos-y-portaplacas,portaplacas; marco de placa; porta placa
-Carros,Tipo de producto,Accesorios,Accesorios exteriores,Cubrecarros (forros),/carros/accesorios/accesorios-exteriores/cubrecarros-forros,cubrecarro; forro para carro; funda de carro; pijama para carro; carpa para carro
+Carros,Tipo de producto,Accesorios,Accesorios exteriores,Cubrecarros (forros),/carros/accesorios/accesorios-exteriores/cubrecarros--forros-,cubrecarro; forro para carro; funda de carro; pijama para carro; carpa para carro
 Carros,Tipo de producto,Accesorios,Accesorios exteriores,Snorkels,/carros/accesorios/accesorios-exteriores/snorkels,snorkel; toma de aire alta
 Carros,Tipo de producto,Accesorios,Accesorios exteriores,Polarizado y películas,/carros/accesorios/accesorios-exteriores/polarizado-y-peliculas,polarizado; película de seguridad; papel polarizado
 Carros,Subcategoría,Accesorios,Accesorios interiores,,/carros/accesorios/accesorios-interiores,
@@ -233,7 +233,7 @@ Carros,Tipo de producto,Accesorios,Accesorios interiores,Portaobjetos,/carros/ac
 Carros,Tipo de producto,Accesorios,Accesorios interiores,Portavasos,/carros/accesorios/accesorios-interiores/portavasos,portavasos; porta vasos
 Carros,Tipo de producto,Accesorios,Accesorios interiores,Apoyabrazos,/carros/accesorios/accesorios-interiores/apoyabrazos,apoyabrazos; descansabrazos; consola apoyabrazos
 Carros,Tipo de producto,Accesorios,Accesorios interiores,Volantes deportivos,/carros/accesorios/accesorios-interiores/volantes-deportivos,volante deportivo; timón deportivo; volante de lujo
-Carros,Tipo de producto,Accesorios,Accesorios interiores,Pedales deportivos (cubrepedales),/carros/accesorios/accesorios-interiores/pedales-deportivos-cubrepedales,cubrepedales; pedales de lujo
+Carros,Tipo de producto,Accesorios,Accesorios interiores,Pedales deportivos (cubrepedales),/carros/accesorios/accesorios-interiores/pedales-deportivos--cubrepedales-,cubrepedales; pedales de lujo
 Carros,Tipo de producto,Accesorios,Accesorios interiores,Protectores interiores,/carros/accesorios/accesorios-interiores/protectores-interiores,protector interior; protector de tapicería; cubre consola
 Carros,Tipo de producto,Accesorios,Accesorios interiores,Sillas para bebé,/carros/accesorios/accesorios-interiores/sillas-para-bebe,silla para bebé; silla de carro para bebé; silla infantil; base isofix
 Carros,Tipo de producto,Accesorios,Accesorios interiores,Neveras portátiles,/carros/accesorios/accesorios-interiores/neveras-portatiles,nevera para carro; nevera portátil; cooler
@@ -253,50 +253,50 @@ Carros,Tipo de producto,Accesorios,Audio,Antenas de radio,/carros/accesorios/aud
 Carros,Tipo de producto,Accesorios,Audio,Kits de instalación,/carros/accesorios/audio/kits-de-instalacion,kit de instalación; kit de montaje; adaptador de radio; marco de radio
 Carros,Categoría,Carrocería y climatización,,,/carros/carroceria-y-climatizacion,
 Carros,Subcategoría,Carrocería y climatización,Carrocería,,/carros/carroceria-y-climatizacion/carroceria,
-Carros,Tipo de producto,Carrocería y climatización,Carrocería,Bómperes (bumper),/carros/carroceria-y-climatizacion/carroceria/bomperes-bumper,parachoques; bumper; bómper; bomper; defensa; paragolpes; bómper delantero; bómper trasero; bómperes (parachoques)
+Carros,Tipo de producto,Carrocería y climatización,Carrocería,Bómperes (bumper),/carros/carroceria-y-climatizacion/carroceria/bomperes--bumper-,parachoques; bumper; bómper; bomper; defensa; paragolpes; bómper delantero; bómper trasero; bómperes (parachoques)
 Carros,Tipo de producto,Carrocería y climatización,Carrocería,Capós,/carros/carroceria-y-climatizacion/carroceria/capos,capot; capote; capó; bonete; cofre
 Carros,Tipo de producto,Carrocería y climatización,Carrocería,Guardafangos,/carros/carroceria-y-climatizacion/carroceria/guardafangos,guardafango; guardabarros; fender; guardafango delantero; guardafango trasero
 Carros,Tipo de producto,Carrocería y climatización,Carrocería,Puertas,/carros/carroceria-y-climatizacion/carroceria/puertas,puerta; puerta delantera; puerta trasera; lámina de puerta
 Carros,Tipo de producto,Carrocería y climatización,Carrocería,Baúles y compuertas,/carros/carroceria-y-climatizacion/carroceria/baules-y-compuertas,baúl; tapa de baúl; compuerta; portalón
 Carros,Tipo de producto,Carrocería y climatización,Carrocería,Espejos retrovisores,/carros/carroceria-y-climatizacion/carroceria/espejos-retrovisores,espejos; espejo lateral; espejo retrovisor; retrovisor; carcasa de espejo; retrovisores; espejos laterales
-Carros,Tipo de producto,Carrocería y climatización,Carrocería,Persianas (parrillas),/carros/carroceria-y-climatizacion/carroceria/persianas-parrillas,persiana; parrilla; parrilla delantera; rejilla frontal
+Carros,Tipo de producto,Carrocería y climatización,Carrocería,Persianas (parrillas),/carros/carroceria-y-climatizacion/carroceria/persianas--parrillas-,persiana; parrilla; parrilla delantera; rejilla frontal
 Carros,Tipo de producto,Carrocería y climatización,Carrocería,Rejillas y tomas de aire,/carros/carroceria-y-climatizacion/carroceria/rejillas-y-tomas-de-aire,rejilla; toma de aire; rejilla de bómper
 Carros,Tipo de producto,Carrocería y climatización,Carrocería,Soportes y bases de carrocería,/carros/carroceria-y-climatizacion/carroceria/soportes-y-bases-de-carroceria,soporte de bómper; base de farola; soporte de carrocería
 Carros,Tipo de producto,Carrocería y climatización,Carrocería,Bisagras,/carros/carroceria-y-climatizacion/carroceria/bisagras,bisagra; bisagra de puerta; bisagra de capó
 Carros,Tipo de producto,Carrocería y climatización,Carrocería,Chapas y manijas,/carros/carroceria-y-climatizacion/carroceria/chapas-y-manijas,manijas; manija de puerta; chapa; cerradura; cerradura de puerta
 Carros,Tipo de producto,Carrocería y climatización,Carrocería,Cerraduras de capó y baúl,/carros/carroceria-y-climatizacion/carroceria/cerraduras-de-capo-y-baul,cerradura de capó; cerradura de baúl; chapa de baúl; guaya de capó
-Carros,Tipo de producto,Carrocería y climatización,Carrocería,Amortiguadores de capó y baúl (resortes a gas),/carros/carroceria-y-climatizacion/carroceria/amortiguadores-de-capo-y-baul-resortes-a-gas,resorte a gas; amortiguador de capó; amortiguador de baúl; pistón de capó
+Carros,Tipo de producto,Carrocería y climatización,Carrocería,Amortiguadores de capó y baúl (resortes a gas),/carros/carroceria-y-climatizacion/carroceria/amortiguadores-de-capo-y-baul--resortes-a-gas-,resorte a gas; amortiguador de capó; amortiguador de baúl; pistón de capó
 Carros,Tipo de producto,Carrocería y climatización,Carrocería,Vidrios y parabrisas,/carros/carroceria-y-climatizacion/carroceria/vidrios-y-parabrisas,parabrisas; vidrio; panorámico; luneta; vidrio de puerta
 Carros,Tipo de producto,Carrocería y climatización,Carrocería,Elevavidrios,/carros/carroceria-y-climatizacion/carroceria/elevavidrios,"alzavidrios; regulador de vidrio; motor de vidrio; eleva vidrios; alza cristales; elevadores de vidrio; motor elevavidrios; elevavidrios (alza cristales); motores eléctricos (vidrios, limpiaparabrisas); motor eleva vidrios"
-Carros,Tipo de producto,Carrocería y climatización,Carrocería,Empaques de puertas y molduras (burletes),/carros/carroceria-y-climatizacion/carroceria/empaques-de-puertas-y-molduras-burletes,burlete; empaque de puerta; caucho de puerta; goma de vidrio
-Carros,Tipo de producto,Carrocería y climatización,Carrocería,Plumillas (limpiaparabrisas),/carros/carroceria-y-climatizacion/carroceria/plumillas-limpiaparabrisas,plumillas; escobillas; wipers; limpiabrisas; brazos de limpiaparabrisas; limpiaparabrisas; limpiaparabrisas (plumillas)
+Carros,Tipo de producto,Carrocería y climatización,Carrocería,Empaques de puertas y molduras (burletes),/carros/carroceria-y-climatizacion/carroceria/empaques-de-puertas-y-molduras--burletes-,burlete; empaque de puerta; caucho de puerta; goma de vidrio
+Carros,Tipo de producto,Carrocería y climatización,Carrocería,Plumillas (limpiaparabrisas),/carros/carroceria-y-climatizacion/carroceria/plumillas--limpiaparabrisas-,plumillas; escobillas; wipers; limpiabrisas; brazos de limpiaparabrisas; limpiaparabrisas; limpiaparabrisas (plumillas)
 Carros,Tipo de producto,Carrocería y climatización,Carrocería,Brazos y motores de limpiaparabrisas,/carros/carroceria-y-climatizacion/carroceria/brazos-y-motores-de-limpiaparabrisas,brazo de limpiaparabrisas; motor de limpiaparabrisas; motor limpiabrisas
-Carros,Tipo de producto,Carrocería y climatización,Carrocería,Lavaparabrisas (bombas y depósitos),/carros/carroceria-y-climatizacion/carroceria/lavaparabrisas-bombas-y-depositos,bomba de agua de parabrisas; depósito de lavaparabrisas; lava parabrisas
+Carros,Tipo de producto,Carrocería y climatización,Carrocería,Lavaparabrisas (bombas y depósitos),/carros/carroceria-y-climatizacion/carroceria/lavaparabrisas--bombas-y-depositos-,bomba de agua de parabrisas; depósito de lavaparabrisas; lava parabrisas
 Carros,Tipo de producto,Carrocería y climatización,Carrocería,Guardapolvos y pasarruedas,/carros/carroceria-y-climatizacion/carroceria/guardapolvos-y-pasarruedas,pasarruedas; guardapolvo de rueda; plástico de guardafango
 Carros,Tipo de producto,Carrocería y climatización,Carrocería,Zócalos,/carros/carroceria-y-climatizacion/carroceria/zocalos,zócalo; faldón; estribos y zócalos
 Carros,Tipo de producto,Carrocería y climatización,Carrocería,Techos corredizos,/carros/carroceria-y-climatizacion/carroceria/techos-corredizos,techo corredizo; sunroof; quemacocos
 Carros,Tipo de producto,Carrocería y climatización,Carrocería,Emblemas de carrocería,/carros/carroceria-y-climatizacion/carroceria/emblemas-de-carroceria,emblemas
-Carros,Subcategoría,Carrocería y climatización,Interior (repuestos),,/carros/carroceria-y-climatizacion/interior-repuestos,interior; repuestos de interior
-Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Manijas y chapas interiores,/carros/carroceria-y-climatizacion/interior-repuestos/manijas-y-chapas-interiores,manija interior; manilla; chapa interior
-Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Paneles de puerta,/carros/carroceria-y-climatizacion/interior-repuestos/paneles-de-puerta,panel de puerta; tapizado de puerta; forro de puerta
-Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Tableros y consolas,/carros/carroceria-y-climatizacion/interior-repuestos/tableros-y-consolas,tablero; consola; dashboard; consola central
-Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Guanteras,/carros/carroceria-y-climatizacion/interior-repuestos/guanteras,guantera; tapa de guantera
-Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Palancas de cambios y pomos,/carros/carroceria-y-climatizacion/interior-repuestos/palancas-de-cambios-y-pomos,pomo; palanca de cambios; perilla de cambios; fuelle de palanca
-Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Palancas de freno de mano,/carros/carroceria-y-climatizacion/interior-repuestos/palancas-de-freno-de-mano,freno de mano; palanca de freno de mano; freno de parqueo
-Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Pedales,/carros/carroceria-y-climatizacion/interior-repuestos/pedales,pedal; pedal de freno; pedal de acelerador; pedal de embrague
-Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Sillas y tapizados,/carros/carroceria-y-climatizacion/interior-repuestos/sillas-y-tapizados,asientos; tapicería; asientos y tapizados
-Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Cinturones de seguridad,/carros/carroceria-y-climatizacion/interior-repuestos/cinturones-de-seguridad,cinturón; cinturón de seguridad; hebilla de cinturón
-Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Airbags y módulos,/carros/carroceria-y-climatizacion/interior-repuestos/airbags-y-modulos,airbag; bolsa de aire; módulo de airbag; clock spring; resorte espiral
-Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Espejos retrovisores interiores,/carros/carroceria-y-climatizacion/interior-repuestos/espejos-retrovisores-interiores,retrovisor interior; espejo interior; retrovisores interiores
-Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Parasoles,/carros/carroceria-y-climatizacion/interior-repuestos/parasoles,parasol; viseras; visera parasol
-Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Cielorrasos,/carros/carroceria-y-climatizacion/interior-repuestos/cielorrasos,cielorraso; techo interior; forro de techo
-Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Tomas 12V y encendedores,/carros/carroceria-y-climatizacion/interior-repuestos/tomas-12v-y-encendedores,encendedor; toma 12v; toma de corriente
-Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Manivelas de ventana,/carros/carroceria-y-climatizacion/interior-repuestos/manivelas-de-ventana,manivela; manija de vidrio; manivela de vidrio
+Carros,Subcategoría,Carrocería y climatización,Interior (repuestos),,/carros/carroceria-y-climatizacion/interior--repuestos-,interior; repuestos de interior
+Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Manijas y chapas interiores,/carros/carroceria-y-climatizacion/interior--repuestos-/manijas-y-chapas-interiores,manija interior; manilla; chapa interior
+Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Paneles de puerta,/carros/carroceria-y-climatizacion/interior--repuestos-/paneles-de-puerta,panel de puerta; tapizado de puerta; forro de puerta
+Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Tableros y consolas,/carros/carroceria-y-climatizacion/interior--repuestos-/tableros-y-consolas,tablero; consola; dashboard; consola central
+Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Guanteras,/carros/carroceria-y-climatizacion/interior--repuestos-/guanteras,guantera; tapa de guantera
+Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Palancas de cambios y pomos,/carros/carroceria-y-climatizacion/interior--repuestos-/palancas-de-cambios-y-pomos,pomo; palanca de cambios; perilla de cambios; fuelle de palanca
+Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Palancas de freno de mano,/carros/carroceria-y-climatizacion/interior--repuestos-/palancas-de-freno-de-mano,freno de mano; palanca de freno de mano; freno de parqueo
+Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Pedales,/carros/carroceria-y-climatizacion/interior--repuestos-/pedales,pedal; pedal de freno; pedal de acelerador; pedal de embrague
+Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Sillas y tapizados,/carros/carroceria-y-climatizacion/interior--repuestos-/sillas-y-tapizados,asientos; tapicería; asientos y tapizados
+Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Cinturones de seguridad,/carros/carroceria-y-climatizacion/interior--repuestos-/cinturones-de-seguridad,cinturón; cinturón de seguridad; hebilla de cinturón
+Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Airbags y módulos,/carros/carroceria-y-climatizacion/interior--repuestos-/airbags-y-modulos,airbag; bolsa de aire; módulo de airbag; clock spring; resorte espiral
+Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Espejos retrovisores interiores,/carros/carroceria-y-climatizacion/interior--repuestos-/espejos-retrovisores-interiores,retrovisor interior; espejo interior; retrovisores interiores
+Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Parasoles,/carros/carroceria-y-climatizacion/interior--repuestos-/parasoles,parasol; viseras; visera parasol
+Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Cielorrasos,/carros/carroceria-y-climatizacion/interior--repuestos-/cielorrasos,cielorraso; techo interior; forro de techo
+Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Tomas 12V y encendedores,/carros/carroceria-y-climatizacion/interior--repuestos-/tomas-12v-y-encendedores,encendedor; toma 12v; toma de corriente
+Carros,Tipo de producto,Carrocería y climatización,Interior (repuestos),Manivelas de ventana,/carros/carroceria-y-climatizacion/interior--repuestos-/manivelas-de-ventana,manivela; manija de vidrio; manivela de vidrio
 Carros,Subcategoría,Carrocería y climatización,Aire acondicionado y climatización,,/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion,
 Carros,Tipo de producto,Carrocería y climatización,Aire acondicionado y climatización,Compresores de AC,/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/compresores-de-ac,compresor; compresor de aire acondicionado; compresor a/c
 Carros,Tipo de producto,Carrocería y climatización,Aire acondicionado y climatización,Condensadores,/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/condensadores,condensador; condensador de aire; radiador de aire acondicionado
 Carros,Tipo de producto,Carrocería y climatización,Aire acondicionado y climatización,Evaporadores,/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/evaporadores,evaporador; evaporador de aire acondicionado
-Carros,Tipo de producto,Carrocería y climatización,Aire acondicionado y climatización,Blowers (ventiladores de AC),/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/blowers-ventiladores-de-ac,blower; motor de ventilación; ventilador de aire acondicionado; ventiladores de ac
+Carros,Tipo de producto,Carrocería y climatización,Aire acondicionado y climatización,Blowers (ventiladores de AC),/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/blowers--ventiladores-de-ac-,blower; motor de ventilación; ventilador de aire acondicionado; ventiladores de ac
 Carros,Tipo de producto,Carrocería y climatización,Aire acondicionado y climatización,Resistencias,/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/resistencias,resistencia de blower; resistencia de aire; resistor
 Carros,Tipo de producto,Carrocería y climatización,Aire acondicionado y climatización,Sensores de AC,/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/sensores-de-ac,sensor de aire acondicionado; presostato; sensor de presión de ac
 Carros,Tipo de producto,Carrocería y climatización,Aire acondicionado y climatización,Mangueras de AC,/carros/carroceria-y-climatizacion/aire-acondicionado-y-climatizacion/mangueras-de-ac,manguera de aire acondicionado; tubería de ac
@@ -311,7 +311,7 @@ Carros,Tipo de producto,Tecnología y seguridad,Tecnología y conectividad,Siste
 Carros,Tipo de producto,Tecnología y seguridad,Tecnología y conectividad,Cámaras de reversa,/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/camaras-de-reversa,cámara de reversa; cámara trasera; cámara de retroceso
 Carros,Tipo de producto,Tecnología y seguridad,Tecnología y conectividad,Cámaras DVR y de seguridad,/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/camaras-dvr-y-de-seguridad,cámaras dvr; cámara dvr; cámara de seguridad; dashcam; cámara testigo; cámaras de seguridad
 Carros,Tipo de producto,Tecnología y seguridad,Tecnología y conectividad,Sensores de parqueo,/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/sensores-de-parqueo,sensor de parqueo; sensores de reversa; sensor de estacionamiento
-Carros,Tipo de producto,Tecnología y seguridad,Tecnología y conectividad,Sensores de presión de llantas (TPMS),/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/sensores-de-presion-de-llantas-tpms,tpms; sensor de presión de llantas
+Carros,Tipo de producto,Tecnología y seguridad,Tecnología y conectividad,Sensores de presión de llantas (TPMS),/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/sensores-de-presion-de-llantas--tpms-,tpms; sensor de presión de llantas
 Carros,Tipo de producto,Tecnología y seguridad,Tecnología y conectividad,Adaptadores Bluetooth,/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/adaptadores-bluetooth,bluetooth; adaptador bluetooth; transmisor fm
 Carros,Tipo de producto,Tecnología y seguridad,Tecnología y conectividad,Cargadores y cables para eléctricos e híbridos,/carros/tecnologia-y-seguridad/tecnologia-y-conectividad/cargadores-y-cables-para-electricos-e-hibridos,cargador ev; cargador de carro eléctrico; wallbox; cable de carga tipo 2
 Carros,Subcategoría,Tecnología y seguridad,Seguridad,,/carros/tecnologia-y-seguridad/seguridad,
@@ -339,14 +339,14 @@ Motos,Tipo de producto,Llantas y rines,Rines y rayos,Rayos y niples,/motos/llant
 Motos,Tipo de producto,Llantas y rines,Rines y rayos,Manzanas de rueda,/motos/llantas-y-rines/rines-y-rayos/manzanas-de-rueda,cubos de rueda; hubs; manzana trasera; manzana delantera; cubo de rueda; manzanas (cubos) de rueda
 Motos,Tipo de producto,Llantas y rines,Rines y rayos,Balineras de rueda,/motos/llantas-y-rines/rines-y-rayos/balineras-de-rueda,rodamientos de rueda; balineras; rulemanes
 Motos,Subcategoría,Llantas y rines,Accesorios de rueda,,/motos/llantas-y-rines/accesorios-de-rueda,
-Motos,Tipo de producto,Llantas y rines,Accesorios de rueda,Neumáticos (tripas),/motos/llantas-y-rines/accesorios-de-rueda/neumaticos-tripas,tripas; tubos; cámaras de aire; neumáticos
+Motos,Tipo de producto,Llantas y rines,Accesorios de rueda,Neumáticos (tripas),/motos/llantas-y-rines/accesorios-de-rueda/neumaticos--tripas-,tripas; tubos; cámaras de aire; neumáticos
 Motos,Tipo de producto,Llantas y rines,Accesorios de rueda,Válvulas,/motos/llantas-y-rines/accesorios-de-rueda/valvulas,válvula de rin; válvula de aire; pin de válvula; válvula de llanta
 Motos,Tipo de producto,Llantas y rines,Accesorios de rueda,Tuercas y ejes,/motos/llantas-y-rines/accesorios-de-rueda/tuercas-y-ejes,tuerca de eje; tuerca de rueda de moto
 Motos,Tipo de producto,Llantas y rines,Accesorios de rueda,Protectores de rin,/motos/llantas-y-rines/accesorios-de-rueda/protectores-de-rin,protector de rin; cinta de rin; protector de aro
 Motos,Categoría,Lubricantes y mantenimiento,,,/motos/lubricantes-y-mantenimiento,
 Motos,Tipo de producto,Lubricantes y mantenimiento,,Aceite de motor 4T,/motos/lubricantes-y-mantenimiento/aceite-de-motor-4t,aceite 4t; aceite de moto; aceite 20w50 moto; aceite 10w40 moto; aceite motul; aceite mobil
 Motos,Tipo de producto,Lubricantes y mantenimiento,,Aceite de motor 2T,/motos/lubricantes-y-mantenimiento/aceite-de-motor-2t,aceite 2t; aceite de dos tiempos; aceite para mezcla
-Motos,Tipo de producto,Lubricantes y mantenimiento,,Aceite de transmisión (caja),/motos/lubricantes-y-mantenimiento/aceite-de-transmision-caja,aceite de transmisión / caja; aceite de caja; valvulina
+Motos,Tipo de producto,Lubricantes y mantenimiento,,Aceite de transmisión (caja),/motos/lubricantes-y-mantenimiento/aceite-de-transmision--caja-,aceite de transmisión / caja; aceite de caja; valvulina
 Motos,Tipo de producto,Lubricantes y mantenimiento,,Aceite de suspensión,/motos/lubricantes-y-mantenimiento/aceite-de-suspension,aceite de barras; aceite de horquilla; aceite de telescópicos
 Motos,Tipo de producto,Lubricantes y mantenimiento,,Lubricante de cadena,/motos/lubricantes-y-mantenimiento/lubricante-de-cadena,lubricante de cadena; grasa de cadena; aceite de cadena
 Motos,Tipo de producto,Lubricantes y mantenimiento,,Líquido de frenos,/motos/lubricantes-y-mantenimiento/liquido-de-frenos,líquido de freno; DOT 3; DOT 4
@@ -372,10 +372,10 @@ Motos,Tipo de producto,Motor y transmisión,Bloque y culata,Cárter y tapas de m
 Motos,Tipo de producto,Motor y transmisión,Bloque y culata,Bombas de aceite,/motos/motor-y-transmision/bloque-y-culata/bombas-de-aceite,bomba de aceite
 Motos,Tipo de producto,Motor y transmisión,Bloque y culata,Volantes magnéticos,/motos/motor-y-transmision/bloque-y-culata/volantes-magneticos,volante magnético; magneto; rotor de estator
 Motos,Tipo de producto,Motor y transmisión,Bloque y culata,Motores completos,/motos/motor-y-transmision/bloque-y-culata/motores-completos,motor completo; motor usado; motor reconstruido; motor 3/4
-Motos,Subcategoría,Motor y transmisión,Repartición (distribución),,/motos/motor-y-transmision/reparticion-distribucion,distribución; tiempo
-Motos,Tipo de producto,Motor y transmisión,Repartición (distribución),Cadenillas (cadenas de repartición),/motos/motor-y-transmision/reparticion-distribucion/cadenillas-cadenas-de-reparticion,cadena de distribución; cadena de tiempo; cadenilla; cadenas de repartición
-Motos,Tipo de producto,Motor y transmisión,Repartición (distribución),Tensores y guías de cadenilla,/motos/motor-y-transmision/reparticion-distribucion/tensores-y-guias-de-cadenilla,tensor de cadenilla; guía de cadenilla; tensores y guías
-Motos,Tipo de producto,Motor y transmisión,Repartición (distribución),Kits de cadenilla,/motos/motor-y-transmision/reparticion-distribucion/kits-de-cadenilla,kit de distribución; kit de tiempo; kit de repartición; kits de repartición
+Motos,Subcategoría,Motor y transmisión,Repartición (distribución),,/motos/motor-y-transmision/reparticion--distribucion-,distribución; tiempo
+Motos,Tipo de producto,Motor y transmisión,Repartición (distribución),Cadenillas (cadenas de repartición),/motos/motor-y-transmision/reparticion--distribucion-/cadenillas--cadenas-de-reparticion-,cadena de distribución; cadena de tiempo; cadenilla; cadenas de repartición
+Motos,Tipo de producto,Motor y transmisión,Repartición (distribución),Tensores y guías de cadenilla,/motos/motor-y-transmision/reparticion--distribucion-/tensores-y-guias-de-cadenilla,tensor de cadenilla; guía de cadenilla; tensores y guías
+Motos,Tipo de producto,Motor y transmisión,Repartición (distribución),Kits de cadenilla,/motos/motor-y-transmision/reparticion--distribucion-/kits-de-cadenilla,kit de distribución; kit de tiempo; kit de repartición; kits de repartición
 Motos,Subcategoría,Motor y transmisión,Refrigeración,,/motos/motor-y-transmision/refrigeracion,
 Motos,Tipo de producto,Motor y transmisión,Refrigeración,Radiadores,/motos/motor-y-transmision/refrigeracion/radiadores,radiador; panal de radiador; radiador de agua
 Motos,Tipo de producto,Motor y transmisión,Refrigeración,Bombas de agua,/motos/motor-y-transmision/refrigeracion/bombas-de-agua,bomba de agua; water pump
@@ -393,10 +393,10 @@ Motos,Tipo de producto,Motor y transmisión,Clutch y transmisión,Discos de clut
 Motos,Tipo de producto,Motor y transmisión,Clutch y transmisión,Kits de clutch,/motos/motor-y-transmision/clutch-y-transmision/kits-de-clutch,kit de embrague; kit clutch; clutch; embrague
 Motos,Tipo de producto,Motor y transmisión,Clutch y transmisión,Resortes y campanas de clutch,/motos/motor-y-transmision/clutch-y-transmision/resortes-y-campanas-de-clutch,campana de clutch; resorte de clutch; campana de embrague
 Motos,Tipo de producto,Motor y transmisión,Clutch y transmisión,Piñones,/motos/motor-y-transmision/clutch-y-transmision/pinones,sprocket; piñón de salida; piñón delantero; sprocket delantero; piñones (sprocket)
-Motos,Tipo de producto,Motor y transmisión,Clutch y transmisión,Catalinas (sprocket trasero),/motos/motor-y-transmision/clutch-y-transmision/catalinas-sprocket-trasero,sprocket trasero; piñón trasero; corona; plato; catalinas
+Motos,Tipo de producto,Motor y transmisión,Clutch y transmisión,Catalinas (sprocket trasero),/motos/motor-y-transmision/clutch-y-transmision/catalinas--sprocket-trasero-,sprocket trasero; piñón trasero; corona; plato; catalinas
 Motos,Tipo de producto,Motor y transmisión,Clutch y transmisión,Cadenas de transmisión,/motos/motor-y-transmision/clutch-y-transmision/cadenas-de-transmision,cadena de moto; cadena de tracción
 Motos,Tipo de producto,Motor y transmisión,Clutch y transmisión,Kits de arrastre,/motos/motor-y-transmision/clutch-y-transmision/kits-de-arrastre,kit de arrastre; kit de transmisión; kit de tracción; piñón catalina cadena; kit relación
-Motos,Tipo de producto,Motor y transmisión,Clutch y transmisión,Correas de transmisión (scooter),/motos/motor-y-transmision/clutch-y-transmision/correas-de-transmision-scooter,correa de scooter; banda de scooter; correa cvt
+Motos,Tipo de producto,Motor y transmisión,Clutch y transmisión,Correas de transmisión (scooter),/motos/motor-y-transmision/clutch-y-transmision/correas-de-transmision--scooter-,correa de scooter; banda de scooter; correa cvt
 Motos,Tipo de producto,Motor y transmisión,Clutch y transmisión,"Variador, rodillos y clutch de scooter",/motos/motor-y-transmision/clutch-y-transmision/variador-rodillos-y-clutch-de-scooter,clutch de scooter (variador); variador; rodillos de variador; clutch de scooter; campana de clutch scooter
 Motos,Tipo de producto,Motor y transmisión,Clutch y transmisión,Cajas de cambios y engranajes,/motos/motor-y-transmision/clutch-y-transmision/cajas-de-cambios-y-engranajes,caja de cambios; engranajes; piñonería; caja de moto
 Motos,Tipo de producto,Motor y transmisión,Clutch y transmisión,Selectoras y palancas de cambios,/motos/motor-y-transmision/clutch-y-transmision/selectoras-y-palancas-de-cambios,selectora; horquilla selectora
@@ -404,11 +404,11 @@ Motos,Tipo de producto,Motor y transmisión,Clutch y transmisión,Ejes de cambio
 Motos,Subcategoría,Motor y transmisión,Arranque,,/motos/motor-y-transmision/arranque,
 Motos,Tipo de producto,Motor y transmisión,Arranque,Motores de arranque,/motos/motor-y-transmision/arranque/motores-de-arranque,pisa; motores de arranque (pisa); starter; arranque eléctrico; motor de partida
 Motos,Tipo de producto,Motor y transmisión,Arranque,Bendix,/motos/motor-y-transmision/arranque/bendix,piñón de arranque
-Motos,Tipo de producto,Motor y transmisión,Arranque,Pedales de arranque (crank),/motos/motor-y-transmision/arranque/pedales-de-arranque-crank,patada; kick starter; crank; kick; patada de arranque; pedales de arranque (kick)
-Motos,Tipo de producto,Motor y transmisión,Arranque,Automáticos (relés) de arranque,/motos/motor-y-transmision/arranque/automaticos-reles-de-arranque,automático de arranque; relé de arranque; solenoide de arranque; automático
+Motos,Tipo de producto,Motor y transmisión,Arranque,Pedales de arranque (crank),/motos/motor-y-transmision/arranque/pedales-de-arranque--crank-,patada; kick starter; crank; kick; patada de arranque; pedales de arranque (kick)
+Motos,Tipo de producto,Motor y transmisión,Arranque,Automáticos (relés) de arranque,/motos/motor-y-transmision/arranque/automaticos--reles--de-arranque,automático de arranque; relé de arranque; solenoide de arranque; automático
 Motos,Subcategoría,Motor y transmisión,Escape,,/motos/motor-y-transmision/escape,
 Motos,Tipo de producto,Motor y transmisión,Escape,Exostos,/motos/motor-y-transmision/escape/exostos,escape; tubo de escape; mofle; exhosto; exhostos
-Motos,Tipo de producto,Motor y transmisión,Escape,Mofles (silenciadores),/motos/motor-y-transmision/escape/mofles-silenciadores,silenciador
+Motos,Tipo de producto,Motor y transmisión,Escape,Mofles (silenciadores),/motos/motor-y-transmision/escape/mofles--silenciadores-,silenciador
 Motos,Tipo de producto,Motor y transmisión,Escape,Catalizadores,/motos/motor-y-transmision/escape/catalizadores,catalizador; convertidor catalítico
 Motos,Tipo de producto,Motor y transmisión,Escape,Empaques de exosto,/motos/motor-y-transmision/escape/empaques-de-exosto,empaque de exhosto; empaque de escape; empaques de exhosto
 Motos,Subcategoría,Motor y transmisión,Guayas y cables,,/motos/motor-y-transmision/guayas-y-cables,
@@ -416,7 +416,7 @@ Motos,Tipo de producto,Motor y transmisión,Guayas y cables,Guayas de freno,/mot
 Motos,Tipo de producto,Motor y transmisión,Guayas y cables,Guayas de clutch,/motos/motor-y-transmision/guayas-y-cables/guayas-de-clutch,cable de clutch; cable de embrague; chicote de clutch
 Motos,Tipo de producto,Motor y transmisión,Guayas y cables,Guayas de acelerador,/motos/motor-y-transmision/guayas-y-cables/guayas-de-acelerador,cable de acelerador; chicote de acelerador
 Motos,Tipo de producto,Motor y transmisión,Guayas y cables,Guayas de velocímetro,/motos/motor-y-transmision/guayas-y-cables/guayas-de-velocimetro,guaya de velocímetro; cable de velocímetro; chicote de velocímetro
-Motos,Tipo de producto,Motor y transmisión,Guayas y cables,Guayas de choke (ahogador),/motos/motor-y-transmision/guayas-y-cables/guayas-de-choke-ahogador,guaya de ahogador; choke; guayas de ahogador
+Motos,Tipo de producto,Motor y transmisión,Guayas y cables,Guayas de choke (ahogador),/motos/motor-y-transmision/guayas-y-cables/guayas-de-choke--ahogador-,guaya de ahogador; choke; guayas de ahogador
 Motos,Tipo de producto,Motor y transmisión,Guayas y cables,Guayas de tacómetro,/motos/motor-y-transmision/guayas-y-cables/guayas-de-tacometro,guaya de tacómetro; cable de tacómetro
 Motos,Categoría,Baterías,,,/motos/baterias,
 Motos,Tipo de producto,Baterías,,Baterías para moto,/motos/baterias/baterias-para-moto,batería de moto; batería 12v moto; batería yuasa; batería mac moto; baterías de gel y agm; batería de gel; batería agm moto; batería sellada; batería agm; baterías de litio; batería de litio; batería lifepo4; lifepo4
@@ -426,7 +426,7 @@ Motos,Tipo de producto,Frenos,,Pastillas de freno,/motos/frenos/pastillas-de-fre
 Motos,Tipo de producto,Frenos,,Bandas de freno,/motos/frenos/bandas-de-freno,zapatas; zapatas de freno
 Motos,Tipo de producto,Frenos,,Discos de freno,/motos/frenos/discos-de-freno,disco de freno; discos; discos ventilados; discos perforados; rotor
 Motos,Tipo de producto,Frenos,,Campanas de freno,/motos/frenos/campanas-de-freno,tambores; campanas; tambores de freno; campanas (tambores) de freno
-Motos,Tipo de producto,Frenos,,Mordazas (calipers),/motos/frenos/mordazas-calipers,caliper; cálipers; pinzas de freno; mordazas / calipers
+Motos,Tipo de producto,Frenos,,Mordazas (calipers),/motos/frenos/mordazas--calipers-,caliper; cálipers; pinzas de freno; mordazas / calipers
 Motos,Tipo de producto,Frenos,,Bombas de freno,/motos/frenos/bombas-de-freno,cilindro maestro; bomba principal de freno; bombas de freno (cilindro maestro)
 Motos,Tipo de producto,Frenos,,Cilindros de freno,/motos/frenos/cilindros-de-freno,bombines de freno; cilindros de rueda; bombín de freno
 Motos,Tipo de producto,Frenos,,Mangueras de freno,/motos/frenos/mangueras-de-freno,manguera de freno; bandeja de freno; flexible de freno; línea de freno
@@ -440,10 +440,10 @@ Motos,Tipo de producto,Cascos,,Cascos abiertos,/motos/cascos/cascos-abiertos,cas
 Motos,Tipo de producto,Cascos,,Cascos cross,/motos/cascos/cascos-cross,casco enduro; casco motocross
 Motos,Tipo de producto,Cascos,,Visores y repuestos de casco,/motos/cascos/visores-y-repuestos-de-casco,visor; visor de casco; mica; interior de casco
 Motos,Categoría,Eléctrico y electrónico,,,/motos/electrico-y-electronico,
-Motos,Tipo de producto,Eléctrico y electrónico,,Reguladores (rectificadores),/motos/electrico-y-electronico/reguladores-rectificadores,rectificador; regulador de voltaje; reguladores / rectificadores
-Motos,Tipo de producto,Eléctrico y electrónico,,CDI (módulos de encendido),/motos/electrico-y-electronico/cdi-modulos-de-encendido,cdi; unidad de encendido; ECU moto; módulo de encendido; caja cdi; cdi / módulos de encendido
+Motos,Tipo de producto,Eléctrico y electrónico,,Reguladores (rectificadores),/motos/electrico-y-electronico/reguladores--rectificadores-,rectificador; regulador de voltaje; reguladores / rectificadores
+Motos,Tipo de producto,Eléctrico y electrónico,,CDI (módulos de encendido),/motos/electrico-y-electronico/cdi--modulos-de-encendido-,cdi; unidad de encendido; ECU moto; módulo de encendido; caja cdi; cdi / módulos de encendido
 Motos,Tipo de producto,Eléctrico y electrónico,,Bobinas de alta,/motos/electrico-y-electronico/bobinas-de-alta,bobina de encendido; bobina de chispa
-Motos,Tipo de producto,Eléctrico y electrónico,,Estatores (platos de bobinas),/motos/electrico-y-electronico/estatores-platos-de-bobinas,bobina de carga; estator; plato de bobinas; stator; estatores (bobina de carga)
+Motos,Tipo de producto,Eléctrico y electrónico,,Estatores (platos de bobinas),/motos/electrico-y-electronico/estatores--platos-de-bobinas-,bobina de carga; estator; plato de bobinas; stator; estatores (bobina de carga)
 Motos,Tipo de producto,Eléctrico y electrónico,,Bujías,/motos/electrico-y-electronico/bujias,bujía; spark plug; chispa; bujías iridium; bujías platino
 Motos,Tipo de producto,Eléctrico y electrónico,,Capuchones de bujía,/motos/electrico-y-electronico/capuchones-de-bujia,capuchón; capuchón de bujía; pipa de bujía
 Motos,Tipo de producto,Eléctrico y electrónico,,Fusibles y relés,/motos/electrico-y-electronico/fusibles-y-reles,fusible; relé; relay; caja de fusibles
@@ -464,10 +464,10 @@ Motos,Categoría,Accesorios,,,/motos/accesorios,
 Motos,Tipo de producto,Accesorios,,Maletas y baúles,/motos/accesorios/maletas-y-baules,baúl; maleta; top case; cajón de moto; baúl de moto
 Motos,Tipo de producto,Accesorios,,Alforjas y mochilas,/motos/accesorios/alforjas-y-mochilas,alforja; alforjas; mochila de moto; bolso de tanque
 Motos,Tipo de producto,Accesorios,,Parrillas y portamaletas,/motos/accesorios/parrillas-y-portamaletas,parrilla; parrilla trasera; portamaletas; soporte de baúl
-Motos,Tipo de producto,Accesorios,,Defensas (mataperros),/motos/accesorios/defensas-mataperros,defensa; defensas; defensas de moto; mataperros; defensa de motor
+Motos,Tipo de producto,Accesorios,,Defensas (mataperros),/motos/accesorios/defensas--mataperros-,defensa; defensas; defensas de moto; mataperros; defensa de motor
 Motos,Tipo de producto,Accesorios,,Sliders y cubrecárter,/motos/accesorios/sliders-y-cubrecarter,slider; sliders; sliders y defensas; cubrecárter; protector de cárter; protector de motor; protector de radiador; protectores de radiador y cubrecárter
-Motos,Tipo de producto,Accesorios,,Pijamas (cubremotos),/motos/accesorios/pijamas-cubremotos,cubremoto; pijama para moto; forro de moto; carpa de moto; cubremotos (pijamas)
-Motos,Tipo de producto,Accesorios,,Cúpulas (parabrisas) y soportes,/motos/accesorios/cupulas-parabrisas-y-soportes,parabrisas; cúpula; windshield; parabrisas de moto; base para cúpula; parabrisas y soportes
+Motos,Tipo de producto,Accesorios,,Pijamas (cubremotos),/motos/accesorios/pijamas--cubremotos-,cubremoto; pijama para moto; forro de moto; carpa de moto; cubremotos (pijamas)
+Motos,Tipo de producto,Accesorios,,Cúpulas (parabrisas) y soportes,/motos/accesorios/cupulas--parabrisas--y-soportes,parabrisas; cúpula; windshield; parabrisas de moto; base para cúpula; parabrisas y soportes
 Motos,Tipo de producto,Accesorios,,Espejos,/motos/accesorios/espejos,espejo; retrovisor; espejo de moto; espejos retrovisores
 Motos,Tipo de producto,Accesorios,,Cubrepuños y cubremanos,/motos/accesorios/cubrepunos-y-cubremanos,cubrepuños; cubremanos; protector de manos
 Motos,Tipo de producto,Accesorios,,Soportes de celular,/motos/accesorios/soportes-de-celular,soporte de celular; porta celular; holder; soporte magnético
@@ -484,7 +484,7 @@ Motos,Tipo de producto,Ropa,,Guantes de moto,/motos/ropa/guantes-de-moto,guantes
 Motos,Tipo de producto,Ropa,,Botas,/motos/ropa/botas,bota; botas de moto; botines
 Motos,Tipo de producto,Ropa,,Pantalones,/motos/ropa/pantalones,pantalón; pantalón de moto; pantalón con protecciones
 Motos,Tipo de producto,Ropa,,Impermeables,/motos/ropa/impermeables,impermeable; traje de lluvia; capa impermeable; pantalonera
-Motos,Tipo de producto,Ropa,,"Protecciones (rodilleras, coderas)",/motos/ropa/protecciones-rodilleras-coderas,rodilleras; coderas; protecciones; pechera; espaldar
+Motos,Tipo de producto,Ropa,,"Protecciones (rodilleras, coderas)",/motos/ropa/protecciones--rodilleras-coderas-,rodilleras; coderas; protecciones; pechera; espaldar
 Motos,Tipo de producto,Ropa,,Chalecos reflectivos,/motos/ropa/chalecos-reflectivos,chaleco reflectivo; chaleco
 Motos,Categoría,Chasis y carrocería,,,/motos/chasis-y-carroceria,
 Motos,Tipo de producto,Chasis y carrocería,,Carenajes y plásticos,/motos/chasis-y-carroceria/carenajes-y-plasticos,carenaje; plásticos; plástico de moto; carenaje delantero; carenaje lateral; tapa lateral; cubierta
@@ -502,10 +502,10 @@ Motos,Tipo de producto,Chasis y carrocería,,Agarraderas,/motos/chasis-y-carroce
 Motos,Tipo de producto,Chasis y carrocería,,Ejes de rueda,/motos/chasis-y-carroceria/ejes-de-rueda,eje de rueda; eje delantero; eje trasero
 Motos,Categoría,Suspensión y dirección,,,/motos/suspension-y-direccion,
 Motos,Tipo de producto,Suspensión y dirección,,Amortiguadores traseros,/motos/suspension-y-direccion/amortiguadores-traseros,amortiguador; amortiguador de moto; monoshock; amortiguadores dobles
-Motos,Tipo de producto,Suspensión y dirección,,Barras telescópicas (botellas),/motos/suspension-y-direccion/barras-telescopicas-botellas,botellas; telescópicos; barras de suspensión; horquilla
-Motos,Tipo de producto,Suspensión y dirección,,Kits de barras (retenedores y guardapolvos),/motos/suspension-y-direccion/kits-de-barras-retenedores-y-guardapolvos,"retenedores de barra; guardapolvos; kit de barras; sellos de suspensión; retenedores de barras; guardapolvos de barras; kit de suspensión delantera; kits de suspensión delantera (retenedores, guardapolvos)"
+Motos,Tipo de producto,Suspensión y dirección,,Barras telescópicas (botellas),/motos/suspension-y-direccion/barras-telescopicas--botellas-,botellas; telescópicos; barras de suspensión; horquilla
+Motos,Tipo de producto,Suspensión y dirección,,Kits de barras (retenedores y guardapolvos),/motos/suspension-y-direccion/kits-de-barras--retenedores-y-guardapolvos-,"retenedores de barra; guardapolvos; kit de barras; sellos de suspensión; retenedores de barras; guardapolvos de barras; kit de suspensión delantera; kits de suspensión delantera (retenedores, guardapolvos)"
 Motos,Tipo de producto,Suspensión y dirección,,Resortes,/motos/suspension-y-direccion/resortes,resorte; espiral; muelle de suspensión
-Motos,Tipo de producto,Suspensión y dirección,,Tijeras (basculantes),/motos/suspension-y-direccion/tijeras-basculantes,basculante; tijera trasera; swingarm
+Motos,Tipo de producto,Suspensión y dirección,,Tijeras (basculantes),/motos/suspension-y-direccion/tijeras--basculantes-,basculante; tijera trasera; swingarm
 Motos,Tipo de producto,Suspensión y dirección,,Rodamientos de tijera,/motos/suspension-y-direccion/rodamientos-de-tijera,rodamiento de tijera; balinera de basculante; bocín de tijera
 Motos,Tipo de producto,Suspensión y dirección,,Cunas de dirección,/motos/suspension-y-direccion/cunas-de-direccion,rodamientos de dirección; balineras de dirección; cuna de dirección; cuna direccional; manzana de dirección; manzanas de dirección (rodamientos)
 Motos,Tipo de producto,Suspensión y dirección,,Bujes,/motos/suspension-y-direccion/bujes,buje; bujes de suspensión; bujes de tijera; bujes de barra
@@ -567,7 +567,7 @@ Herramientas,Tipo de producto,Cuidado y limpieza,,Protectores UV,/herramientas/c
 Herramientas,Tipo de producto,Cuidado y limpieza,,Quita rayones y restauradores de pintura,/herramientas/cuidado-y-limpieza/quita-rayones-y-restauradores-de-pintura,quita rayones; restaurador de pintura; corrector de rayones
 Herramientas,Tipo de producto,Cuidado y limpieza,,Microfibras,/herramientas/cuidado-y-limpieza/microfibras,microfibra; paños de microfibra; toallas de microfibra; cepillo de limpieza; paño de microfibra
 Herramientas,Tipo de producto,Cuidado y limpieza,,Cepillos y aplicadores,/herramientas/cuidado-y-limpieza/cepillos-y-aplicadores,cepillo; aplicador; brocha de detailing
-Herramientas,Tipo de producto,Cuidado y limpieza,,Pulimentos y compuestos (rubbing),/herramientas/cuidado-y-limpieza/pulimentos-y-compuestos-rubbing,rubbing; pulimento; compuesto pulidor; pulidor
+Herramientas,Tipo de producto,Cuidado y limpieza,,Pulimentos y compuestos (rubbing),/herramientas/cuidado-y-limpieza/pulimentos-y-compuestos--rubbing-,rubbing; pulimento; compuesto pulidor; pulidor
 Herramientas,Tipo de producto,Cuidado y limpieza,,Pads,/herramientas/cuidado-y-limpieza/pads,pad; pad de pulido; boina; esponja de pulir
 Herramientas,Tipo de producto,Cuidado y limpieza,,Abrillantadores,/herramientas/cuidado-y-limpieza/abrillantadores,abrillantador; brillo; renovador de plásticos
 Herramientas,Tipo de producto,Cuidado y limpieza,,Ambientadores y perfumes,/herramientas/cuidado-y-limpieza/ambientadores-y-perfumes,ambientador; perfume para carro; aromatizante; aromatizador; little trees; pino; aromatizantes

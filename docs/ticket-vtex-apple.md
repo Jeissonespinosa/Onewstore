@@ -1,31 +1,44 @@
-# Ticket a soporte de VTEX — Sign in with Apple
+# Tickets a soporte de VTEX — login con Google y Apple
 
-> **Enviado el 2026-12-18. Ticket #1498298.**
-> `https://support.vtex.com/hc/es-mx/requests/1498298`
-> También desde el Admin: `https://onewstore.myvtex.com/admin/app/support-center/1498298`
-> Sin adjuntos. Si soporte pide capturas o un HAR de un intento de login,
-> se añaden directamente en el ticket.
->
-> Lo pedido, en cuatro puntos: habilitar la beta de Sign in with Apple en
-> `onewstore`; explicar por qué el endpoint de proveedores responde
-> distinto con y sin `scope` y qué falta para que Google salga en el
-> ámbito de la tienda; confirmar qué URI de redirección y qué dominios
-> declarar en Google Cloud Console (y si el dominio definitivo debe
-> registrarse antes en Store Settings → Stores); e informar de si hay
-> roadmap o fecha de disponibilidad general para Apple.
->
-> Lo que el Copilot ya respondió antes de abrirlo está recogido en
-> `login-google-apple.md`. El texto de abajo es el que se preparó a mano y
-> se usó como base.
+## #1499806 — ABIERTO (27/12/2026)
 
-Dónde: **ya no es el portal.** La cuenta `onewstore` entró en la beta del
-*AI Co-Pilot* y `supporticket.vtex.com/support` lo bloquea: al elegir
-categoría salta un aviso de VTEX que dice que, para esta cuenta, las
-solicitudes de soporte se crean desde el Admin.
+`https://support.vtex.com/hc/es-mx/requests/1499806`
+Desde el Admin: `https://onewstore.myvtex.com/admin/app/support-center/1499806`
 
-El canal ahora es: **Admin → botón «Copilot» (arriba a la derecha)**. Se
-escribe la consulta en el chat y, si no la resuelve, se escala a un agente
-de soporte desde ahí mismo.
+Cita el 1498298 y pide **solo cuatro confirmaciones por escrito. NO pide la
+habilitación de Apple**, a propósito: antes hay que decidir dos cosas de
+negocio que planteó soporte —el cliente partido por «Ocultar mi correo» y
+los correos transaccionales que pueden no llegar a las direcciones de
+reenvío—.
+
+1. Por qué el endpoint de proveedores devuelve `["Google"]` sin parámetros y
+   `[]` con `?scope=onewstore&accountName=onewstore`, y qué falta exactamente
+   para que Google salga en el ámbito de la tienda.
+2. Que confirmen **por escrito** que la URI de redirección de Google es
+   `vtexid.vtex.com.br/VtexIdAuthSiteKnockout/ReceiveAuthorizationCode.ashx`
+   y que `/api/vtexid/pub/authentication/oauth/authorizationcode` es solo de
+   Apple. Se declara una vez en Google Cloud Console y si está mal el login
+   no funciona.
+3. Si hay que dar de alta `repuestox-shop.com` en VTEX **antes** de crear las
+   credenciales, o si da igual el orden. La documentación no lo dice.
+4. Cuál es el procedimiento formal para aceptar las condiciones de la beta de
+   Apple, para cuando se decida. Solo el procedimiento.
+
+Sin adjuntos: el Client ID y el secreto de Google todavía no están guardados,
+justamente para no declarar la URI equivocada antes de que la confirmen.
+
+## #1498298 — CERRADO
+
+Soporte contestó el 21/12/2026 y el ticket se autocerró el 23/12 por falta de
+interacción; el plazo de 72 h para reabrirlo venció. **La respuesta está
+recogida en `login-google-apple.md`**: Apple existe en beta cerrada y soporte
+la habilita si aceptamos las condiciones, la Return URL va en nuestro dominio,
+y «Ocultar mi correo» parte el historial del cliente.
+
+Enviado el 18/12/2026 desde el Copilot del Admin.
+`https://support.vtex.com/hc/es-mx/requests/1498298`
+
+---
 
 Producto/módulo sugerido: **VTEX ID / Autenticación**.
 
